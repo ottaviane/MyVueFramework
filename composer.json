@@ -1,0 +1,104 @@
+{
+    "name": "myvue/framework",
+    "description": "Modular Laravel and Vue application infrastructure with opt-in services, installer and development workflows",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "ottaviane",
+            "email": "ottaviane@users.noreply.github.com"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "MyVueFramework\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "MyVueFramework\\MyVueFrameworkServiceProvider"
+            ]
+        }
+    },
+    "suggest": {
+        "illuminate/auth": "Gestione auth/audit con guard dell’host (Laravel ^13).",
+        "illuminate/http": "Controller, middleware e UploadedFile (Laravel ^13).",
+        "illuminate/routing": "Rotte HTTP e middleware dei moduli attivati (Laravel ^13).",
+        "illuminate/database": "Sessione database, Eloquent Documentazione e Audit (Laravel ^13).",
+        "illuminate/filesystem": "Storage dei moduli Files/Documentazione (Laravel ^13).",
+        "inertiajs/inertia-laravel": "Condivisione props e pagine HOST Inertia, solo se abilitate.",
+        "ext-ldap": "Solo modulo LDAP.",
+        "ext-mbstring": "Normalizzazione LDAP/DigitalSign nei relativi percorsi.",
+        "ext-iconv": "Normalizzazione testo PDF in DigitalSign.",
+        "setasign/fpdi": "Solo fusione/numerazione PDF opzionale.",
+        "setasign/fpdf": "Base FPDF per l’utility PdfMerger opzionale.",
+        "tightenco/ziggy": "Rotte Laravel nel frontend dei profili layout/Inertia; linea compatibile ^2.0."
+    },
+    "archive": {
+        "exclude": [
+            "/AGENTS.md",
+            "/MYCONFIG_DESIGN.md",
+            "/MYCONFIG_INVENTORY.md",
+            "/MYCONFIG_ROADMAP.md",
+            "/THEME_CONTRAST_AUDIT.md",
+            "/PreReleaseAudit",
+            "/Legacy",
+            "/Tester",
+            "/tests",
+            "/resources/js/Modal/MyModal - Guida Ufficiale MyFramework.pdf",
+            "/resources/js/DocumentViewer/MyDocumentViewer_Guida_Ufficiale_MyFramework.pdf",
+            "/resources/js/Icons/MyFramework_Icons_Guida_Ufficiale.pdf",
+            "/resources/js/Label/guida.txt",
+            "/vendor",
+            "/node_modules",
+            "/.env",
+            "/.env.*",
+            "/auth.json",
+            "/.npmrc",
+            "/storage",
+            "/public/build",
+            "/dist",
+            "*.pem",
+            "*.key",
+            "*.p12",
+            "*.pfx",
+            "*.sqlite",
+            "*.sqlite-*",
+            "*.db",
+            "*.sql",
+            "*.sql.gz",
+            "*.bak",
+            ".env",
+            ".env.*",
+            "auth.json",
+            ".npmrc",
+            "/Sandbox",
+            "/bootstrap/cache",
+            "/.myvue-development.composer.json",
+            "/.myvue-development.composer.lock",
+            "/.myvue-snapshot.composer.json",
+            "/.myvue-snapshot.composer.lock",
+            "/COMPONENTS_STATUS.md",
+            "/COMPONENTS.md",
+            "/MIGRATION.md",
+            "/LEGACY_INSTALLER_PROPOSAL.md",
+            "/composer.lock",
+            "/.idea",
+            "/.vscode"
+        ]
+    },
+    "keywords": [
+        "laravel",
+        "vue",
+        "inertia",
+        "framework",
+        "modular",
+        "installer"
+    ],
+    "readme": "README.md"
+}

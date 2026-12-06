@@ -1,0 +1,39 @@
+/*
+ * File: resources/js/Wiki/wiki-content.css
+ * Versione componente: 0.1.0
+ * Aggiornamento: 2026-12-02
+ * Provenienza: Legacy/3/MyFramework/1.1.4/Wiki/wiki-content.css
+ * Versione storica di riferimento: assente (inizializzazione a 0.1.0)
+ * Scopo: Risorsa di supporto wiki-content.
+ * Dipendenze: nessuna dipendenza di modulo esterna.
+ * Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
+ */
+.wiki-content { color: #334155; font-size: 1rem; line-height: 1.75; }
+.wiki-content .titolo-libro { margin: 0 0 1.5rem; color: #0f172a; font-size: 2.25rem; font-weight: 700; line-height: 1.15; }
+.wiki-content .titolo-capitolo { margin: 2rem 0 1rem; color: #0f172a; font-size: 1.75rem; font-weight: 700; line-height: 1.25; }
+.wiki-content .titolo-paragrafo { margin: 0 0 1.25rem; color: #0f172a; font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+.wiki-content .testo-xs { font-size: .75rem; }
+.wiki-content .testo-sm { font-size: .875rem; }
+.wiki-content .testo-base { font-size: 1rem; }
+.wiki-content .testo-lg { font-size: 1.125rem; }
+.wiki-content .testo-xl { font-size: 1.25rem; }
+.wiki-content .testo-bold, .wiki-content .bold { font-weight: 700; }
+.wiki-content .testo-italic { font-style: italic; }
+.wiki-content p { margin: 0 0 1rem; }
+.wiki-content ul { margin: 0 0 1rem 1.5rem; list-style: disc; }
+.wiki-content ol { margin: 0 0 1rem 1.5rem; list-style: decimal; }
+.wiki-content a { color: #0e7490; text-decoration: underline; text-underline-offset: 2px; }
+.wiki-content .codice, .wiki-content code { border-radius: .3rem; background: #e2e8f0; padding: .15rem .35rem; color: #be123c; font-family: ui-monospace, monospace; font-size: .875em; }
+.wiki-content .codice-blocco, .wiki-content pre { margin: 1rem 0; overflow-x: auto; border-radius: .75rem; background: #0f172a; padding: 1rem; color: #e2e8f0; font-family: ui-monospace, monospace; font-size: .875rem; line-height: 1.6; }
+.wiki-content pre code { background: transparent; padding: 0; color: inherit; }
+.wiki-content .nota, .wiki-content .avviso { margin: 1rem 0; border-left: 4px solid #0891b2; border-radius: .5rem; background: #ecfeff; padding: 1rem; }
+.wiki-content .avviso { border-color: #d97706; background: #fffbeb; }
+.wiki-content table { width: 100%; margin: 1.25rem 0; border-collapse: collapse; }
+.wiki-content th, .wiki-content td { border: 1px solid #cbd5e1; padding: .65rem .75rem; text-align: left; }
+.wiki-content th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+.wiki-content img { max-width: 100%; height: auto; border-radius: .75rem; }
+.wiki-content .didascalia { margin-top: .4rem; color: #64748b; font-size: .875rem; text-align: center; }
+.wiki-document-header { margin-bottom: 2rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1.5rem; }
+.wiki-document-code { margin-bottom: .5rem; color: #0891b2; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.wiki-document-description { color: #64748b; font-size: 1.05rem; }
+.wiki-empty-content { border: 1px dashed #cbd5e1; border-radius: .75rem; padding: 2.5rem; color: #94a3b8; text-align: center; }

@@ -1,0 +1,3185 @@
+{
+    "component": "Legacy signatures",
+    "version": "0.1.0",
+    "updated": "2026-12-06",
+    "scope": "Solo percorsi generici dei moduli, hash e nomi dei contratti pubblici; nessun sorgente o identificativo delle raccolte.",
+    "records": [
+        {
+            "path": "Alert/MyAlert.js",
+            "sha256": "f5739854906fb05debee05d8f10317d501e0fdaefbd8913848bad436a377b2bc",
+            "token_sha256": "768a2c52bc42e9c8c781f0822739ced4dfdeb71a754c8a3e41ecf1eb4190bb05",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Alert/MyAlert.vue",
+            "sha256": "59656333b91809a1ae1dc1fd630eb9448971a465612b40445e372d73b37732cf",
+            "token_sha256": "e609d48f7cc7e78310da013e6d479914ff0fd8fde05f29757346f60c9df7b429",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "closable",
+                    "message",
+                    "title",
+                    "type"
+                ],
+                "emits": [
+                    "close"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Alert/MyAlertContainer.vue",
+            "sha256": "4c64d1d686e6388222b710c52783684292f6a5f726b2954df503dcac70bfdba0",
+            "token_sha256": "b5bc14fc54dbd5363f50619fec0896af97df578d5de1398d5a9aed8246b68cab",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Alert/MyAlertContainer.vue",
+            "sha256": "fb0d706c6092bf6063edea95c8dcb7d472e2d148ea401b4104d692c5e943cc96",
+            "token_sha256": "a8d3ce1a304b0c832df366531d32e406cd43729c0535a52b7aecb7f4ff95f6e0",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Alert/MyAlertStore.js",
+            "sha256": "f686bd91902427a45d0feed88a59dde95b7fb865434d9cc4e898e8adf33a6b7a",
+            "token_sha256": "0d1a72a9c982314fb401b75879aeaf614b65d0b5567b99f9d79ebb7a34705d4c",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "MyAlertStore"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Alert/useMyAlert.js",
+            "sha256": "0ab3f20e3b0590c3350a38a7487323d1d4c41c7f9ba30b060fed185690104854",
+            "token_sha256": "38c1d48da96e2c8d97a09d89a8deb8f8acb765e2ac518bea8f9fa720346b621a",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "useMyAlert"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Auth/MyAuth.js",
+            "sha256": "a254ab23e315570b7455ee28b1ee00daa1cee3468f5d9eb2510524f8c79d8901",
+            "token_sha256": "d88be48ebaf9b3a0602a71cf405aab32b987b52bffe23a5d17eaab68dcb39d08",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "useMyAuth"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Auth/MyLogin.vue",
+            "sha256": "8762923d22d6049e897180f4e3d09d127c18172301c7f0f839484ff0b3d52c6e",
+            "token_sha256": "e6adc2439e7b5e311c524a220005c68d6f4ce3f2dc33fe4f6a7bb6049c5baab6",
+            "header_version": null,
+            "directory_versions": [
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "appName",
+                    "appSubName",
+                    "cleanUsernameDomain",
+                    "error",
+                    "logging",
+                    "password",
+                    "passwordPlaceholder",
+                    "username",
+                    "usernamePlaceholder"
+                ],
+                "emits": [
+                    "submit",
+                    "update:password",
+                    "update:username"
+                ],
+                "slots": [
+                    "footer",
+                    "logo"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Auth/useMyAuth.js",
+            "sha256": "3b4b7df7750f12f3e22941ee082349dfbfb9e9d734e958b84e697c78d55e44dd",
+            "token_sha256": "c9d35cba3bdba98e2778b52dca74b201d491f6d297a81b75b989e89f6a923f3a",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "useMyAuth"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Data/MyDataApp.js",
+            "sha256": "1d2374e089d295b97a8800b6a2f858d2ccc1d3282f89da4118efe088022d5d5a",
+            "token_sha256": "7a3c8c7bb402e8e3d830e8de606eb73e4f8d07d87dbd493a99b6b0aa5db28b81",
+            "header_version": "1.0.1",
+            "directory_versions": [
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "MyDataApp"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Data/MyDataApp.js",
+            "sha256": "857659f80485dc556c30300b5b00ed1f5afa3f1f5434bc1cd25c61da5d2ed58d",
+            "token_sha256": "2fa2ab84bc74d26a9069cc4e6cdbc7fdc5e49734b9419c7b69576cb2ce427c6e",
+            "header_version": "1.0.1",
+            "directory_versions": [
+                "1.0.2"
+            ],
+            "contract": {
+                "exports": [
+                    "MyDataApp"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Data/MyDataApp.js",
+            "sha256": "c360ead7fc747cee0715665d29100150f63031bca2989d465aded840704a3033",
+            "token_sha256": "e0b4f24799f71e89716a3e68c0e209adf96ff842cf338858c41234cd3c96bbbc",
+            "header_version": "1.0.1",
+            "directory_versions": [
+                "1.0.1",
+                "1.1.1"
+            ],
+            "contract": {
+                "exports": [
+                    "MyDataApp"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Data/MyIndexedDB.js",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "token_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1"
+            ],
+            "contract": {
+                "exports": [],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Data/MyStore.js",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "token_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1"
+            ],
+            "contract": {
+                "exports": [],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Data/useMyDataApp.js",
+            "sha256": "dc8720ad863c1761218955c3e4277b58b7c6d0b09b44044cc579795a8777bd64",
+            "token_sha256": "840f407fee8173611b55f33ea6cd0e8a8fda159accd9dbb7d281986640e2dede",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "useMyDataApp"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "DocumentViewer/MyDocumentViewer.js",
+            "sha256": "7902e3719350855bfd32399279153628f9761dea551b32cb56f77f11711a8143",
+            "token_sha256": "94f19cdb6643f95f720802599707b8ca8749c6f00f6c65ab1d7335d00c6d40c9",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "MyDocumentViewer"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "DocumentViewer/MyDocumentViewer.vue",
+            "sha256": "4cfc645a96c5bb29b1aae2a2ab954c86e8734e1227220c2fb2b3cc880bd907ae",
+            "token_sha256": "5449ce1d62fef392d78d575adbdbba312e49b4fdbdd88dc2ac8ea572d08e68f8",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "DocumentViewer/MyDocumentViewerContainer.vue",
+            "sha256": "03ee2177d55bb790b8edba30f4767505fbda9ff7c8d93ece232ab8aa48730580",
+            "token_sha256": "48c722f2860b4c1c8cc65b2308695b51d02ab20148d59a7c9e069056c4270e2c",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "DocumentViewer/MyDocumentViewerStore.js",
+            "sha256": "e28ee8b4d13f122fa2cece98815250537b32c14f6286e575594d352cf66b0b2b",
+            "token_sha256": "d6cf1150d58d9f7bfc8f65f0d6de83c9d4ca8cccc0281f4a9db1478fec27cbcb",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "MyDocumentViewerStore"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "DocumentViewer/useMyDocumentViewer.js",
+            "sha256": "e91fca854bf839ee11cfdceda143c5518856cec6f9f3dc69312b522a6be963bd",
+            "token_sha256": "5e2c17cabadff6dd8aeab5aed7ec4404213dc1694e3f41bffc0d5b99233a81f5",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "useMyDocumentViewer"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "DragDrop/MyDnD.vue",
+            "sha256": "39bef6bf35e1ca27bc47060c3bf06e490942b8b3b58dceb84d64241245b4f2e9",
+            "token_sha256": "4044b31ad50ce94c5d9900ad71d0b91e61ce27d7d37d211abd2005a61a4b6b4e",
+            "header_version": "2.4.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "accept",
+                    "acceptDragTypes",
+                    "disabled",
+                    "dragData",
+                    "dragType",
+                    "draggable",
+                    "dropEffect",
+                    "dropMode",
+                    "effectAllowed",
+                    "error",
+                    "loading",
+                    "maxSizeMb",
+                    "multiple",
+                    "preventDefault",
+                    "stopPropagation",
+                    "success",
+                    "useDefaultClasses",
+                    "validateDragData"
+                ],
+                "emits": [
+                    "drag-end",
+                    "drag-enter",
+                    "drag-leave",
+                    "drag-over",
+                    "drag-start",
+                    "dragged",
+                    "dropped",
+                    "rejected"
+                ],
+                "slots": [
+                    "default"
+                ]
+            },
+            "contract_complete": false
+        },
+        {
+            "path": "Events/MyEvents.js",
+            "sha256": "1aba26bb065089962ffd82afdebc4e4122ed786fd70d2b0a6f44f01d9078c174",
+            "token_sha256": "fea7bc760eba0568cf0da4ba2ac70fb91dc6077b60e40ec780a85b2c06557f95",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.2"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Events/MyEvents.js",
+            "sha256": "bf6abee1452eee75a4a7b0e16811f39ce126ed899188fc5ec0bea4e9329e6625",
+            "token_sha256": "70e1a16b6baad3f19e9fe69953a881874d29414dbbec1873f3a4a58125f0f15f",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Events/useMyEvents.js",
+            "sha256": "9aa72b0c198081beda2ba99d51edb0f72be7e8e8e9d40dd2b947668ac541bc9c",
+            "token_sha256": "d4a6c77eb0a734800e72e4631bbbf7c2ac4f0309e544748fc46def595f0686d1",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "useMyEvents"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "File/MyFileDropField.vue",
+            "sha256": "03eef3c182a0ba7539646f852d985597f2a1410df8f31cba529d3eec91e59aa5",
+            "token_sha256": "e62d416c8dfc2b3d67adcd2a1ae7b74f906725f0767909ef2979ca9d6d8cbc5a",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "accept",
+                    "description",
+                    "editable",
+                    "emptyLabel",
+                    "error",
+                    "existingLabel",
+                    "loading",
+                    "maxSizeMb",
+                    "modelValue",
+                    "multiple",
+                    "success",
+                    "title"
+                ],
+                "emits": [
+                    "dropped",
+                    "error",
+                    "rejected",
+                    "update:modelValue"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "File/MyFilePicker.vue",
+            "sha256": "82aa64be28a31ba37d64eb1420d7c85cab6b968f829a7c6ad31441015e39088f",
+            "token_sha256": "a110011013ba2b7c304437250af0cee16ea8b068c8c4a2c75dccd7efbb18db2e",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "caption",
+                    "disabled_message",
+                    "enabled",
+                    "error_message",
+                    "icon_visible",
+                    "mime",
+                    "multiple",
+                    "success_message",
+                    "title",
+                    "visible"
+                ],
+                "emits": [
+                    "error",
+                    "file_selected",
+                    "success"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "File/MyFileUploader.vue",
+            "sha256": "31425c685cfab29898cd94e189b1077461d9916ffffb86fe8adc0c01d7c978c3",
+            "token_sha256": "0d45a3d9c16d0aa74aa538b531605f8c87f8e66cb4d907150c03e54854a2fafe",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "caption",
+                    "enabled",
+                    "error_message",
+                    "extra_data",
+                    "field_name",
+                    "headers",
+                    "icon_visible",
+                    "mime",
+                    "multiple",
+                    "show_progress",
+                    "success_message",
+                    "title",
+                    "url",
+                    "visible"
+                ],
+                "emits": [
+                    "error",
+                    "file_selected",
+                    "success",
+                    "uploaded",
+                    "uploading"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Form/MyForm.vue",
+            "sha256": "411f15b1d7a62a5ddfb2bbb81f8e2e501c21d9f6484819437c8c3829e64570c5",
+            "token_sha256": "d4fcd7fceef9332e57f6dbf577fe79a6791fa9bd63c9bbe0929a55a2d14e5c2c",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "cancelText",
+                    "disabled",
+                    "saveText",
+                    "saving",
+                    "showCancel",
+                    "showFooter",
+                    "showSave",
+                    "subtitle",
+                    "title"
+                ],
+                "emits": [
+                    "cancel",
+                    "save",
+                    "submit"
+                ],
+                "slots": [
+                    "default",
+                    "footer",
+                    "header"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Form/MyModalForm.vue",
+            "sha256": "7b136d7077f3cd6acc2dbaf467c5d1b22003fa24055cfef6a466e0dfc1d0c5ab",
+            "token_sha256": "dafc6ffecffcd657985d32bad84694c70a3319f3d4a2b1a5cb9e4b136498708f",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "cancelText",
+                    "disabled",
+                    "maxWidth",
+                    "modelValue",
+                    "persistent",
+                    "saveText",
+                    "saving",
+                    "subtitle",
+                    "title"
+                ],
+                "emits": [
+                    "cancel",
+                    "close",
+                    "save",
+                    "submit",
+                    "update:modelValue"
+                ],
+                "slots": [
+                    "default",
+                    "footer",
+                    "header"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "HeroIcons.js",
+            "sha256": "4c38f4e8a3dd5cf2f01b154262c740c95e06b57b6d72cf2d21bc5d2391f84614",
+            "token_sha256": "50fd56ac78e8773882f9d4d35c565bb910b9fc6d33cfbbcd76fe95ca177df18b",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "ArrowDownTrayIcon",
+                    "ArrowPathIcon",
+                    "ArrowUpTrayIcon",
+                    "CheckCircleIcon",
+                    "CheckIcon",
+                    "ChevronDownIcon",
+                    "ChevronLeftIcon",
+                    "ChevronRightIcon",
+                    "ChevronUpIcon",
+                    "DocumentArrowDownIcon",
+                    "DocumentArrowUpIcon",
+                    "DocumentDuplicateIcon",
+                    "DocumentIcon",
+                    "ExclamationCircleIcon",
+                    "ExclamationTriangleIcon",
+                    "EyeIcon",
+                    "EyeSlashIcon",
+                    "MagnifyingGlassIcon",
+                    "PencilIcon",
+                    "PlusIcon",
+                    "TrashIcon",
+                    "XCircleIcon",
+                    "XMarkIcon"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "HeroIcons/HeroIcon.vue",
+            "sha256": "a8f5ad8cacf7b6e05a0fcaf673d6a55b0daed52b250ef52dbf58a044ca5b05c5",
+            "token_sha256": "3572f15ad560e7142cb64a4bea74c55443ac21220716f5dd873436f8f87e681c",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.2",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "name"
+                ],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "HeroIcons/icons.js",
+            "sha256": "b4e1c6856bf0a63ef449e2ed2abf45f2aa5d980acfb0ee031840512eaa56d507",
+            "token_sha256": "2c0269ea41ab350c94dc9dc3234e1d358479148ebd9cac837afbdc1cbea0e887",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.2",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Icon/MyIcon.vue",
+            "sha256": "198f582a3cd23991df1b164fd5169f118f2fdc67cc0e587c32db1de4ff963214",
+            "token_sha256": "b310de8027bb3b5f12353ec18940996e1ac09b974ccb5cf077abb44c4b319a1a",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "name",
+                    "size",
+                    "strokeWidth"
+                ],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Icons/CheckIcon.vue",
+            "sha256": "1dbc3b08f65a18a2108984fcabd1d0ed07cb733912b08dcc1b2e93c0bea8928d",
+            "token_sha256": "c234d5f369c1a96eb04894c43c86622bdabfc0e19e92f52271fcb1c2ea6f93f3",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "class"
+                ],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Icons/CloseIcon.vue",
+            "sha256": "039c68b607c810f1c5c27e875da5700d02d66270259352dbd98f7a64d1b5c4e7",
+            "token_sha256": "c234d5f369c1a96eb04894c43c86622bdabfc0e19e92f52271fcb1c2ea6f93f3",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "class"
+                ],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Icons/DownloadIcon.vue",
+            "sha256": "68e756156197041743f01376d518cda4a670197cca4176a78eced711abb633d3",
+            "token_sha256": "c234d5f369c1a96eb04894c43c86622bdabfc0e19e92f52271fcb1c2ea6f93f3",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "class"
+                ],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Icons/EyeIcon.vue",
+            "sha256": "ad6e47595b30d8985bdd9bee33b804f7d95c44b9996ec9dbec05e5dc963411ba",
+            "token_sha256": "c234d5f369c1a96eb04894c43c86622bdabfc0e19e92f52271fcb1c2ea6f93f3",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "class"
+                ],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Icons/PencilIcon.vue",
+            "sha256": "4f0c2199f673de82f9f767d12d58d63c06c46634fd16e9fbe316456c2247696b",
+            "token_sha256": "c234d5f369c1a96eb04894c43c86622bdabfc0e19e92f52271fcb1c2ea6f93f3",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "class"
+                ],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Icons/TrashIcon.vue",
+            "sha256": "76616e796c5d90c978eae28062fecb288491f34eb0205667f7dfbad262603287",
+            "token_sha256": "c234d5f369c1a96eb04894c43c86622bdabfc0e19e92f52271fcb1c2ea6f93f3",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "class"
+                ],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Icons/UploadIcon.vue",
+            "sha256": "22fa693b38013dae5981e422b65b41c7ceff53d8a26596170046942f3a8f6548",
+            "token_sha256": "c234d5f369c1a96eb04894c43c86622bdabfc0e19e92f52271fcb1c2ea6f93f3",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "class"
+                ],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Input/MySmartSelect.vue",
+            "sha256": "52be4f1d801c420b213240a52709aa3c2b0b7d6ae32b1ee1cb801ec5b8e92e9f",
+            "token_sha256": "ff0011e84502764b57ed59100aae64d1f2052bbe19932f0ed2d0bc807baeace1",
+            "header_version": null,
+            "directory_versions": [
+                "1.1.2"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "autofocus",
+                    "clearable",
+                    "creatable",
+                    "createLabel",
+                    "createTransform",
+                    "disabled",
+                    "error",
+                    "flat",
+                    "labelKey",
+                    "maxResults",
+                    "minSearchLength",
+                    "modelValue",
+                    "name",
+                    "options",
+                    "placeholder",
+                    "readonly",
+                    "searchKeys",
+                    "searchMode",
+                    "showSelectedInfo",
+                    "valueKey"
+                ],
+                "emits": [
+                    "cleared",
+                    "closed",
+                    "created",
+                    "opened",
+                    "search",
+                    "selected",
+                    "update:modelValue"
+                ],
+                "slots": [
+                    "create",
+                    "default",
+                    "empty",
+                    "footer",
+                    "selected"
+                ]
+            },
+            "contract_complete": false
+        },
+        {
+            "path": "Input/MySmartSelect.vue",
+            "sha256": "a56c37cb8e4ab3c0a75ac2acb05bee8b45df0adea2921b14d7bee02a84e4ecbd",
+            "token_sha256": "0da7908fb68f34f300e60587809b35f0a4521e3bbc8eb39b151039384637d4d2",
+            "header_version": null,
+            "directory_versions": [
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "autofocus",
+                    "clearable",
+                    "creatable",
+                    "createLabel",
+                    "createTransform",
+                    "disabled",
+                    "error",
+                    "flat",
+                    "labelKey",
+                    "maxResults",
+                    "minSearchLength",
+                    "modelValue",
+                    "name",
+                    "options",
+                    "placeholder",
+                    "readonly",
+                    "searchKeys",
+                    "searchMode",
+                    "showSelectedInfo",
+                    "valueKey"
+                ],
+                "emits": [
+                    "cleared",
+                    "closed",
+                    "created",
+                    "opened",
+                    "search",
+                    "selected",
+                    "update:modelValue"
+                ],
+                "slots": [
+                    "create",
+                    "default",
+                    "empty",
+                    "footer",
+                    "selected"
+                ]
+            },
+            "contract_complete": false
+        },
+        {
+            "path": "Input/MySmartSelect.vue",
+            "sha256": "a8d3443ae8159a94284060713183001dd9dd4bc91e1290335df4c88009de8df7",
+            "token_sha256": "33dd781fdca5d2e2c0f25ae818b6648376ddaace7462e65b7967b6a7e2cbc973",
+            "header_version": "1.0.1",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "clearable",
+                    "disabled",
+                    "error",
+                    "labelKey",
+                    "maxResults",
+                    "minSearchLength",
+                    "modelValue",
+                    "name",
+                    "options",
+                    "placeholder",
+                    "readonly",
+                    "searchKeys",
+                    "searchMode",
+                    "valueKey"
+                ],
+                "emits": [
+                    "cleared",
+                    "closed",
+                    "opened",
+                    "search",
+                    "selected",
+                    "update:modelValue"
+                ],
+                "slots": [
+                    "default",
+                    "empty",
+                    "footer",
+                    "selected"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Label/MyLabel.vue",
+            "sha256": "fc4d3da9db14a2c8a07603b115ec7513d043975e2e9384bc6d33ba55f5044d49",
+            "token_sha256": "c77160ba25e801639620bc7b8c44fe0668e3d278ac0d6569523800e683b75bf1",
+            "header_version": "1.0.1",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "copyText",
+                    "copy_able",
+                    "copyable",
+                    "errorMessage",
+                    "successMessage",
+                    "title"
+                ],
+                "emits": [
+                    "copied",
+                    "copy-error"
+                ],
+                "slots": [
+                    "default"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Layout/ApplicationLogo.vue",
+            "sha256": "32dd8fea48fa45bd2ae81a6af75fad03c0eee8412ea40fcb6b30534f82eaac4c",
+            "token_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Layout/MyLayout copy.vue",
+            "sha256": "687a7470cfc285f0d50fbb90a62f07c6837050d9801efa48a058441c5a87f7ea",
+            "token_sha256": "6803e949e8551c2a192eeb169272b1633bd08365c2d05eed5f070dc292d53909",
+            "header_version": "1.2.0",
+            "directory_versions": [
+                "1.0.2"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "AppLogo",
+                    "appName",
+                    "backgroundImage",
+                    "backgroundOverlay",
+                    "debug",
+                    "fixedLayout",
+                    "homeRoute",
+                    "loginRoute",
+                    "logoutRoute",
+                    "profileRoute",
+                    "resetDataOnLogout",
+                    "sessionInterval",
+                    "sessionRoute",
+                    "showSessionTimeout",
+                    "vociDiMenu"
+                ],
+                "emits": [
+                    "before-login",
+                    "before-logout",
+                    "change",
+                    "login-error",
+                    "login-success",
+                    "logout",
+                    "logout-error",
+                    "logout-success",
+                    "session-checked",
+                    "session-expired"
+                ],
+                "slots": [
+                    "default",
+                    "header",
+                    "logo",
+                    "mobile-user-menu-after",
+                    "mobile-user-menu-before",
+                    "topbar-right",
+                    "user-menu-after",
+                    "user-menu-before"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Layout/MyLayout.vue",
+            "sha256": "55f766c5e80c263b5d2a5b37ec3fab6be76f4dfcd22a8b257f8aad1cc7b946a7",
+            "token_sha256": "93e3f7fcfcb7020fde2340848623ad35b1eeee80db8cbd3460ce22a1f8a58fed",
+            "header_version": "1.2.0",
+            "directory_versions": [
+                "1.0.2"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "AppLogo",
+                    "appName",
+                    "backgroundImage",
+                    "backgroundOverlay",
+                    "debug",
+                    "fixedLayout",
+                    "homeRoute",
+                    "loginRoute",
+                    "logoutRoute",
+                    "profileRoute",
+                    "resetDataOnLogout",
+                    "sessionInterval",
+                    "sessionRoute",
+                    "showSessionTimeout",
+                    "vociDiMenu"
+                ],
+                "emits": [
+                    "before-login",
+                    "before-logout",
+                    "change",
+                    "login-error",
+                    "login-success",
+                    "logout",
+                    "logout-error",
+                    "logout-success",
+                    "session-checked",
+                    "session-expired"
+                ],
+                "slots": [
+                    "default",
+                    "header",
+                    "logo",
+                    "mobile-user-menu-after",
+                    "mobile-user-menu-before",
+                    "topbar-right",
+                    "user-menu-after",
+                    "user-menu-before"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Layout/MyLayout.vue",
+            "sha256": "8b9d693c6ca38b8124f759a34ab8102b08c808eda3cf3bb415ff14d4ba3694ea",
+            "token_sha256": "ebca5bb6c23337d776fda763f098307ec7d53b34324d1842f195775ddbfec05c",
+            "header_version": "1.2.0",
+            "directory_versions": [
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "appLogo",
+                    "appName",
+                    "backgroundImage",
+                    "backgroundOverlay",
+                    "debug",
+                    "fixedLayout",
+                    "homeRoute",
+                    "loginRoute",
+                    "logoutRoute",
+                    "profileRoute",
+                    "resetDataOnLogout",
+                    "sessionInterval",
+                    "sessionRoute",
+                    "showSessionTimeout",
+                    "vociDiMenu"
+                ],
+                "emits": [
+                    "before-login",
+                    "before-logout",
+                    "change",
+                    "login-error",
+                    "login-success",
+                    "logout",
+                    "logout-error",
+                    "logout-success",
+                    "session-checked",
+                    "session-expired"
+                ],
+                "slots": [
+                    "default",
+                    "header",
+                    "logo",
+                    "mobile-user-menu-after",
+                    "mobile-user-menu-before",
+                    "topbar-right",
+                    "user-menu-after",
+                    "user-menu-before"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Layout/MyLayout.vue",
+            "sha256": "8cf4c6dc3fe7a26df2d94c07bfaea2e1f62a1d10eddd85371e5905dfac0928e4",
+            "token_sha256": "9f7abb2db838dcb179d6c37329f39f6951c601a5bcda82ec5a92d6741963be63",
+            "header_version": "1.2.0",
+            "directory_versions": [
+                "1.1.2"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "appLogo",
+                    "appName",
+                    "backgroundImage",
+                    "backgroundOverlay",
+                    "debug",
+                    "fixedLayout",
+                    "homeRoute",
+                    "loginRoute",
+                    "logoutRoute",
+                    "profileRoute",
+                    "resetDataOnLogout",
+                    "sessionInterval",
+                    "sessionRoute",
+                    "showSessionTimeout",
+                    "vociDiMenu"
+                ],
+                "emits": [
+                    "before-login",
+                    "before-logout",
+                    "change",
+                    "login-error",
+                    "login-success",
+                    "logout",
+                    "logout-error",
+                    "logout-success",
+                    "session-checked",
+                    "session-expired"
+                ],
+                "slots": [
+                    "default",
+                    "header",
+                    "logo",
+                    "mobile-user-menu-after",
+                    "mobile-user-menu-before",
+                    "topbar-right",
+                    "user-menu-after",
+                    "user-menu-before"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Layout/MyLayout.vue",
+            "sha256": "996b4a05282d7e5f0563edb3dd08f04fc8c36c7333ac1edf16aea86d15c91e22",
+            "token_sha256": "7f2ff278eb94774560927b3f041703254701c7a6028bf1b1e05512caa4575d43",
+            "header_version": "1.2.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.1.1"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "AppLogo",
+                    "appName",
+                    "backgroundImage",
+                    "backgroundOverlay",
+                    "debug",
+                    "fixedLayout",
+                    "homeRoute",
+                    "loginRoute",
+                    "logoutRoute",
+                    "profileRoute",
+                    "resetDataOnLogout",
+                    "sessionInterval",
+                    "sessionRoute",
+                    "showSessionTimeout",
+                    "vociDiMenu"
+                ],
+                "emits": [
+                    "before-login",
+                    "before-logout",
+                    "change",
+                    "login-error",
+                    "login-success",
+                    "logout",
+                    "logout-error",
+                    "logout-success",
+                    "session-checked",
+                    "session-expired"
+                ],
+                "slots": [
+                    "default",
+                    "header",
+                    "logo",
+                    "mobile-user-menu-after",
+                    "mobile-user-menu-before",
+                    "topbar-right",
+                    "user-menu-after",
+                    "user-menu-before"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Layout/MyLayout.vue",
+            "sha256": "b5edb604edc9f5f7a3ae069f02628553a49600e4384ba7d585987a430913de70",
+            "token_sha256": "ebca5bb6c23337d776fda763f098307ec7d53b34324d1842f195775ddbfec05c",
+            "header_version": "1.2.0",
+            "directory_versions": [
+                "1.1.2"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "appLogo",
+                    "appName",
+                    "backgroundImage",
+                    "backgroundOverlay",
+                    "debug",
+                    "fixedLayout",
+                    "homeRoute",
+                    "loginRoute",
+                    "logoutRoute",
+                    "profileRoute",
+                    "resetDataOnLogout",
+                    "sessionInterval",
+                    "sessionRoute",
+                    "showSessionTimeout",
+                    "vociDiMenu"
+                ],
+                "emits": [
+                    "before-login",
+                    "before-logout",
+                    "change",
+                    "login-error",
+                    "login-success",
+                    "logout",
+                    "logout-error",
+                    "logout-success",
+                    "session-checked",
+                    "session-expired"
+                ],
+                "slots": [
+                    "default",
+                    "header",
+                    "logo",
+                    "mobile-user-menu-after",
+                    "mobile-user-menu-before",
+                    "topbar-right",
+                    "user-menu-after",
+                    "user-menu-before"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Layout/NavLink.vue",
+            "sha256": "9ce8827d7b6170ad0b6118abb9d161f5b8e0a7b01541bf4560848059f9b4ac01",
+            "token_sha256": "3ed79a699ffbbe4bccffbb73f4fd5e0247a67dce48cfd5faaab4fd202a97f4af",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "active",
+                    "badge",
+                    "badgeColor",
+                    "href"
+                ],
+                "emits": [],
+                "slots": [
+                    "default"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Layout/NavLink.vue",
+            "sha256": "fb0048b988943af657d02fe6ca3b3bc22572a79fa693adb5b76fa06dfc15758b",
+            "token_sha256": "67cc192fe8be19cdf7cf32b5a9a2a19b52720317d6f0336d669cbe86b4a58405",
+            "header_version": null,
+            "directory_versions": [
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "active",
+                    "badge",
+                    "badgeColor",
+                    "href"
+                ],
+                "emits": [],
+                "slots": [
+                    "default"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Layout/ResponsiveNavLink.vue",
+            "sha256": "d05dd2339b943296cf8e3768768014d5ef35393cfc819eb7c609fd23e4822a52",
+            "token_sha256": "02128357216eacb6ab7a7363504780fc9b0c4b2413e4183dbaa82dc65649da81",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "active",
+                    "badge",
+                    "badgeColor",
+                    "href"
+                ],
+                "emits": [],
+                "slots": [
+                    "default"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Log/MyLog.js",
+            "sha256": "06fdf067270f4433f6c2be7c66d2d4dbf1b5844006e2e144cd941818d8507b95",
+            "token_sha256": "59eca76246f71e1ab7a3366ddc54c9ca5c233615d9d7cc9d123df782e692d954",
+            "header_version": "1.1.0",
+            "directory_versions": [
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Modal/MyModal.js",
+            "sha256": "874b234267763be4901f03baad969cdb292b43620e7916003633c3f36a4049dc",
+            "token_sha256": "91b12604035e81a483c15af26618afb3b99168292db5134dd734c2dc27bc30da",
+            "header_version": "1.1.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Modal/MyModal.vue",
+            "sha256": "397b63439c5173acdbceba35ff15d14549c90af3bc86a7d2b90c46ff52a391c4",
+            "token_sha256": "8bef6240edd7c139235bf0b067a6a7f335c4ede899da80a749e1347dbfed25ab",
+            "header_version": "1.1.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "cancelText",
+                    "closable",
+                    "confirmText",
+                    "links",
+                    "message",
+                    "persistent",
+                    "showCancel",
+                    "showConfirm",
+                    "title",
+                    "type"
+                ],
+                "emits": [
+                    "cancel",
+                    "close",
+                    "confirm",
+                    "select"
+                ],
+                "slots": [
+                    "default"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Modal/MyModal.vue",
+            "sha256": "ff0a643b01da2fa79901db253cb6b7960fc0d67b9399445ec891f5eaba265959",
+            "token_sha256": "1468e5e2a3f6cfa0d29a496725db887331f95e2bce5d18a7c04b0ffc83c4b511",
+            "header_version": "1.1.0",
+            "directory_versions": [
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "cancelText",
+                    "closable",
+                    "confirmText",
+                    "links",
+                    "message",
+                    "persistent",
+                    "showCancel",
+                    "showConfirm",
+                    "title",
+                    "type",
+                    "viewFull"
+                ],
+                "emits": [
+                    "cancel",
+                    "close",
+                    "confirm",
+                    "select"
+                ],
+                "slots": [
+                    "body",
+                    "default"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Modal/MyModalContainer.vue",
+            "sha256": "022c82544bbab0bc938bf3e41d91598c1843adeac488464140cbd600d456a814",
+            "token_sha256": "cf0071752ecc029f7a5955503752ce9d5f9b6ba3dcf14bd45da91b9f07221f3d",
+            "header_version": null,
+            "directory_versions": [
+                "1.1.2"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Modal/MyModalContainer.vue",
+            "sha256": "4003bd648ed258072a0556f266b03f506cd68a5b64e70e497af396011918d59c",
+            "token_sha256": "95a74771740ed5e1d3dc503a908c0b3b1e8c8341ee460ab7fdf4244d9ea0c18c",
+            "header_version": "1.1.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Modal/MyModalContainer.vue",
+            "sha256": "b21ae98ba31fc013aebf3db37f8d83530bc004c1e8c82b7fff3e27566c45bdaf",
+            "token_sha256": "f48340efc96cea521156110d2293052465d6f7ca52fcaa9637f3296825ee456b",
+            "header_version": null,
+            "directory_versions": [
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Modal/MyModalStore.js",
+            "sha256": "175a78ed49485f7f155b7eb44dc3c316b8e5583ab148a1df398e6caa53ebccbb",
+            "token_sha256": "385517a2f9290c8778c3de19c02a25a7de8bf9c2e8831d678984324a9cd707b2",
+            "header_version": "1.1.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "MyModalStore"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Modal/useMyModal.js",
+            "sha256": "b54631fc5f3418575da66852b84803afe35556d59ba4d1c9649d7e0b3851145a",
+            "token_sha256": "8694748304d36bfcb65953e46960a6ae8c0f8c273841017bbab6921122ca00b8",
+            "header_version": "1.1.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "useMyModal"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Navigation/MyPages.vue",
+            "sha256": "9e446fb067878e6753d134b660ede719adb3c0189ef2bbd871b7a00632952e35",
+            "token_sha256": "fecf14cd792f5031accb18b3ac268ca8333e74a567262975178650e79f067fd7",
+            "header_version": "2.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "active",
+                    "ariaLabel",
+                    "pages",
+                    "scrollActiveIntoView"
+                ],
+                "emits": [
+                    "navigate"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Navigation/MyUnsavedChanges.js",
+            "sha256": "6027c357e14eae8277c224377da6b03ee197ea278f33a65e1b1e8486a3997f66",
+            "token_sha256": "5de2a787a2ee95a44b8cb2c8e18e83c2bce93f56daf61b61bb0258a1d28e8eef",
+            "header_version": null,
+            "directory_versions": [
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Pdf/MyPdfDropViewer.vue",
+            "sha256": "411034dc4e07259b9ab334f682ae0574d6e252353d434c277c40864c82450fce",
+            "token_sha256": "f680f112bc1e9c021a757c8185f7f43dd80f9ea8bd12133e51ed975db7d6fce8",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "accept",
+                    "cancelReplaceText",
+                    "dropDescription",
+                    "dropTitle",
+                    "editable",
+                    "emptyText",
+                    "error",
+                    "height",
+                    "loading",
+                    "maxSizeMb",
+                    "modelValue",
+                    "replaceText",
+                    "src",
+                    "subtitle",
+                    "success",
+                    "title"
+                ],
+                "emits": [
+                    "dropped",
+                    "error",
+                    "rejected",
+                    "replace-cancel",
+                    "replace-start",
+                    "update:modelValue"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Pdf/MyPdfViewer.vue",
+            "sha256": "ff16c8dae57bfa87b58de8602dda9c2733d466f768dd60a9f1e111e3f01e1f82",
+            "token_sha256": "b5d70a5b34c8e74edb9fd82da8e5f4261464b17a30af9c4e65c10b828050c58c",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "emptyText",
+                    "height",
+                    "src",
+                    "subtitle",
+                    "title"
+                ],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Session/MySession.js",
+            "sha256": "15b9dc6783c40def33b93dd781c7de2cb0ac70091b5056b6b325992590bf8373",
+            "token_sha256": "26f13e80f25b178ab035fd698a8f6f8c529d6769b50a2cd04a62fb24645c655f",
+            "header_version": "1.0.1",
+            "directory_versions": [
+                "1.0.1",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "MySession",
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Session/MySession.js",
+            "sha256": "8c5a1e17aa8634225a528ef420b8eda66f07f3cd8b336955f676abd9385efbde",
+            "token_sha256": "5d3738e207289a1f587860d3274d9374fb1263fa5d5d243e4d95546c9379e0af",
+            "header_version": "1.0.1",
+            "directory_versions": [
+                "1.0.2"
+            ],
+            "contract": {
+                "exports": [
+                    "MySession",
+                    "default"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Session/MySessionIndicator.vue",
+            "sha256": "59e4e465a1908a9eeea34e39284389d5ba7341acf0c43e8b077f42b4757afb16",
+            "token_sha256": "bee8c374093bb360312c1edf5bf434d547f75397b321b3eeacad8b83ba83bdb5",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "interval",
+                    "logoutUrl",
+                    "statusUrl",
+                    "warningBelow"
+                ],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Session/MySessionProvider.vue",
+            "sha256": "81eafbdce9e9c6c4aa64207bf396b023edcad9f47cec9efaf41682f383398a25",
+            "token_sha256": "78982e397406251c9734fdc486da5c57429f485b1625140e3d4dc62711af6882",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "autoStart",
+                    "expiredRedirectUrl",
+                    "interval",
+                    "logoutUrl",
+                    "redirectOnExpired",
+                    "statusUrl",
+                    "stopOnUnmount",
+                    "warningBelow"
+                ],
+                "emits": [
+                    "beforeLogout",
+                    "expired",
+                    "updated",
+                    "warning"
+                ],
+                "slots": [
+                    "default"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Session/useMySession.js",
+            "sha256": "0ec17ed50089002eba579e3b76a6c658aa4d25a2ec5d7bdda524df357094dfc9",
+            "token_sha256": "e51f0753dd1b662a707691050c4cbe9842ca6f259e0ea5901be90e52f27b6e5c",
+            "header_version": "1.0.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "useMySession"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Table/MyTable.vue",
+            "sha256": "2e3802f9811b2698adc4a862136d91f32866adf0e6c83f41c159d20eda3a442d",
+            "token_sha256": "260c18038ee300dc1bbbdf9858fb79f5090648ef3c217b24a420516ee289d35a",
+            "header_version": null,
+            "directory_versions": [
+                "1.1.1",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "columns",
+                    "emptyText",
+                    "excelLike",
+                    "filterFn",
+                    "filters",
+                    "headerFixed",
+                    "maxHeight",
+                    "rowClass",
+                    "rowKey",
+                    "rows",
+                    "search",
+                    "sortDirection",
+                    "sortKey"
+                ],
+                "emits": [
+                    "filtered-count",
+                    "processed-rows",
+                    "row-click",
+                    "row-dblclick",
+                    "update:filters",
+                    "update:sortDirection",
+                    "update:sortKey"
+                ],
+                "slots": [
+                    "append-row"
+                ]
+            },
+            "contract_complete": false
+        },
+        {
+            "path": "Table/MyTable.vue",
+            "sha256": "de53c3969700ebf53ba55960c7c429dadd850d98f502ecd850c3a21a29809ed7",
+            "token_sha256": "260c18038ee300dc1bbbdf9858fb79f5090648ef3c217b24a420516ee289d35a",
+            "header_version": null,
+            "directory_versions": [
+                "1.1.2"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "columns",
+                    "emptyText",
+                    "excelLike",
+                    "filterFn",
+                    "filters",
+                    "headerFixed",
+                    "maxHeight",
+                    "rowClass",
+                    "rowKey",
+                    "rows",
+                    "search",
+                    "sortDirection",
+                    "sortKey"
+                ],
+                "emits": [
+                    "filtered-count",
+                    "processed-rows",
+                    "row-click",
+                    "row-dblclick",
+                    "update:filters",
+                    "update:sortDirection",
+                    "update:sortKey"
+                ],
+                "slots": []
+            },
+            "contract_complete": false
+        },
+        {
+            "path": "UI/MyBadge.vue",
+            "sha256": "323eb7432b047d20ead29fa88dad080ecc5d837c57fdfadc935ccdb16a95e391",
+            "token_sha256": "ce4221362bb2726a7a7a2c077e1b2e39a96c8826d98b72d44ea9effbac3b279e",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "color",
+                    "rounded",
+                    "size"
+                ],
+                "emits": [],
+                "slots": [
+                    "default"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "UI/MyButton.vue",
+            "sha256": "c64d41c2c303944056eb8f846f0c29aa002670ea3d6dad0670b4a014b924f912",
+            "token_sha256": "67689a31e920f974eee12f06fcdf0770dc5214f8c5eba387a573daf4ae870dfa",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "block",
+                    "disabled",
+                    "icon",
+                    "iconRight",
+                    "loading",
+                    "size",
+                    "title",
+                    "type",
+                    "variant"
+                ],
+                "emits": [
+                    "click"
+                ],
+                "slots": [
+                    "default"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "UI/MyCard.vue",
+            "sha256": "cd672abba05d6a67e8a304d865b22d0db2a750e074d1f00fd616e5e09f77abe4",
+            "token_sha256": "a5365565107f8c4e1af2c116b87b60f5b9cb277e66f40cb3ff8e8f482bc3da33",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "clickable",
+                    "disabled",
+                    "padding",
+                    "selected"
+                ],
+                "emits": [],
+                "slots": [
+                    "default"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "UI/MyInput.vue",
+            "sha256": "78947d9f42444460ad939d8ee31b1fbfcf3b2e4cb2f7f6546b353556148bfe7e",
+            "token_sha256": "074272026d0345bf41440ba58a9ed8b508c1202a503400b246c22573e572387e",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "autocomplete",
+                    "autofocus",
+                    "clearable",
+                    "disabled",
+                    "error",
+                    "help",
+                    "icon",
+                    "iconRight",
+                    "id",
+                    "label",
+                    "modelValue",
+                    "name",
+                    "placeholder",
+                    "readonly",
+                    "required",
+                    "size",
+                    "type"
+                ],
+                "emits": [
+                    "blur",
+                    "change",
+                    "clear",
+                    "focus",
+                    "input",
+                    "update:modelValue"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "UI/MyInputAutocomplete.vue",
+            "sha256": "c9c45dfe1acb219deda526156ae93d31bc86d3a29dc58a96e142cc9c18c87afa",
+            "token_sha256": "9991be32923d02b78c47f45b34b7eb30cc9d7d3c568d0ec883c5d70ba6742f80",
+            "header_version": null,
+            "directory_versions": [
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "autofocus",
+                    "clearable",
+                    "disabled",
+                    "emptyText",
+                    "items",
+                    "modelValue",
+                    "placeholder",
+                    "strict"
+                ],
+                "emits": [
+                    "blur",
+                    "change",
+                    "focus",
+                    "select",
+                    "update:modelValue"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "UI/MyPanel.vue",
+            "sha256": "7c237a4c67b04442f4cea1f94466cb01e33d2a4d71dcba50ec3a74ae7fd92b84",
+            "token_sha256": "53368d37fa565b2b3e2103c99a4aa2b7a2cfbfd5f777492e39edc05eee06f81a",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "padding",
+                    "subtitle",
+                    "title"
+                ],
+                "emits": [],
+                "slots": [
+                    "default",
+                    "footer",
+                    "header"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "UI/MySplit.vue",
+            "sha256": "0e72d93fb11ea28b96879e569600caa244f96c30a44dcf9bb3e91880e96ed79b",
+            "token_sha256": "8c692768bceb6221d20343b69386121dfc008a17b73f917fc15fe1763d281cc7",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "collapseBreakpoint",
+                    "gap",
+                    "leftWidth",
+                    "reverse"
+                ],
+                "emits": [],
+                "slots": [
+                    "left",
+                    "right"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "UI/MyToolbar.vue",
+            "sha256": "d081ec4c0d20a5e8026910650a4e3ba0fade36ad6770ccb35977b8ce575cb00b",
+            "token_sha256": "0a04c2c2eb1c4cfad1cfdecc1e59affbf98376df6c7e7b0a02ec3b5d31bd4788",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "wrap"
+                ],
+                "emits": [],
+                "slots": [
+                    "center",
+                    "left",
+                    "right"
+                ]
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Utils/date.js",
+            "sha256": "9da69a4c2e2c31ff41c5043dcc86a6bd4e0d05e98d9550b7fcc3e68ac90c9316",
+            "token_sha256": "4661186c5bff77d64cba6c8174478ecd4ccc5a40ad3125ed66df11afc89d7dfd",
+            "header_version": "1.1.0",
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "addDaysMysqlDate",
+                    "formatDate",
+                    "formatDateTime",
+                    "isToday",
+                    "mysqlToday",
+                    "parseDate",
+                    "parseMysqlDate",
+                    "toMysqlDate"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiBreadcrumb.vue",
+            "sha256": "0321fa3cceba208f39d30ec393fcc7069b4f8dfae42ed3c0ce46a73917b0b27a",
+            "token_sha256": "0d6385f5b4a4cfe8dcc6ea3fbcf71bfa5e0d633eb51889b3cc55910394e62fbd",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "items"
+                ],
+                "emits": [
+                    "select"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiEmptyState.vue",
+            "sha256": "4902b7403b719ad44480787dfe913b6d419492c72bd5e2b3fff2620797a1c43e",
+            "token_sha256": "b7f9385b6bb7e5545fcb0642c355a84716faf99bd9647889aeccb5c4e07f47a6",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "editor",
+                    "saving",
+                    "version"
+                ],
+                "emits": [
+                    "create"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiExtractedBooksContent.vue",
+            "sha256": "a8f40ed47875b859d8a8a0fdeb1ed262586029f7f5124b849f5b0536565288ea",
+            "token_sha256": "bd6dba188cbd9c64afb3998f391798e1a3fc14c34ca1b60a06fab7c1689f6c6a",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "books"
+                ],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiHtmlEditor.vue",
+            "sha256": "172e142e64cacf1b1d7e832e084a153c33dd459697e95643c1bb49a2bade9745",
+            "token_sha256": "7a707bfbe8e9d55d15479823be28a423d78f6318fad9adb1d36a6d3688fbb996",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "modelValue",
+                    "node"
+                ],
+                "emits": [
+                    "update:modelValue"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiInspector.vue",
+            "sha256": "a55980b70584e8e26081f221382be6afb6a1919c1484df256fca1bf34685b017",
+            "token_sha256": "c5d6ef02123e0152301ec0c29fec5d9f502481f0dc6823af92c99ba0536f2d82",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "canPublish",
+                    "dirty",
+                    "editor",
+                    "node",
+                    "publishBlockedReason",
+                    "saving",
+                    "sections",
+                    "version",
+                    "versions"
+                ],
+                "emits": [
+                    "collapse",
+                    "select-version",
+                    "update:sections",
+                    "version-action"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiNodeContextMenu.vue",
+            "sha256": "66a87ce1f2bcd084cc22d9974fa2aa088659638c706e4d985889502413f56def",
+            "token_sha256": "e41a7b2e43e8f6df505b588e906923dbee9e4122931fed644a3924f484814151",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "node",
+                    "position"
+                ],
+                "emits": [
+                    "action",
+                    "close"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiNodeFormModal.vue",
+            "sha256": "a3b38aed416a5429c6ca2531fba66e36e5bb44a1bedab150515408a38b62b892",
+            "token_sha256": "9a04ad427f3aa887ca363b0a2ea3469378bf557c7e38bb8c747f0661509b65de",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "error",
+                    "loading",
+                    "node",
+                    "open",
+                    "operation",
+                    "siblings"
+                ],
+                "emits": [
+                    "close",
+                    "submit"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiSidebar.vue",
+            "sha256": "d7a4a97eaeb31d1914ddec98a8beebd1e49ca3f19a05cf047b5e8fb04b6b0ece",
+            "token_sha256": "825ae34cd66072d9fca2edbc8aac5a9d5471a151974b306a92c2067045d17c5c",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "editor",
+                    "expandedIds",
+                    "nodes",
+                    "search",
+                    "selectedId"
+                ],
+                "emits": [
+                    "collapse",
+                    "node-action",
+                    "node-drop",
+                    "select",
+                    "update:expandedIds"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiToolbar.vue",
+            "sha256": "b6273e825e58fc70f3341ba805c33e3e9333d71be670366ec06e1f54786c258b",
+            "token_sha256": "965bbdd30ab6fb49a997d59aa165e3258b3acf7ff3229c815efcf2a104b81e81",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "canPublish",
+                    "dirty",
+                    "editor",
+                    "maintenance",
+                    "mode",
+                    "publishBlockedReason",
+                    "saving",
+                    "search",
+                    "showRoleSimulator",
+                    "simulatedRole",
+                    "version",
+                    "wikiEditor"
+                ],
+                "emits": [
+                    "backup",
+                    "publish",
+                    "refresh",
+                    "restore",
+                    "save",
+                    "update:mode",
+                    "update:search",
+                    "update:simulatedRole"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiTreeNode.vue",
+            "sha256": "e46135a4a017e1abc5c887e0510b5c052dc377d056e86b0357e14c3d6f2b2cd0",
+            "token_sha256": "0f729885fdc284161c51790ac5465ae6e1143371c493bfb24270d953af1ff174",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "editor",
+                    "expanded",
+                    "node",
+                    "search",
+                    "selectedId"
+                ],
+                "emits": [
+                    "context",
+                    "drop",
+                    "select",
+                    "toggle"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiVersionCloneModal.vue",
+            "sha256": "3ac32e53dbb889086f9702330f3fa9543a9071deb65b4aece7569977c5322326",
+            "token_sha256": "0c077ef126f18f59470e785a56383a027b04283d733aa13dddff10e66bae86d6",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "error",
+                    "loading",
+                    "open",
+                    "version"
+                ],
+                "emits": [
+                    "close",
+                    "submit"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiVersionContextMenu.vue",
+            "sha256": "6a348a075b49eef737c1de1d30dd44b82c91a618877064c3c920859a364847e5",
+            "token_sha256": "b899cdebe1b8f367b6e9f2d93a74bda22919a916470d3b296b24639e8ec30e9a",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "position",
+                    "version"
+                ],
+                "emits": [
+                    "action",
+                    "close"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiViewer.vue",
+            "sha256": "845ebd6ffe1a9e0da23e04ef2cbeda88ebcf6480ab2b137dba17fb6fc257b1f2",
+            "token_sha256": "69565d0c24c155ab3ff482b29e865925437313fbdff527a93f547e5955da2ec7",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "documents",
+                    "html",
+                    "loading",
+                    "node"
+                ],
+                "emits": [
+                    "activate"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiVisualEditor.vue",
+            "sha256": "fabad2e107edbd43355d4f246c7a05ce8e3f46308c4cd43dbc17299e48919331",
+            "token_sha256": "a6651f9de7820200a3ea366280d2d1f468026ce5b79814b5fc225d26cd1a2e56",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "modelValue",
+                    "node"
+                ],
+                "emits": [
+                    "update:modelValue"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Components/MyWikiWorkspace.vue",
+            "sha256": "1196a5e2302280d6d8161d76cbacde8dd689a591b994e65a6c85840fb0ed15dc",
+            "token_sha256": "9503260811bfc5551863aae88502f9c7c37c6ff1bf3c26e49c2e563b7489722d",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "breadcrumbs",
+                    "documents",
+                    "html",
+                    "loading",
+                    "mode",
+                    "node"
+                ],
+                "emits": [
+                    "activate",
+                    "select",
+                    "update:html"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Composables/useMyWiki.js",
+            "sha256": "06a59224b31059e5e3d42e1ef39b18deef57a3cfd51fe9c51a2017a208d323bd",
+            "token_sha256": "ac9bf1873b19ed7dfdcb68b4a48945d1bd438d9f6cd8bb65c61d56b06b3f6566",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "useMyWiki"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Composables/useMyWikiExtractedBooks.js",
+            "sha256": "089199febf0ea2fc0e0597419b4e85f3be57cc65ce60719f61b5ae15bea3e08b",
+            "token_sha256": "d59466ed058fe8f91038ae2d8b707a0653f91afc710e6370f62503624389d9c2",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "useMyWikiExtractedBooks"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Composables/useMyWikiLayout.js",
+            "sha256": "f90ca51a2ce6d2a16e143fd0efc5bd9627f697c24601a83037d85ac7856c3cf1",
+            "token_sha256": "3af6b3e4bf594a7d40ac63853f888db61a9b1dbf672041041273ce0b8727c908",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "useMyWikiLayout"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/MyWiki.vue",
+            "sha256": "1a7fea2103aadf231c92ebcf8182fb18881d608df59cf0990d20df6e20444bc9",
+            "token_sha256": "be0316746c5a6f23c58c7a048722868a1abc5dca1e56b11b03b52cc7eece03f0",
+            "header_version": null,
+            "directory_versions": [
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "editor",
+                    "onlyVisible",
+                    "search",
+                    "showRoleSimulator",
+                    "versionId"
+                ],
+                "emits": [
+                    "error",
+                    "loaded",
+                    "node-action",
+                    "node-drop",
+                    "update:search"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/MyWiki.vue",
+            "sha256": "370d6eb680ee641f725c4dc5596730c94a22cbbe4c2a9a063dbb2eb0ccd9e973",
+            "token_sha256": "86cbd9676f16084f5010942d3486e6bf1c52700bf51478736503c1186e8d7233",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "editor",
+                    "onlyVisible",
+                    "search",
+                    "showRoleSimulator",
+                    "versionId"
+                ],
+                "emits": [
+                    "error",
+                    "loaded",
+                    "node-action",
+                    "node-drop",
+                    "update:search"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/MyWikiExtractedBooks.vue",
+            "sha256": "3535bf1c5a61a7e2a5538ee345eb054c0a5e9701e96fa6b5164e5060df58cc08",
+            "token_sha256": "f17155ef600e97a5e03698e487c444f4012248e05f357c23357bf2ae410ea73d",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "books",
+                    "emptyMessage",
+                    "showSidebar",
+                    "treeSource"
+                ],
+                "emits": [
+                    "error",
+                    "loaded",
+                    "missing"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/MyWikiExtractedBooks.vue",
+            "sha256": "ad4c7061318863e2d6b00d6f0f462b9ee7ef745e9a8a2c4768fb3d92c9a7be9e",
+            "token_sha256": "e7109ec9a6ce562f2835f07fe4c030756f27487fac842b0ecddee8de475b44e0",
+            "header_version": null,
+            "directory_versions": [
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "default"
+                ],
+                "props": [
+                    "books",
+                    "emptyMessage",
+                    "showSidebar",
+                    "treeSource"
+                ],
+                "emits": [
+                    "error",
+                    "loaded",
+                    "missing"
+                ],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Services/MyWikiApi.js",
+            "sha256": "51c720b05e66acbff827d52a06a1043fdc1e52bbb1c22b5b7e223ff3cc293381",
+            "token_sha256": "cd925c92b379bceaf419893ef77e8feb40a74498c081c61d292283da36b699b4",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "MyWikiApi"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        },
+        {
+            "path": "Wiki/Utilities/wikiTree.js",
+            "sha256": "c6f4c8dff824b6d727914ae3e0c8ec50bc178ca9a764565d7fc82899e8186a84",
+            "token_sha256": "043c444cf50760f4b91a9013e683de114204f191927da458fb4712b9eeeecea6",
+            "header_version": null,
+            "directory_versions": [
+                "1.0.1",
+                "1.0.2",
+                "1.1.1",
+                "1.1.2",
+                "1.1.4"
+            ],
+            "contract": {
+                "exports": [
+                    "flattenWikiTree",
+                    "normalizeWikiTree",
+                    "wikiNodePath"
+                ],
+                "props": [],
+                "emits": [],
+                "slots": []
+            },
+            "contract_complete": true
+        }
+    ]
+}

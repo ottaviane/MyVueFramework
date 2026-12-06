@@ -1,0 +1,102 @@
+{
+  "component": "MyConfig definitions Session",
+  "version": "0.1.0",
+  "updated": "2026-12-04",
+  "definitions": [
+    {
+      "key": "session.lifetime_minutes",
+      "category": "Session",
+      "default": null,
+      "type": "integer",
+      "unit": "min",
+      "user_overridable": false,
+      "apply_mode": "prossima richiesta prima del driver; vedi DESIGN",
+      "description": "Durata effettiva della sessione Laravel",
+      "origin": "src/Session/UserActivity.php:37 (config Laravel session.lifetime)",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": true,
+      "depends_on": [],
+      "rules": {
+        "min": 1,
+        "max": 10080
+      },
+      "default_from": "session.lifetime"
+    },
+    {
+      "key": "session.poll_interval_ms",
+      "category": "Session",
+      "default": 30000,
+      "type": "integer",
+      "unit": "ms",
+      "user_overridable": false,
+      "apply_mode": "riavvio controllato del timer singleton",
+      "description": "Intervallo di polling MySession",
+      "origin": "resources/js/Session/MySession.js:31",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "min": 1000,
+        "max": 300000
+      }
+    },
+    {
+      "key": "layout.session_interval_ms",
+      "category": "Session",
+      "default": 10000,
+      "type": "integer",
+      "unit": "ms",
+      "user_overridable": false,
+      "apply_mode": "riavvio controllato, nessun secondo singleton",
+      "description": "Intervallo di polling nel layout",
+      "origin": "resources/js/Layout/MyLayout.vue:93",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "min": 1000,
+        "max": 300000
+      }
+    },
+    {
+      "key": "session.warning_below_seconds",
+      "category": "Session",
+      "default": 300,
+      "type": "integer",
+      "unit": "s",
+      "user_overridable": false,
+      "apply_mode": "prossima lettura sessione",
+      "description": "Soglia di avviso della sessione",
+      "origin": "resources/js/Session/MySession.js:31",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [
+        "session.lifetime_minutes"
+      ],
+      "rules": {
+        "min": 0,
+        "max": 604800
+      }
+    }
+  ]
+}

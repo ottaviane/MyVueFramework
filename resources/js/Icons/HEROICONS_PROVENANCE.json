@@ -1,0 +1,69 @@
+{
+  "library": "@heroicons/vue",
+  "version": "2.2.0",
+  "upstream": "https://github.com/tailwindlabs/heroicons/tree/v2.2.0",
+  "license": "MIT",
+  "copyright": "Tailwind Labs, Inc.",
+  "adaptations": "Wrapper Vue conservati; stroke-width 2 anziché 1.5 upstream. Tracciati e attributi path invariati.",
+  "icons": {
+    "CheckIcon": {
+      "source": "24/outline/CheckIcon.js",
+      "sourceSha256": "f447fffd1d59ae472184adb2598ebea45318b0f98cfd10841a7368ea622cee45",
+      "pathsSha256": "4390f2be79ac8e2d850a9dee9b0cf8706e2d897c3aed0bf175f58e4e898d9ea8",
+      "svgUrl": "https://raw.githubusercontent.com/tailwindlabs/heroicons/v2.2.0/optimized/24/outline/check.svg",
+      "svgSha256": "a38b003121485ad864240dd3145324deae133485f3ed28a8a9d99747912c5f18",
+      "verifiedAgainstPinnedUpstream": true
+    },
+    "CloseIcon": {
+      "source": "24/outline/XMarkIcon.js",
+      "sourceSha256": "8f01ca6b93a26807cbd8e7114f6bfbcac6944c0d5ba3b2aae31b91dce53097f3",
+      "pathsSha256": "27b43290a846ece759eb58fad063314a51760c30b65134dc6ddba2ad3f5d13cd",
+      "svgUrl": "https://raw.githubusercontent.com/tailwindlabs/heroicons/v2.2.0/optimized/24/outline/x-mark.svg",
+      "svgSha256": "f44f8d4070a779c324f07a199122b4cc8686b5a8d9705727dc38d0cfd3bb27ec",
+      "verifiedAgainstPinnedUpstream": true
+    },
+    "DownloadIcon": {
+      "source": "24/outline/ArrowDownTrayIcon.js",
+      "sourceSha256": "497de6c98055a452fd294e76c0fc2de776c6e66ec8eebe1cdf60f69f53d6c6fa",
+      "pathsSha256": "115de080d932c2cb0a471443471a7ed871cd8fea793a815da7a74f0c783f26fb",
+      "svgUrl": "https://raw.githubusercontent.com/tailwindlabs/heroicons/v2.2.0/optimized/24/outline/arrow-down-tray.svg",
+      "svgSha256": "03f6611b7a55dfc2f4fe9ab62da600ddab28e5aa418a168adfb066a76c23e44a",
+      "verifiedAgainstPinnedUpstream": true
+    },
+    "EyeIcon": {
+      "source": "24/outline/EyeIcon.js",
+      "sourceSha256": "9d43a2816834bf83448f573731948cd8601b70dddca000e833aa1ab07df9548d",
+      "pathsSha256": "faa78946516a0d5f81c6ce30d2db8bcb7c8b4532e27fce5da2b69c18fca0e531",
+      "svgUrl": "https://raw.githubusercontent.com/tailwindlabs/heroicons/v2.2.0/optimized/24/outline/eye.svg",
+      "svgSha256": "8675cdf88fcee205365bd63ede9af76b13dce1b1d76965f317043e15ec33172b",
+      "verifiedAgainstPinnedUpstream": true
+    },
+    "PencilIcon": {
+      "source": "24/outline/PencilIcon.js",
+      "sourceSha256": "52abd91c135621ddf8ef05dda1192b936c7e85775761e9119942bc72849d3bed",
+      "pathsSha256": "e68295e46564f6d96ddac3a737059d812c3d4955bb0c40dc04e43c1add4e8d49",
+      "svgUrl": "https://raw.githubusercontent.com/tailwindlabs/heroicons/v2.2.0/optimized/24/outline/pencil.svg",
+      "svgSha256": "4bfe99be65b4aa2784dfa48e71cc86edd7cf592efd8b46b82803ced4652ff21e",
+      "verifiedAgainstPinnedUpstream": true
+    },
+    "TrashIcon": {
+      "source": "24/outline/TrashIcon.js",
+      "sourceSha256": "e42ee7976bd694d869bed76c57d93e70b8a17891d7ca2df3d3bbafc9465690e9",
+      "pathsSha256": "4a19ecdd253dbb55fd0ff478024d769586bb4153b537933fb3d00a40caa6f234",
+      "svgUrl": "https://raw.githubusercontent.com/tailwindlabs/heroicons/v2.2.0/optimized/24/outline/trash.svg",
+      "svgSha256": "54ec722a29978d7f64a81d6222e071f88b42d80179216b3b5beccfa9e1ec2135",
+      "verifiedAgainstPinnedUpstream": true
+    },
+    "UploadIcon": {
+      "source": "24/outline/ArrowUpTrayIcon.js",
+      "sourceSha256": "994cc2ab37324b6f879362c49d0ae4311402572c4a16f2afaa97c5310eaaa546",
+      "pathsSha256": "48a6302dd826893ca127ad1d4ac28c798dee63d1c7f912b4e502049b3a7b2fef",
+      "svgUrl": "https://raw.githubusercontent.com/tailwindlabs/heroicons/v2.2.0/optimized/24/outline/arrow-up-tray.svg",
+      "svgSha256": "db18c4af25690e8c6fbd510786b897ede74af0b21142b7f52e24eb44190518cc",
+      "verifiedAgainstPinnedUpstream": true
+    }
+  },
+  "npmIntegrity": "sha512-G3dbSxoeEKqbi/DFalhRxJU4mTXJn7GwZ7ae8NuEQzd1bqdd0jAbdaBZlHPcvPD2xI1iGzNVB4k20Un2AguYPw==",
+  "licenseUrl": "https://raw.githubusercontent.com/tailwindlabs/heroicons/v2.2.0/LICENSE",
+  "licenseSha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+}

@@ -1,0 +1,87 @@
+{
+  "component": "MyConfig definitions Theme",
+  "version": "0.2.0",
+  "updated": "2026-12-04",
+  "definitions": [
+    {
+      "key": "theme.button_variant",
+      "category": "Theme",
+      "default": "secondary",
+      "type": "enum",
+      "unit": "—",
+      "user_overridable": true,
+      "apply_mode": "prossima istanza",
+      "description": "Variante grafica dei pulsanti",
+      "origin": "resources/js/UI/MyButton.vue:44",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "enum": [
+          "primary",
+          "secondary",
+          "success",
+          "danger",
+          "warning",
+          "ghost"
+        ]
+      }
+    },
+    {
+      "key": "theme.badge_color",
+      "category": "Theme",
+      "default": "secondary",
+      "type": "enum",
+      "unit": "—",
+      "user_overridable": true,
+      "apply_mode": "prossima istanza",
+      "description": "Colore dei badge",
+      "origin": "resources/js/UI/MyBadge.vue:30",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "enum": [
+          "primary",
+          "secondary",
+          "success",
+          "warning",
+          "danger",
+          "info"
+        ]
+      }
+    },
+    {
+      "key": "theme.active",
+      "category": "Theme",
+      "default": "classic",
+      "type": "enum",
+      "unit": "—",
+      "user_overridable": false,
+      "apply_mode": "immediato nel documento; altre sessioni alla rilettura MyConfig",
+      "description": "Tema grafico generale dell’applicazione",
+      "origin": "Theme/themes.json",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "enum_from": "mytheme"
+      }
+    }
+  ]
+}

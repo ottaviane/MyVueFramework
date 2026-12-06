@@ -1,0 +1,93 @@
+{
+  "component": "MyConfig definitions Modal",
+  "version": "0.1.0",
+  "updated": "2026-12-04",
+  "definitions": [
+    {
+      "key": "modal.confirm_text",
+      "category": "Modal",
+      "default": "Conferma",
+      "type": "string",
+      "unit": "—",
+      "user_overridable": false,
+      "apply_mode": "prossima modale; metodi specializzati preservati",
+      "description": "Etichetta di conferma delle modali",
+      "origin": "resources/js/Modal/MyModal.js:51",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "min_length": 1,
+        "max_length": 80
+      }
+    },
+    {
+      "key": "modal.cancel_text",
+      "category": "Modal",
+      "default": "Annulla",
+      "type": "string",
+      "unit": "—",
+      "user_overridable": false,
+      "apply_mode": "prossima modale; metodi specializzati preservati",
+      "description": "Etichetta di annullamento delle modali",
+      "origin": "resources/js/Modal/MyModal.js:51",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "min_length": 1,
+        "max_length": 80
+      }
+    },
+    {
+      "key": "modal.closable",
+      "category": "Modal",
+      "default": true,
+      "type": "boolean",
+      "unit": "—",
+      "user_overridable": false,
+      "apply_mode": "prossima modale; metodi specializzati preservati",
+      "description": "Modali chiudibili",
+      "origin": "resources/js/Modal/MyModal.js:51",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {}
+    },
+    {
+      "key": "modal.persistent",
+      "category": "Modal",
+      "default": false,
+      "type": "boolean",
+      "unit": "—",
+      "user_overridable": false,
+      "apply_mode": "prossima modale; metodi specializzati preservati",
+      "description": "Modali persistenti",
+      "origin": "resources/js/Modal/MyModal.js:51",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {}
+    }
+  ]
+}

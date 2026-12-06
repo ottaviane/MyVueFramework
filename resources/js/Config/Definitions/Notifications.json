@@ -1,0 +1,51 @@
+{
+  "component": "MyConfig definitions Notifications",
+  "version": "0.1.0",
+  "updated": "2026-12-04",
+  "definitions": [
+    {
+      "key": "notifications.timeout_ms",
+      "category": "Notifications",
+      "default": 4000,
+      "type": "integer",
+      "unit": "ms",
+      "user_overridable": true,
+      "apply_mode": "prossimo avviso",
+      "description": "Durata predefinita delle notifiche",
+      "origin": "resources/js/Alert/MyAlert.js:23",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "min": 0,
+        "max": 60000,
+        "zero_or_min": 250
+      }
+    },
+    {
+      "key": "notifications.closable",
+      "category": "Notifications",
+      "default": true,
+      "type": "boolean",
+      "unit": "—",
+      "user_overridable": true,
+      "apply_mode": "prossimo avviso",
+      "description": "Notifiche chiudibili",
+      "origin": "resources/js/Alert/MyAlert.js:23",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {}
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "component": "MyConfig definitions Files",
+  "version": "0.1.0",
+  "updated": "2026-12-04",
+  "definitions": [
+    {
+      "key": "files.drop_max_mib",
+      "category": "Files",
+      "default": 20,
+      "type": "number",
+      "unit": "MiB",
+      "user_overridable": false,
+      "apply_mode": "prossima istanza",
+      "description": "Limite di selezione file nel browser",
+      "origin": "resources/js/File/MyFileDropField.vue:54",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "min": 0.01,
+        "max": 20
+      }
+    },
+    {
+      "key": "files.pdf_viewer_height",
+      "category": "Files",
+      "default": "420px",
+      "type": "CSS length",
+      "unit": "CSS",
+      "user_overridable": true,
+      "apply_mode": "prossima istanza",
+      "description": "Altezza del visualizzatore PDF",
+      "origin": "resources/js/Pdf/MyPdfViewer.vue:41",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "units": [
+          "px",
+          "rem",
+          "vh"
+        ],
+        "max": 4096,
+        "max_by_unit": {
+          "px": 4096,
+          "rem": 256,
+          "vh": 100
+        }
+      }
+    },
+    {
+      "key": "files.pdf_drop_viewer_height",
+      "category": "Files",
+      "default": "620px",
+      "type": "CSS length",
+      "unit": "CSS",
+      "user_overridable": true,
+      "apply_mode": "prossima istanza",
+      "description": "Altezza del visualizzatore PDF con caricamento",
+      "origin": "resources/js/Pdf/MyPdfDropViewer.vue:45",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "units": [
+          "px",
+          "rem",
+          "vh"
+        ],
+        "max": 4096,
+        "max_by_unit": {
+          "px": 4096,
+          "rem": 256,
+          "vh": 100
+        }
+      }
+    },
+    {
+      "key": "files.documentation_max_kib",
+      "category": "Files",
+      "default": 20480,
+      "type": "integer",
+      "unit": "KiB",
+      "user_overridable": false,
+      "apply_mode": "prossima richiesta server",
+      "description": "Limite upload PDF Documentazione sul server",
+      "origin": "src/Documentazione/Http/DocDocumentController.php:28",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": true,
+      "depends_on": [],
+      "rules": {
+        "min": 1,
+        "max": 20480
+      }
+    }
+  ]
+}

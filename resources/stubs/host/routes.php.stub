@@ -1,0 +1,24 @@
+<?php
+/** MyVueFramework HOST — 0.1.1 — 2026-12-05. Nessun account o Gate amministrativo predefinito. */
+use Illuminate\Support\Facades\Route;
+
+// Protezione indipendente dall’attivazione auth Package: usa il guard Laravel HOST.
+Route::middleware(['web', 'auth', \App\Http\Middleware\MyVueHandleInertiaRequests::class])
+    ->group(function () {
+        $route = Route::get('/myvue', fn () => \Inertia\Inertia::render('MyVue/Home', [
+            'myvueHost' => [
+                'auth' => (bool) config('myvue-framework.auth.enabled'),
+                'session' => (bool) config('myvue-framework.session.enabled'),
+                'loginRoute' => config('myvue-framework.auth.routes.login_name'),
+                'logoutRoute' => config('myvue-framework.auth.routes.logout_name'),
+                'sessionRoute' => config('myvue-framework.session.routes.name'),
+            ],
+        ]))->name('myvue.host.home');
+        if (config('myvue-framework.config.enabled')) {
+            Route::get('/myvue/config', function () {
+                $ability = config('myvue-framework.config.abilities.view');
+                abort_unless(is_string($ability) && $ability !== '' && \Illuminate\Support\Facades\Gate::allows($ability), 403);
+                return \Inertia\Inertia::render('MyVue/Config');
+            })->name('myvue.host.config');
+        }
+    });

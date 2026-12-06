@@ -1,0 +1,8 @@
+// MyVueFramework — configurazione iniziale 0.2.0 — 2026-12-05; generata solo se il file è assente.
+import { defineConfig } from 'vite'
+import laravel from 'laravel-vite-plugin'
+import { withMyVueFramework } from './myvue.vite.mjs'
+
+export default withMyVueFramework(defineConfig({
+    plugins: [laravel({ input: [{{CSS_ENTRY}}, {{JS_ENTRY}}], refresh: true })],
+}))

@@ -1,0 +1,7 @@
+<?php
+/**
+ * MyVueFramework — attivazioni HOST, versione 0.1.0, aggiornamento 2026-12-02.
+ * Gestite dall'installer senza riscrivere configurazioni o credenziali dell'host.
+ * Sono ammesse soltanto le chiavi enabled dichiarate dal catalogo del pacchetto.
+ */
+return {{FLAGS}};

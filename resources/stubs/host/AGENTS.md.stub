@@ -1,0 +1,32 @@
+# Direttive MyVueFramework per l’applicazione HOST
+
+Template 0.1.0 — 2026-12-06. Integrare nell’AGENTS.md HOST esistente, senza sostituirne
+le direttive. Adattare i riferimenti relativi alla struttura effettiva del progetto.
+
+- L’applicazione possiede utenti, autorizzazioni, rotte, pagine e personalizzazioni.
+  MyVueFramework implementa servizi e componenti generici; non copiarli nell’HOST.
+- Prima di intervenire verificare composer.json/lock, metadati Composer, percorso
+  reale e symlink del pacchetto. Lo stato dichiarato non prova quello effettivo.
+- RELEASE: pacchetto da tag, trattare vendor come installazione distribuibile.
+  Non correggerlo direttamente: proporre il passaggio a un checkout di sviluppo.
+- DEVELOPMENT: modificare esclusivamente il checkout Git locale effettivamente
+  collegato dal repository Composer path/symlink. Leggere il suo AGENTS.md.
+  Potrebbe essere condiviso fra più HOST: documentare le applicazioni interessate.
+- SNAPSHOT: specifico commit remoto, non una release e non un checkout autorevole
+  per modifiche permanenti. Preservare eventuali modifiche locali prima di cambiarlo.
+- I comandi myvue:dev/release/snapshot preparano un piano e un runner privato
+  esterno a vendor. Eseguire il secondo passo soltanto dopo la fine di Artisan,
+  secondo DEVELOPMENT_MODE.md. Non lanciare Composer parallelo al runner.
+  Conservare journal/backup e non distribuire i manifest operativi .myvue-*.composer.*.
+- Un difetto generico si corregge nel repository framework, con header/versione,
+  API e CHANGELOG; un requisito applicativo si realizza nell’HOST tramite i punti
+  di estensione pubblici. Non mascherare difetti Package con workaround HOST.
+- Prima di cambiare il collegamento Composer controllare modifiche non committate,
+  branch, upstream, commit locali e lock degli altri HOST; non dedurre sincronizzazione
+  remota da riferimenti locali non aggiornati. Non eseguire fetch senza autorizzazione.
+- Non eseguire automaticamente commit/push/pull/merge/reset/clean, pubblicazioni o
+  sostituzioni di checkout. Non cancellare sorgenti Legacy o modifiche locali.
+- Non portare percorsi personali, repository path o credenziali in manifest/lock
+  distribuibili. DEVELOPMENT è vietato in produzione; .env e segreti restano privati.
+- Installazioni, migration, seed, build e collaudi rispettano sempre le autorizzazioni
+  dell’utente. Ogni sequenza terminale inizia con clear.

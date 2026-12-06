@@ -1,0 +1,68 @@
+/* MyTheme Design Tokens — versione 0.2.0 — 2026-12-04.
+ * Palette esclusivamente nel catalogo Theme/themes.json; variabili applicate da bootstrap/MyTheme.
+ * Tailwind 4: alias semantici statici, nessuna generazione dinamica di utility. */
+@theme inline {
+    --color-my-primary: var(--my-primary);
+    --color-my-on-primary: var(--my-on-primary);
+    --color-my-primary-hover: var(--my-primary-hover);
+    --color-my-primary-active: var(--my-primary-active);
+    --color-my-secondary: var(--my-secondary);
+    --color-my-on-secondary: var(--my-on-secondary);
+    --color-my-secondary-hover: var(--my-secondary-hover);
+    --color-my-accent: var(--my-accent);
+    --color-my-on-accent: var(--my-on-accent);
+    --color-my-background: var(--my-background);
+    --color-my-surface: var(--my-surface);
+    --color-my-surface-alt: var(--my-surface-alt);
+    --color-my-surface-hover: var(--my-surface-hover);
+    --color-my-surface-active: var(--my-surface-active);
+    --color-my-overlay: var(--my-overlay);
+    --color-my-text: var(--my-text);
+    --color-my-text-muted: var(--my-text-muted);
+    --color-my-text-disabled: var(--my-text-disabled);
+    --color-my-text-inverse: var(--my-text-inverse);
+    --color-my-link: var(--my-link);
+    --color-my-link-hover: var(--my-link-hover);
+    --color-my-border: var(--my-border);
+    --color-my-border-strong: var(--my-border-strong);
+    --color-my-focus: var(--my-focus);
+    --color-my-selection: var(--my-selection);
+    --color-my-on-selection: var(--my-on-selection);
+    --color-my-disabled: var(--my-disabled);
+    --color-my-header: var(--my-header);
+    --color-my-header-text: var(--my-header-text);
+    --color-my-footer: var(--my-footer);
+    --color-my-footer-text: var(--my-footer-text);
+    --color-my-sidebar: var(--my-sidebar);
+    --color-my-sidebar-text: var(--my-sidebar-text);
+    --color-my-navigation-hover: var(--my-navigation-hover);
+    --color-my-navigation-active: var(--my-navigation-active);
+    --color-my-input-background: var(--my-input-background);
+    --color-my-input-text: var(--my-input-text);
+    --color-my-input-border: var(--my-input-border);
+    --color-my-input-placeholder: var(--my-input-placeholder);
+    --color-my-input-focus: var(--my-input-focus);
+    --color-my-input-disabled: var(--my-input-disabled);
+    --color-my-success: var(--my-success);
+    --color-my-on-success: var(--my-on-success);
+    --color-my-success-surface: var(--my-success-surface);
+    --color-my-on-success-surface: var(--my-on-success-surface);
+    --color-my-warning: var(--my-warning);
+    --color-my-on-warning: var(--my-on-warning);
+    --color-my-warning-surface: var(--my-warning-surface);
+    --color-my-on-warning-surface: var(--my-on-warning-surface);
+    --color-my-danger: var(--my-danger);
+    --color-my-on-danger: var(--my-on-danger);
+    --color-my-danger-surface: var(--my-danger-surface);
+    --color-my-on-danger-surface: var(--my-on-danger-surface);
+    --color-my-info: var(--my-info);
+    --color-my-on-info: var(--my-on-info);
+    --color-my-info-surface: var(--my-info-surface);
+    --color-my-on-info-surface: var(--my-on-info-surface);
+    --color-my-muted: var(--my-text-muted);
+}
+@layer base {
+    body { background-color: var(--my-background); color: var(--my-text); }
+    :where(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--my-focus); outline-offset: 2px; }
+    ::selection { background-color: var(--my-selection); color: var(--my-on-selection); }
+}

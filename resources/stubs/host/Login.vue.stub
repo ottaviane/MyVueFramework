@@ -1,0 +1,32 @@
+<!-- MyVueFramework HOST — 0.1.0 — 2026-12-05. Wrapper MyLogin/useMyAuth, nessuna credenziale persistita. -->
+<script setup>
+import { ref } from 'vue'
+import axios from 'axios'
+import { Head, router } from '@inertiajs/vue3'
+import { useMyAuth } from '@MyVueFramework/Auth/useMyAuth.js'
+import MyLogin from '@MyVueFramework/Auth/MyLogin.vue'
+const auth = useMyAuth({ httpClient: axios })
+const username = ref(''), password = ref(''), logging = ref(false), error = ref('')
+async function submit() {
+    if (logging.value) return
+    logging.value = true
+    error.value = ''
+    try {
+        const result = await auth.login({ u: username.value, p: password.value })
+        router.visit(result.redirect)
+    } catch (failure) {
+        error.value = failure.response?.status === 401 ? 'Credenziali non valide.'
+            : failure.response?.status === 429 ? 'Troppi tentativi. Attendi prima di riprovare.'
+            : 'Accesso non riuscito. Riprova o ricarica la pagina.'
+    } finally {
+        password.value = ''
+        logging.value = false
+    }
+}
+</script>
+<template>
+    <Head title="Accedi" />
+    <MyLogin v-model:username="username" v-model:password="password"
+        :clean-username-domain="false" username-placeholder="Email"
+        :logging="logging" :error="error" @submit="submit" />
+</template>

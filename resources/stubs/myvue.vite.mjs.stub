@@ -1,0 +1,46 @@
+/**
+ * MyVueFramework — helper Vite, versione 0.1.0, aggiornamento 2026-12-02.
+ * Preserva configurazione e plugin HOST; aggiunge alias/dedupe e solo i plugin mancanti.
+ * Generato dall'installer; personalizzazioni preservate durante update tramite hash.
+ */
+import { mergeConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import tailwindcss from '@tailwindcss/vite'
+import { fileURLToPath } from 'node:url'
+
+async function flatten(plugins) {
+    const result = []
+    for (const item of plugins ?? []) {
+        const plugin = await item
+        if (Array.isArray(plugin)) result.push(...await flatten(plugin))
+        else if (plugin) result.push(plugin)
+    }
+    return result
+}
+
+export function withMyVueFramework(configuration) {
+    const apply = async config => {
+        const plugins = await flatten(config.plugins)
+        const additions = []
+        if (!plugins.some(plugin => plugin.name === 'vite:vue')) additions.push(vue())
+        if (!plugins.some(plugin => plugin.name?.startsWith('@tailwindcss/vite'))) additions.push(tailwindcss())
+        const aliases = config.resolve?.alias ?? {}
+        const hasAlias = Array.isArray(aliases)
+            ? aliases.some(alias => alias.find === '@MyVueFramework')
+            : Object.hasOwn(aliases, '@MyVueFramework')
+        return mergeConfig(config, {
+            plugins: additions,
+            resolve: {
+                preserveSymlinks: config.resolve?.preserveSymlinks ?? true,
+                dedupe: [...new Set([...(config.resolve?.dedupe ?? []), 'vue', 'pinia', '@inertiajs/vue3'])],
+                ...(hasAlias ? {} : { alias: [{
+                    find: '@MyVueFramework',
+                    replacement: fileURLToPath(new URL({{PACKAGE_JS}}, import.meta.url)),
+                }] }),
+            },
+        })
+    }
+    return typeof configuration === 'function'
+        ? async environment => apply(await configuration(environment))
+        : Promise.resolve(configuration).then(apply)
+}

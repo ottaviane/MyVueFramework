@@ -1,0 +1,8 @@
+<?php
+/** MyVueFramework HOST — 0.1.0 — 2026-12-05; middleware soltanto dell’area dedicata. */
+namespace App\Http\Middleware;
+
+class MyVueHandleInertiaRequests extends \Inertia\Middleware
+{
+    protected $rootView = 'myvue';
+}
