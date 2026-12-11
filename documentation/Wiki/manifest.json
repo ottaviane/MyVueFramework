@@ -38,8 +38,8 @@
     {
       "path": "documentation/Wiki/manual/CHANGELOG.md",
       "projection": "CHANGELOG.md",
-      "sha256": "53fde0adc0f2332bcf56a6df0e8c727fd6611268859a02ff8a26d79ca4172266",
-      "projection_sha256": "7a7342ee30a23f2b9c2dd5177fa959d83977609d266b9c7b903a41ab377683d6"
+      "sha256": "d75368fb52f6d579d4e41265a4f9eed1f623cafd7b400cc5b6d9818aedb41cd8",
+      "projection_sha256": "a13663078d8e0fa2e4d30ecc8f593a77656c1cc25c0bf341e1ebfb9b16c51cb8"
     },
     {
       "path": "documentation/Wiki/manual/CORE_API.md",
@@ -206,7 +206,7 @@
   ],
   "nodes": 720,
   "positions": 720,
-  "guide_sha256": "433e29ed6d89bdad99be9baf020d638a5bb467e0dfbf60d6b26a0bf21931e739",
+  "guide_sha256": "36686a57ecd40d569957711bc0f91efcbe6425538bc9b2a76bb23a5fbe25dbf6",
   "unresolved_links": [],
   "editorial_checksums": {
     "editorial.json": "2db2bcc9086aecd8020255404cd7cc7c11bdd9126051e68272473e224fcf265b",
@@ -2788,7 +2788,7 @@
     "contracts": 90
   },
   "frontend": {
-    "index_sha256": "667b68380e39d80302a560aa8244b21d6da91bd2324c8fbbbe9d6f534e501593",
+    "index_sha256": "4a89de786e1575024b8c3c83cf650e45989945aced0e4582a36ccdb36db9e26f",
     "chapters": {
       "71f2945b-6159-5d10-b065-656129f67efc": "927f97a393fc1eb0cd82a7dc6579c9e57876edf68584e2cf96f6be8e59264c8c",
       "e091ad3d-db88-5d5a-bcb9-d68ec32ac94b": "848ec2976038c070fa9996247d9e02c41d843415265884d5ff7bb6be475ba3b2",
@@ -2974,8 +2974,8 @@
       "1a075fe2-d715-507a-8926-1210c2878f21": "4df175e231e7129cf596515f4a5023d65b8f11dea92ecb78e6c93afd32a45f4f",
       "a5e4e7ab-d034-5f91-a634-49a87e7835ae": "9e6b1d8e3f1ccd0a02b30f87de0a46f1a5a1cfee1604d46226259cbbc7447614",
       "aeae926f-8055-55af-a751-db78f64d4934": "a454d14faf81fc4f756ea83ed6d5ce816eee1c16c5950c74cf3abb439f6abf3e",
-      "44f72776-1c9c-535d-bb15-5b237a94a30d": "3bfb33eea709c8a75b488ef617052a1936befe0cba64e2029d2693b11e2f4d07",
-      "ad4d6fdf-8040-55cd-8c91-c653fbdd25b1": "8300175352b3df6d24f97defbb6e8b348b3a33f40436221b7cd4fb0170c707e7",
+      "44f72776-1c9c-535d-bb15-5b237a94a30d": "d91ce0aca8adcd92116a3b8f7d8ec22940defbe10e40bfcd35fff0bf73525120",
+      "ad4d6fdf-8040-55cd-8c91-c653fbdd25b1": "150ece63332d1ae0dd6ecd54e841ff754be84a70a6441a03c3b61dc8c1b76829",
       "fb8111e0-89dc-5cd7-9d79-8617047be3f7": "4a19261d6952cb86a53c23f1c60b82db3e5d6f49c5bdf1020203efdd9202ce6a",
       "72b4816e-b72b-5bf8-814d-102f3e5f7026": "8d0e6a88a23f8bb0e324eeb8fafe365b588ef07145cbf387f48f1b4a1a0c389a",
       "001a816a-eeae-5c80-901a-62d0f96a64a1": "f29b716cdda0d767b50c411437550cb1aaaf9ae16ae4798de17578ca0b36736d"

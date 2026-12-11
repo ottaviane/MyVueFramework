@@ -7,11 +7,13 @@ Registrare in `Unreleased` ogni modifica significativa fino a una release autori
 
 ## Unreleased
 
-Nessuna nuova funzionalità dopo il Feature Freeze della beta.2.
+Sviluppi successivi alla pubblicazione di **v1.2.0-beta.2**.
+
+Nessuna modifica ancora registrata.
 
 ## [1.2.0-beta.2] - 2026-12-11
 
-Pre-release; sezione predisposta per il tag, pubblicazione soggetta ad autorizzazione.
+Pre-release pubblicata su GitHub e Packagist. Il tag e l’archivio della release rimangono immutabili.
 
 - PdfService0.2.1: generazione consentita solo tramite lanciatore fidato; rimosso
   il percorso diretto non qualificato. Modulo opzionale e disattivato per default.
