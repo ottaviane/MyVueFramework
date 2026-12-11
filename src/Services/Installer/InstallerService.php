@@ -1,8 +1,8 @@
 <?php
 /**
  * File: src/Services/Installer/InstallerService.php
- * Versione componente: 0.7.0
- * Aggiornamento: 2026-12-06
+ * Versione componente: 0.9.0
+ * Aggiornamento: 2026-12-08
  * Scopo: Costruzione del piano install/update: merge dei manifest, flag moduli, frontend e migration solo predisposte.
  * Area HOST dedicata opt-in e chiusura transitiva dopo i prerequisiti; API in INSTALLATION.md.
  * Pianifica senza scritture; attiva soltanto moduli con prerequisiti verificati. Esecuzione demandata al comando e ai servizi dedicati.
@@ -36,7 +36,7 @@ class InstallerService
     }
 
     /** Rivalutazione post-migration in un Laravel nuovo, senza scritture nel figlio.
-     * Restituisce soltanto piano flag booleani, blocchi e requisiti; mai configurazioni HOST.
+     * Restituisce piano flag, blocchi, requisiti e istruzioni correnti; mai configurazioni HOST.
      * Il processo padre mantiene lock, consenso, backup, CAS e checkpoint. API: INSTALLATION.md.
      */
     public function freshActivation(array $selection, bool $frontend, bool $publishing, bool $updating, array $paths, array $host): array
@@ -55,7 +55,8 @@ class InstallerService
                 || !in_array($result['operation']['status'] ?? null, ['CREATE', 'MODIFY', 'UNCHANGED'], true)
                 || !is_string($result['operation']['content'] ?? null)
                 || !is_array($result['requirements'] ?? null) || !is_array($result['blocked'] ?? null)
-                || !is_array($result['modules'] ?? null)) throw new \RuntimeException();
+                || !is_array($result['modules'] ?? null) || !is_array($result['manual'] ?? null)
+                || array_filter($result['manual'], fn ($instruction) => !is_string($instruction))) throw new \RuntimeException();
             return $result;
         } catch (\Throwable) {
             // Non inoltrare stdout/stderr HOST, eccezioni o configurazioni nei log/checkpoint.
@@ -122,10 +123,16 @@ class InstallerService
         foreach (array_diff_key($blockedModules, $directBlocks) as $name => $reason) $operations[] = $this->files->blocked('modulo:'.$name, $reason);
         $allowed = array_values(array_diff($selected, array_keys($blockedModules)));
 
+        if(in_array('pdf_render',$selected,true)) {
+            $pdfPath=$this->files->path('config/myvue-pdf.php');
+            if(!is_file($pdfPath)||($state['hashes']['config/myvue-pdf.php']??null)===hash_file('sha256',$pdfPath))$operation('config/myvue-pdf.php',file_get_contents(dirname(__DIR__,3).'/config/myvue-pdf.php'),'Configurazione PDF opzionale generata: aggiornamento con hash e backup.',true);
+            else $messages[]='Configurazione PDF HOST preservata integralmente; verificare manualmente i nuovi default pubblicati nel Package, senza sovrascrivere runtime, font o adapter.';
+            $manual[]='Predisporre runtime WeasyPrint 70.0/Bubblewrap/font senza installazioni implicite. Profili SQL solo se richiesti: tag myvue-pdf-profile-migrations e migration con consenso separato. Self-check: myvue:pdf check --render.';
+        }
         $configPath = 'config/myvue-framework.php';
         if (!is_file($this->files->path($configPath))) {
-            $content = file_get_contents(dirname(__DIR__, 3).'/config/myvue-framework.php');
-            if ($bootstrap) $content = "<?php\n/** Configurazione HOST generata — 0.1.1 — 2026-12-05; policy amministrative negate per default. */\nreturn ".var_export($this->host->defaults($this->configuration->defaults()), true).";\n";
+            $content = "<?php\n/** Configurazione HOST generata — 0.2.0 — 2026-12-06. */\nreturn ".var_export($this->configuration->defaults(),true).";\n";
+            if ($bootstrap) $content = "<?php\n/** Configurazione HOST generata — 0.1.1 — 2026-12-05; policy amministrative negate per default. */\nreturn ".var_export($this->host->defaults($this->configuration->defaults(), $host['scenario'] ?? 'existing'), true).";\n";
             $operation($configPath, $content, 'Pubblicazione iniziale configurazione; nessuna policy amministrativa permissiva.');
         } else {
             $messages[] = 'Configurazione PHP HOST preservata; default mancanti in memoria. Il piano può proporre la sola correzione del vecchio prefisso API generato, esclusivamente con hash corrispondente.';
@@ -219,8 +226,7 @@ class InstallerService
             $declared = $this->environment->declaredNpm($package, $name);
             if ($declared === null) $new[$entry['section']][$name] = $entry['version'];
             else {
-                preg_match('/^[\^~]?(\d+)\./', $declared, $host); preg_match('/^[\^~]?(\d+)\./', $entry['version'], $wanted);
-                if (!$host || !$wanted || $this->catalog->satisfies($host[1].'.999.999', $entry['version']) !== true) { $incompatible = true; $messages[] = 'Range HOST da valutare: '.$name.' '.$declared.'; linea richiesta '.$entry['version'].'. Nessun aggiornamento automatico.'; }
+                if (!$this->catalog->declaredCompatible($declared,$entry['version'])) { $incompatible = true; $messages[] = 'Range HOST da valutare: '.$name.' '.$declared.'; linea richiesta '.$entry['version'].'. Nessun aggiornamento automatico.'; }
             }
         }
         if ($incompatible) {

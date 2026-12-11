@@ -1,10 +1,10 @@
 <!--
 File: resources/js/HeroIcons/HeroIcon.vue
 Versione componente: 1.0.0
-Aggiornamento: 2026-12-02
+Aggiornamento: 2026-12-07
 Provenienza: Legacy/3/MyFramework/1.1.4/HeroIcons/HeroIcon.vue
 Versione storica di riferimento: 1.0.0
-Scopo: --------------------------------------------------------------------------
+Scopo: Wrapper Heroicons per nome; attributi e classi inoltrati all’icona selezionata.
 Dipendenze: vue, ./icons.js
 Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
 -->
@@ -22,10 +22,10 @@ Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
 |--------------------------------------------------------------------------
 | Scopo
 |--------------------------------------------------------------------------
-| Wrapper unico per HeroIcons.
+| Wrapper opzionale delle icone censite in icons.js.
 |
-| Tutti i componenti dell'applicazione devono utilizzare questo
-| componente invece di importare direttamente HeroIcons.
+| API name; attributi e classi HOST sono inoltrati all'icona.
+| Non impone il proprio utilizzo agli altri componenti del framework.
 |
 | Esempio:
 |

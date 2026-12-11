@@ -1,3 +1,4 @@
+<!-- Generato da documentation/Wiki/manual/THIRD_PARTY_NOTICES.md; modificare la fonte, poi build-guide.py. -->
 # Materiali di terzi e attribuzioni
 
 Aggiornamento: 2026-12-06. La licenza MIT dei sorgenti del progetto è predisposta
@@ -85,3 +86,29 @@ La preparazione pubblica riutilizza la bonifica già documentata: i materiali
 storici ritirati non tornano nella baseline né negli archivi. I riferimenti a
 lock/metadati dell’ambiente di sviluppo sono evidenze storiche, non dipendenze da
 redistribuire o una certificazione legale di ogni possibile utilizzo HOST.
+
+## MyWiki — dipendenze verificate e installate, 2026-12-07
+
+Undici pacchetti Tiptap **3.35.1** e **@floating-ui/dom 1.7.4**, esattamente le
+dodici dipendenze autorizzate in WIKI_FOUNDATIONS, sono installati in Tester e
+dichiarati nel catalogo opzionale del modulo `wiki`. Nessun servizio cloud o
+pacchetto premium obbligatorio. Package non incorpora node_modules.
+
+Prima dell’installazione: risoluzione isolata, peer dependency, disponibilità,
+integrità SHA-512 e licenze del grafo. Il lock Tester aggiunge 56 pacchetti senza
+cambiare le versioni preesistenti. Le copie effettive di LICENSE/COPYING/NOTICE dei
+56 pacchetti sono conservate in [licenses/wiki-dependencies.txt](licenses/wiki-dependencies.txt),
+inclusi Tiptap, ProseMirror, Floating UI, uuid e le rispettive dipendenze. Non
+attribuire loro la sola licenza generale del framework. Conservare queste notice
+anche nei bundle redistribuiti. Le licenze rilevate comprendono MIT, ISC, BSD-2-Clause
+e BSD-3-Clause; nessuna licenza transitiva mancante nel controllo effettuato.
+
+Audit NPM completo del lock Tester: zero vulnerabilità segnalate il 2026-12-07.
+TLS verificato con CA di sistema e strict-ssl=true; nessun bypass o certificato
+modificato. Il precedente impedimento TLS è risolto nell’ambiente corrente.
+La licenza generale MIT e tutte le attribuzioni pregresse rimangono inalterate.
+
+
+## Runtime PDF opzionale — 2026-12-08
+
+WeasyPrint 70.0 e dipendenze Python sono installati separatamente con lock/hash; nessuna wheel, venv o binario incorporato nel Package. Testi di licenza delle wheel qualificate in [licenses/pdf-runtime-dependencies.txt](licenses/pdf-runtime-dependencies.txt). Conservare le licenze del runtime, delle librerie native e dei font nei deployment: non sono sostituite dalla MIT del framework. Il tooling documentale riutilizza Chrome già disponibile, non lo redistribuisce né lo rende una dipendenza del renderer.

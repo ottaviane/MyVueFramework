@@ -1,10 +1,10 @@
 <!--
 File: resources/js/Modal/MyModalContainer.vue
-Versione componente: 1.2.0
-Aggiornamento: 2026-12-02
+Versione componente: 1.2.2
+Aggiornamento: 2026-12-07
 Provenienza: Legacy/3/MyFramework/1.1.4/Modal/MyModalContainer.vue
 Versione storica di riferimento: 1.2.0
-Scopo: --------------------------------------------------------------------------
+Scopo: Container globale delle modali; shortcut e Promise preservati.
 Dipendenze: vue, ./MyModal.vue, ./MyModal.js, ./MyModalStore.js
 Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
 -->
@@ -32,6 +32,9 @@ Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
 -->
 
 <script setup>
+import { themePortal } from '../Theme/catalog.js'
+const portalTarget = themePortal()
+
 
 import {
     onMounted,
@@ -150,6 +153,9 @@ function onKeydown(event) {
 
     const item = activeModal()
 
+    if (event.defaultPrevented) return
+    const owner = event.target?.closest?.('[data-my-modal-id]')
+    if (event.target?.closest?.('[role="dialog"]') && (!owner || owner.dataset.myModalId !== String(item?.id))) return
     if (!item) {
         return
     }
@@ -378,6 +384,7 @@ onUnmounted(() => {
 </script>
 
 <template>
+    <Teleport :to="portalTarget">
 
     <TransitionGroup
 
@@ -400,6 +407,8 @@ onUnmounted(() => {
             v-for="item in MyModalStore.items"
 
             :key="item.id"
+
+            :data-my-modal-id="item.id"
 
             :type="item.type"
 
@@ -433,4 +442,5 @@ onUnmounted(() => {
 
     </TransitionGroup>
 
+    </Teleport>
 </template>

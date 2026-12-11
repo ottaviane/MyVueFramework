@@ -1,7 +1,7 @@
 <!--
 File: resources/js/Label/MyLabel.vue
-Versione componente: 1.2.2
-Aggiornamento: 2026-12-05
+Versione componente: 1.2.3
+Aggiornamento: 2026-12-07
 MyConfig: default generali reattivi; props esplicite e API originali preservati.
 Provenienza: Legacy/3/MyFramework/1.1.4/Label/MyLabel.vue
 Versione storica di riferimento: 1.0.1
@@ -143,7 +143,7 @@ async function handleClick() {
 </script>
 
 <template>
-    <span
+    <span data-myvue-root
         :title="labelTitle"
         :role="isCopyable ? 'button' : undefined"
         :tabindex="isCopyable ? 0 : undefined"

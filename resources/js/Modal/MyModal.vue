@@ -1,7 +1,7 @@
 <!--
 File: resources/js/Modal/MyModal.vue
-Versione componente: 1.3.1
-Aggiornamento: 2026-12-04
+Versione componente: 1.3.4
+Aggiornamento: 2026-12-08
 MyConfig: default generali reattivi; props esplicite e API originali preservati.
 Provenienza: Legacy/3/MyFramework/1.1.4/Modal/MyModal.vue
 Versione storica di riferimento: 1.1.0
@@ -22,10 +22,14 @@ Contrasto: foreground coerenti con le superfici; eredità intenzionale e stati s
 |--------------------------------------------------------------------------
 -->
 
+<script>
+// Stack solo delle primitive montate: focus e tastiera appartengono al dialogo superiore.
+const activeDialogs = []
+</script>
 <script setup>
 import { useMyConfigProps } from '../Config/useMyConfig.js'
 
-import { computed } from 'vue'
+import { computed, ref, getCurrentInstance, onMounted, onBeforeUnmount, nextTick } from 'vue'
 
 const rawProps = defineProps({
     type: {
@@ -154,6 +158,51 @@ const bodyClasses = computed(() => {
     return 'px-6 py-4'
 })
 
+const dialog = ref(null)
+const titleId = 'my-modal-title-' + getCurrentInstance().uid
+let returnFocus = null, disposed = false
+const isTop = () => activeDialogs.at(-1) === dialog.value
+const focusables = () => [...(dialog.value?.querySelectorAll('a[href],button,input,textarea,select,[tabindex]') ?? [])]
+    .filter(el => !el.matches(':disabled') && el.tabIndex >= 0 && !el.closest('[inert]') && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden')
+function focusDialog() { (focusables()[0] ?? dialog.value)?.focus() }
+function keepFocus(event) {
+    // Un dialogo indipendente HOST può sovrapporsi senza appartenere alla nostra pila.
+    const external = event.target?.closest?.('[role="dialog"],dialog')
+    if (external && !external.hasAttribute('data-my-modal-root') && !dialog.value?.contains(event.target)) return
+    if (isTop() && !dialog.value.contains(event.target)) focusDialog()
+}
+function onDialogKey(event) {
+    if (!isTop() || !dialog.value?.contains(event.target) || event.defaultPrevented || event.isComposing) return
+    if (event.key === 'Escape') {
+        // Stessa semantica del container storico, anche per MyModal usato direttamente.
+        event.preventDefault(); event.stopPropagation()
+        if (!event.repeat) {
+            if (props.showCancel) emit('cancel')
+            else if (props.closable && !props.persistent) emit('close')
+        }
+    } else if (event.key === 'Tab') {
+        const list = focusables(), first = list[0], last = list.at(-1)
+        if (!first) { event.preventDefault(); dialog.value.focus() }
+        else if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog.value)) { event.preventDefault(); last.focus() }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+    }
+}
+onMounted(() => {
+    returnFocus = document.activeElement
+    activeDialogs.push(dialog.value)
+    document.addEventListener('focusin', keepFocus)
+    document.addEventListener('keydown', onDialogKey, true)
+    nextTick(() => { if (!disposed && isTop()) focusDialog() })
+})
+onBeforeUnmount(() => {
+    disposed = true
+    const wasTop = isTop(), index = activeDialogs.indexOf(dialog.value)
+    if (index >= 0) activeDialogs.splice(index, 1)
+    document.removeEventListener('focusin', keepFocus)
+    document.removeEventListener('keydown', onDialogKey, true)
+    if (wasTop && returnFocus?.isConnected) returnFocus.focus()
+})
+
 function onBackdrop() {
     if (props.persistent) return
 
@@ -162,11 +211,16 @@ function onBackdrop() {
 </script>
 
 <template>
-    <div
+    <div data-myvue-root
         class="fixed inset-0 z-[9998] flex items-center justify-center bg-my-overlay px-4"
         @mousedown.self="onBackdrop"
     >
         <div
+            ref="dialog"
+            data-my-modal-root
+            tabindex="-1"
+            :aria-labelledby="title ? titleId : undefined"
+            :aria-label="title ? undefined : 'Finestra di dialogo'"
             :class="modalClasses"
             role="dialog"
             aria-modal="true"
@@ -182,6 +236,7 @@ function onBackdrop() {
                 <div class="min-w-0 flex-1">
                     <h3
                         v-if="title"
+                        :id="titleId"
                         class="text-base font-semibold text-my-text"
                     >
                         {{ title }}
@@ -219,14 +274,15 @@ function onBackdrop() {
                     v-if="props.closable"
                     type="button"
                     class="rounded-lg p-2 text-my-muted transition hover:bg-my-surface-alt hover:text-my-text"
+                    aria-label="Chiudi finestra"
                     @click="emit('close')"
                 >
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <div :class="bodyClasses">
-                <div class="h-full overflow-auto">
+            <div v-if="$slots.body" :class="bodyClasses">
+                <div :class="props.viewFull ? 'h-full overflow-auto' : 'overflow-auto'">
                     <slot name="body" />
                 </div>
             </div>

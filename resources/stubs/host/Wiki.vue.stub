@@ -1,0 +1,10 @@
+<!-- File HOST MyWiki — Versione componente: 0.1.0 — 2026-12-07.
+Wrapper dell'originale Package, nessun catalogo, Policy, storage o editor duplicato. -->
+<script setup>
+import {usePage} from '@inertiajs/vue3'
+import {inject} from 'vue'
+import MyLayout from '@MyVueFramework/Layout/MyLayout.vue'
+import MyWiki from '@MyVueFramework/Wiki/MyWiki.vue'
+const page=usePage(),route=inject('route')
+</script>
+<template><MyLayout :route-resolver="route" :manage-session="page.props.myvueWiki?.session"><MyWiki contract="library-json-v1" :endpoint="page.props.myvueWiki?.endpoint" preferences-key="myvue.wiki.library" /></MyLayout></template>

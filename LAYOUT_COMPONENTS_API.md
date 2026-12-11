@@ -1,6 +1,7 @@
+<!-- Generato da documentation/Wiki/manual/LAYOUT_COMPONENTS_API.md; modificare la fonte, poi build-guide.py. -->
 # Layout e navigazione — API e integrazione HOST
 
-Aggiornamento: **2026-12-05**. Target **MyVueFramework 1.2.0**.
+Aggiornamento: **2026-12-07**. Target **MyVueFramework 1.2.0**.
 Nove unità: otto componenti Vue pubblici e MyUnsavedChanges, servizio di supporto
 integrato nelle prove MyPages. Tutte le nuove versioni/demo sono **Da collaudare**.
 Il gruppo base e DemoPlayground sono stati collaudati positivamente dall’utente.
@@ -9,9 +10,9 @@ Il gruppo base e DemoPlayground sono stati collaudati positivamente dall’utent
 
 Alias @MyVueFramework predisposto dall’HOST. Vue 3, CSS Tailwind 4 e bootstrap
 MyTheme richiesti per la presentazione; Inertia e Ziggy dove indicati sotto.
-Token dal catalogo centrale (20 temi, 57 token), palette invariate; cinque
+Token dal catalogo centrale (20 temi, 63 token), palette invariate; cinque
 impostazioni MyConfig aggiunte per MySplit 0.3.0. CSS HOST esplicito mantiene la propria responsabilità.
-Import/default/slot sono estratti dai sorgenti; nessun componente espone defineExpose.
+Import/default/slot sono estratti dai sorgenti; MySplit espone resetSizes().
 Gli attributi non dichiarati e i listener DOM passano alla radice secondo Vue.
 Eventi di figli, click DOM e osservazioni HOST non diventano emit del contenitore.
 Visibilità/disabled frontend non sostituiscono mai autorizzazioni backend.
@@ -215,7 +216,7 @@ function action() { /* azione HOST */ }
 
 ## MyLayout
 
-Versione **1.6.0**, [sorgente](resources/js/Layout/MyLayout.vue).
+Versione **1.10.0**, [sorgente](resources/js/Layout/MyLayout.vue).
 
 Dipendenze: `../Theme/bootstrap.js`, `../Config/useMyConfig.js`, `vue`, `@inertiajs/vue3`, `./ApplicationLogo.vue`, `./Dropdown.vue`, `./DropdownLink.vue`, `./NavLink.vue`, `./ResponsiveNavLink.vue`, `../Config/MyConfig.js`, `../Session/MySession.js`, `../Session/MySessionIndicator.vue`, `../Alert/MyAlertContainer.vue`, `../Modal/MyModalContainer.vue`, `../DocumentViewer/MyDocumentViewer.vue`, `../Events/useMyEvents.js`, `../Auth/useMyAuth.js`, `../Session/useMySession.js`, `../Data/useMyDataApp.js`.
 
@@ -277,9 +278,10 @@ non è un secondo motore sessione. bindMySessionConfig riceve impostazioni solo 
 abilitato. La sessionRoute e il resolver sono configurati prima dell’avvio.
 Non altera autenticazione Laravel o i suoi timeout; non disabilita CSRF.
 
-Eventi: before-logout senza payload, logout-success/logout su callback onSuccess
-Inertia, logout-error con errors/Error. Questi callback legacy non certificano la
-nuova semantica canonica di MyAuth. before-login/login-success/login-error/change
+Eventi: before-logout senza payload; da MyLayout 1.10.0 logout-success/logout
+richiedono esito canonico MyAuth success (identità esplicitamente guest nella
+risposta). logout-error espone soltanto reason/outcome/httpStatus, anche quando
+l’esito è incerto. Un redirect o onSuccess da soli non certificano il logout. before-login/login-success/login-error/change
 sono dichiarati ma non emessi dal codice attuale. session-expired/session-checked
 hanno funzioni interne con payload pass-through, attualmente non collegate a
 listener nel template: non promettere eventi automatici assenti. Apertura/chiusura
@@ -484,16 +486,19 @@ onBeforeUnmount(() => unregister?.())
 
 ## MySplit
 
-Versione **0.3.0**, [sorgente](resources/js/UI/MySplit.vue). Target framework 1.2.0.
+Versione **0.4.0**, [sorgente](resources/js/UI/MySplit.vue). Target framework 1.2.0.
 Evoluzione approvata dello splitter, non recupero di una barra Legacy inesistente.
 Un’istanza controlla due pannelli; altri pannelli si ottengono annidando istanze,
-senza limiti prefissati o registri globali. Stato soltanto locale, nessuna persistenza.
-Dipendenze: Vue 3, useMyConfigProps, ResizeObserver e Pointer Events del browser.
+senza limiti prefissati. Stato dimensionale locale e persistenza opzionale tramite
+MyDataApp; un registro volatile rileva chiavi concorrenti duplicate.
+Dipendenze: Vue 3, useMyConfigProps, MyDataApp, ResizeObserver e Pointer Events.
 
 ### Props definitive
 
 | Prop | Tipo / default | Semantica |
 | --- | --- | --- |
+| persistenceKey | String, null | Chiave stabile: abilita persistenza se il contesto MyDataApp è autenticato |
+| persistent | Boolean, true | false forza il comportamento volatile, anche con una chiave |
 | orientation | String, auto | horizontal, vertical, auto; auto confronta il viewport con il breakpoint |
 | resizable | Boolean, false | Barra e interazione pointer/tastiera; false non rende separatori interattivi |
 | firstSize | Number/String, null | Misura iniziale o aggiornamento esterno del primo pannello |
@@ -527,7 +532,7 @@ locali, non catalogati. Nessun aggiornamento dello storage durante il drag.
 
 Slot universali **first/second**; left/right rimangono alias. La presenza di first
 prevale su left anche se il contenuto è vuoto; analogamente second su right.
-Non cambiano significato con l’orientamento. Nessun metodo imperativo esposto.
+Non cambiano significato con l’orientamento. Il ref del componente espone resetSizes().
 
 Senza nuove misure/vincoli, preserve o orientamento esplicito, con i nuovi default
 MyConfig (auto/false), il percorso Legacy conserva leftWidth orizzontale, gap,
@@ -580,7 +585,8 @@ La prima misura di ogni asse usa il firstSize iniziale al mount, risolto nelle
 proprie unità, oppure il fallback; gli aggiornamenti esterni successivi riguardano
 soltanto l’asse attivo e non riscrivono il seed dell’altro. Una larghezza trascinata
 restituita dal v-model non diventa quindi il seed verticale. Rimontare per azzerare
-entrambi i riferimenti; non è introdotto un metodo imperativo di reset.
+entrambi i riferimenti senza persistenza; da 0.4.0 resetSizes() ripristina i default
+anche in presenza di preferenze (contratto sotto).
 
 - Entrambi false: conserva il rapporto primo/(primo+secondo) delle misure raggiunte,
   adattandolo allo spazio corrente e poi ai limiti.
@@ -589,10 +595,11 @@ entrambi i riferimenti; non è introdotto un metodo imperativo di reset.
 - Entrambi true: primo prioritario, secondo assorbe il residuo.
 
 I limiti prevalgono su preserve. La misura risultante diventa il riferimento del
-resize successivo; dopo una compressione non si conserva una seconda misura
-nascosta da ripristinare. Preserve non blocca il drag. Ogni drag/keypress aggiorna
-la memoria dell’asse. Modificare firstSize o il fallback leftWidth applicabile
-rivaluta la richiesta e i vincoli. Nessuna persistenza automatica.
+resize successivo nel comportamento volatile. Con persistenza attiva la preferenza
+originaria rimane invece autorevole e sopravvive alla compressione temporanea.
+Preserve non blocca il drag. Ogni drag/keypress aggiorna la memoria dell’asse.
+Modificare firstSize o il fallback leftWidth applicabile rivaluta richiesta e vincoli,
+senza salvare una preferenza: contratto di precedenza sotto.
 
 ### Barra, pointer e accessibilità
 
@@ -641,7 +648,7 @@ usare orientamenti espliciti quando la gerarchia deve essere indipendente dal vi
 
 Token della barra: surface-alt, surface-active, text-muted per la linea normale,
 primary per hover/drag, focus per outline; nessuna opacità globale o colore fisso.
-Palette 20 temi/57 token invariate. Contrasto statico minimo sui 20 temi:
+Palette 20 temi/63 token invariate. Contrasto statico minimo sui 20 temi:
 linea normale text-muted/surface-alt 7,86:1; linea attiva primary/surface-active
 4,50:1; focus/surface-alt 5,04:1. Verifica visiva e focus reale restano manuali. Gli sfondi dei contenuti rimangono responsabilità
 HOST; layout/overflow sono CSS locali e non dipendono da classi Tailwind costruite.
@@ -875,3 +882,192 @@ che può togliere spazio al destro: non si inventa una nuova min-width pubblica.
 
 Nessun collaudo browser eseguito dall’agente; la causa di ogni ulteriore sintomo
 specifico richiede il riscontro delle misure reali. La fase resta aperta.
+
+## MyLayout 1.7.0 — MyMenu opt-in, 2026-12-06
+
+Nuove props menu/sidebarMenu/userMenu (stringa ID o array; default null).
+MyMenu integra navigazione gerarchica desktop/mobile/sidebar/utente usando una
+sola definizione. Null mantiene il ramo storico vociDiMenu senza modifiche;
+props/slot esistenti conservati. Nessun singleton Core nuovo o avvio aggiuntivo
+MySession. [API Menu](MENU_API.md), [cataloghi/layout nativi](PAGES_API.md).
+MyPages.vue 2.1.1 storico rimane il navigatore UI; il nuovo catalogo non lo sostituisce.
+Nuovo perimetro Da collaudare; verifiche e build non estendono collaudi precedenti.
+
+## MyLayout 1.8.0 — accesso Admin nativo
+
+Prop `showAdmin: Boolean = true`, default reattivo `layout.show_admin` MyConfig;
+prop esplicita, anche false, mantiene la precedenza. Non attribuisce privilegi.
+MyInertia fornisce il collegamento autorizzato `administration.admin`, MyGroups
+le prerogative effettive. Infrastruttura disattivata, guest o utente ordinario:
+nessun collegamento. Desktop/mobile adottano NavLink/ResponsiveNavLink originali
+e token MyTheme. Deduplica destinazioni visibili anche in sottomenu/MyMenu,
+sidebar e menu utente; non deduplica in base al solo testo “Admin”.
+Non richiede Menus.js, nuove entry o wrapper HOST. Layout proprietari indipendenti.
+API motore e procedure: ADMINISTRATION_API.md. Nuovo flusso Da collaudare.
+
+## MySplit 0.3.1 — separatori discreti e composizione amministrativa
+
+Linea visibile da 1px con border-strong MyTheme, fondo neutro/trasparente; hover
+primary e focus esplicito. Area sensibile minima da 24px già esistente preservata:
+non confondere larghezza disegnata e bersaglio del puntatore. Nessuna modifica al
+solver, ai limiti, a Pointer Capture o ai contratti resize-start/resize/resize-end.
+
+MyAdministration 0.4.0 compone lo split esterno navigazione/area operativa per tutte
+le sezioni; MyGroups 0.4.0 mantiene quello interno albero/scheda. Lo split esterno è
+orizzontale e ridimensionabile da desktop, verticale con navigazione scorrevole su
+mobile. Navigazione compressa: 60px desktop / 48px mobile; larghezza estesa ricordata
+separatamente e ripristinata all’espansione. Minimi desktop 190px navigazione / 320px
+area operativa, con i consueti vincoli MySplit quando lo spazio è insufficiente.
+
+Persistenza HOST: ascoltare soltanto resize-end, ignorare cancelled e salvare solo
+source pointer o keyboard. Non collegare direttamente un valore MyDataApp persistente
+a ogni evento resize/update:firstSize: si scriverebbe durante ogni movimento.
+Le riconciliazioni automatiche container/props/orientation non sono scelte dell’utente.
+
+## MyLayout 1.9.0 e feedback operativo
+
+MyBusy attivato una volta nel bootstrap riusa il progress nativo Inertia; MyLayout
+aggiunge annuncio accessibile e avviso prolungato. Lo scope blocking application
+riguarda soltanto i contenuti, con inert/focus e overlay sotto MyModal; il polling
+silent non imposta aria-busy globale. Nessun nuovo componente grafico o token.
+SDK indipendente per layout HOST in BUSY_API.md. Collaudo visivo/focus residuo.
+
+## Correzione del setup MyLayout 1.9.1 — 2026-12-07
+
+Corretto useMyBusy: l’import era nel commento dell’header anziché nello script
+setup. Nessuna modifica delle API o dell’architettura MyBusy. Audit dei riferimenti,
+build e montaggio effettivo in Chrome con bundle produzione Tester e dati isolati
+positivi; nessun errore JavaScript iniziale. Il rendering della dashboard autenticata
+usa un payload dimostrativo isolato, senza sessioni reali o aggiramento del backend.
+
+## MySplit 0.4.0 — persistenza nativa e precedenza
+
+```vue
+<script setup>
+import { ref } from 'vue'
+import MySplit from '@MyVueFramework/UI/MySplit.vue'
+const split = ref(null)
+</script>
+<template>
+  <button type="button" @click="split.resetSizes()">Ripristina dimensioni</button>
+  <MySplit ref="split" persistence-key="admin.groups.workspace" :resizable="true" first-size="35%">
+    <template #first>Elenco</template><template #second>Dettaglio</template>
+  </MySplit>
+</template>
+```
+
+L’HOST inizializza una sola volta MyDataApp con appName e userKey stabili. Senza
+contesto inizializzato/autenticato (guest incluso), o con persistent=false, tutto
+rimane volatile. Nessuna inizializzazione di identità o cancellazione di dati HOST
+nel componente. HTML id non è una chiave di persistenza. Usare una persistenceKey
+distinta per ciascuna istanza simultanea, anche annidata; riutilizzarla fra pagine
+per riprendere la stessa preferenza. Ammessi 1..120 caratteri alfanumerici, punto,
+trattino, underscore e due punti; inizio alfanumerico, segmenti punto non vuoti,
+nessun segmento __proto__/prototype/constructor. Collisioni simultanee: seconda
+istanza volatile, evento persistence-error con reason=duplicate-persistence-key.
+Altri reason: invalid-persistence-key, invalid-saved-size, storage-unavailable.
+MyDataApp resta responsabile del fallback dello storage eventualmente indisponibile.
+
+La chiave interna è myvue.split.<persistenceKey>, scope user, local/permanent;
+non impostata per il reset logout/login. Record version=1 con horizontal e vertical
+indipendenti, ciascuno null oppure {first,second,available} in px. Nessun accesso
+allo storage del browser fuori da MyDataApp. Cambio identità/app/chiave cancella
+l’interazione in corso, sgancia il contesto precedente e legge quello nuovo senza
+salvare accidentalmente la misura precedente.
+
+Precedenza:
+
+1. Al mount/ripristino/cambio asse la preferenza valida prevale sul seed firstSize;
+   in sua assenza firstSize iniziale, poi leftWidth su X o metà spazio su Y.
+2. Una modifica esterna effettiva di firstSize prevale sulla preferenza soltanto
+   sull’asse attivo e rimane un intento volatile. leftWidth aggiornato ha lo stesso
+   effetto quando firstSize è null. Gli echi numerici di update:firstSize/v-model
+   non sono nuove richieste. Per ignorare sempre le preferenze usare persistent=false.
+3. Drag o tastiera validi aggiornano la misura; soltanto la conclusione effettiva
+   salva l’asse attivo e termina l’override volatile. Min/max prevalgono sempre.
+4. Al ripristino preserveFirstSize conserva first px; altrimenti preserveSecondSize
+   conserva second px, se noto; altrimenti conserva il rapporto first/available.
+   Entrambi true: primo prioritario. Nessun salvataggio per viewport, breakpoint,
+   orientamento, clamp, pannello nascosto, collasso o annullamento del drag.
+
+resetSizes() annulla il drag, azzera entrambi gli assi e riparte dal firstSize
+iniziale al mount (non dall’ultimo eco del v-model); in sua assenza leftWidth corrente
+su X/metà su Y. Emette il normale update:firstSize. Salva un record vuoto esplicito,
+così refresh successivi non reimportano una preferenza storica. Non aggiunge pulsanti
+o gesti impliciti al componente. Non cancella le preferenze di altri splitter.
+
+Migrazione automatica esclusivamente se la nuova preferenza è assente:
+
+| persistenceKey consumer | Vecchia chiave | Conversione |
+| --- | --- | --- |
+| administration.navigation | myvue.administration.sidebar_width | px validi 190..1200, solo horizontal |
+| groups.workspace | myvue.groups.panel_sizes | percentuali horizontal/vertical valide fra 0 e 100 |
+
+Le vecchie chiavi restano intatte; un nuovo record esistente, anche vuoto, non viene
+sovrascritto. Non rimuovere manualmente il record nuovo per ripristinare i default:
+usare resetSizes(). Le misure importate attraversano gli stessi vincoli del motore.
+
+## MyLayout 1.10.0 — logout condiviso
+
+Il layout usa useMyAuth().logout verso logoutRoute HOST, con guard immediato,
+pulsante disabilitato/aria-busy e testo «Uscita in corso…». Nessuna POST parallela,
+nessuna richiesta di attivare backend MyAuth o Fortify. Il protocollo frontend
+condivide gli eventi canonici e completa/rilascia MyBusy anche per errori e annulli.
+L’HOST deve condividere auth.user=null (o user=null) dopo logout per certificarne
+il successo; altrimenti esito unverified. Le rotte e le autorizzazioni HOST restano
+inalterate. resetDataOnLogout conserva il proprio comportamento.
+
+## Verifiche tecniche e limiti del consolidamento — 2026-12-07
+
+| Verifica eseguita | Esito / ambito |
+| --- | --- |
+| Compilazione di produzione Tester | npm run build, exit 0 dopo tutte le modifiche |
+| Parse/script/template Vue, JS e lint PHP HostIntegrator | Positivi; warning preesistente defineProps importato in MyLayout |
+| Persistenza MySplit | Chrome, componenti originali e MyDataApp in origine isolata: refresh e ciclo guest/utente, separazione utenti/app, assi e annidamento positivi |
+| Precedenza e vincoli | firstSize esplicito, eco v-model, compressione temporanea, cambio breakpoint, reset e migrazione percentuali/px non distruttiva positivi |
+| Pointer e tastiera | Mouse e touch emulato salvano solo al rilascio; tastiera salva la singola operazione; drag annullato senza scritture |
+| Layout e collasso | Chrome con DTO fittizi: main=1 nel default e sotto MyLayout; main=0 in solo contenuto; nessun contenitore MyLayout duplicato; larghezza ripresa dopo espansione |
+| Logout | Trasporto fittizio: doppio click produce una sola POST; eventi start/success/complete coerenti. Rete/annullo/identità non condivisa completano una sola volta, sbloccano i controlli e non attestano successo |
+| MyBusy con bundle produzione | Refresh esplicito MyGroups: spinner locale immediato, una sola barra nativa, rilascio a fine operazione |
+
+Corrette durante queste prove due interferenze: render intermedi che ripristinavano
+la preferenza durante un nuovo drag; eco v-model orizzontale usato come seed
+verticale dopo reset. Corretto anche il ripristino attivato impropriamente dal
+solo ricalcolo della presenza delle props, senza un effettivo cambio orientamento.
+
+Dashboard, Login e MyGroups montati nel browser con i bundle produzione Tester e
+DTO/API isolati, console senza errori JavaScript bloccanti. Accesso reale a Tester
+/dashboard come ospite: redirect /login e montaggio riusciti. Nessuna sessione
+autenticata creata per le prove, nessun accesso/scrittura a utenti o database.
+Il ciclo guest/utente della prova MyDataApp non equivale a logout/login reali.
+
+**Da collaudare dall’utente:** navigazione e logout/login autenticati in Tester,
+touch fisico, Firefox/Safari, ergonomia visiva e layout HOST proprietari reali.
+Il protocollo logout richiede la prova guest nella risposta HOST; casi backend
+reali e aggiornamento degli stub mediante installer non eseguiti. Verifiche
+isolate positive e build non sostituiscono questi riscontri.
+
+## Correzioni di consolidamento — 2026-12-07
+
+MySplit **0.4.1** conserva API, slot, tastiera, gesture e persistenza 0.4.0.
+Il default height:100% è nel layer CSS components: una utility HOST h-* può ora
+imporre realmente la propria altezza. Per una composizione a percentuale assegnare
+un’altezza effettiva al contenitore; min-height:0/overflow dei pannelli restano
+necessari nei flex annidati. Non vengono aggiunte props di dimensionamento o
+preferenze alternative. Le unità MyUsers/MyRoutes/NavigationEditor non sono state
+modificate per compensare il difetto comune.
+
+MyUnsavedChanges **1.0.1** conserva init/register/hasUnsavedChanges e il guard
+prima della navigazione; dispose HMR rimuove il listener router e beforeunload.
+Non elimina registrazioni a ogni smontaggio di un osservatore né sopprime il
+controllo delle bozze. Le nuove correzioni rimangono Da collaudare.
+
+## Integrazione MyWiki a pannelli — 2026-12-08
+
+La Wiki JSON usa MySplit originale dentro un wrapper ad altezza risolta,
+`min-height:0` e overflow esterno nascosto. Il componente occupa lo spazio residuo
+sotto la propria toolbar. Ogni pannello contiene il proprio scrollport; selettore
+opera/ricerca restano fuori dallo scroll dell’albero. MyLayout e MySplit non sono
+modificati per imporre questo comportamento alle altre pagine HOST. In Tester
+il wrapper persistente omette titolo/footer esterni soltanto su Wiki/Library.
+Contratto/persistenza e limiti in WIKI_API.md.

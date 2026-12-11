@@ -1,7 +1,7 @@
 <?php
 /**
  * File: src/Config/MyConfigService.php
- * Versione componente: 0.1.0 — Aggiornamento: 2026-12-04
+ * Versione componente: 0.4.0 — Aggiornamento: 2026-12-07
  * Unico motore MyConfig: baseline HOST, lettura, policy, batch/reset/import/export, CAS e provenienza.
  * Binding scoped: niente DB in provider/config:cache, nessun accesso a MyDataApp o User imposto.
  * I parametri infrastrutturali non sono chiavi amministrabili. Segreti esclusi dal catalogo.
@@ -93,13 +93,14 @@ final class MyConfigService
         foreach ($this->catalog() as $key => $d) if ($d['security'] && ($s['status'] === 'degraded' || in_array($key, $s['invalid'], true))) {
             $s['values'][$key] = null; $s['sources'][$key] = 'unverified';
         }
+        $public=array_filter($this->catalog(),fn($d)=>$d['administration']['read']==='public');foreach(['values','sources'] as $map)$s[$map]=array_intersect_key($s[$map],$public);
         return array_intersect_key($s, array_flip(['values', 'sources', 'revision', 'status', 'catalog']));
     }
 
     public function administrativeSnapshot(ConfigContext $context): array
     {
         $context->authorize('view');
-        $s = $this->publicSnapshot(); $s['definitions'] = array_values($this->catalog());
+        $s = array_intersect_key($this->snapshot(),array_flip(['values','sources','revision','status','catalog'])); $s['definitions'] = array_values($this->catalog());
         $s['baseline'] = $this->baseline; $s['overrides'] = array_intersect_key($this->snapshot()['overrides'], $this->catalog());
         $s['locked'] = array_values($this->policy['locked'] ?? []);
         if (!$this->ttlSupported()) $s['locked'][] = 'session.lifetime_minutes';
@@ -107,6 +108,14 @@ final class MyConfigService
         foreach (['view', 'manage', 'export', 'import'] as $action) {
             try { $context->authorize($action); $s['capabilities'][$action] = true; }
             catch (ConfigException) { $s['capabilities'][$action] = false; }
+        }
+        if(!config('myvue-framework.groups.enabled')) $s['locked']=array_merge($s['locked'],array_keys(array_filter($this->catalog(),fn($d)=>str_starts_with($d['key'],'administration.admin.'))));
+        if(config('myvue-framework.administration.enabled') && $context->channel==='http') {
+            $privileges = app(\MyVueFramework\Administration\AdministrativePrivileges::class);
+            $visible = array_filter($this->catalog(), fn($d) => $privileges->configAllowed($context->principal(), $d));
+            foreach(['values','sources','baseline','overrides'] as $map) $s[$map]=array_intersect_key($s[$map],$visible);
+            $s['definitions']=array_values($visible);
+            $s['locked']=array_values(array_unique(array_merge($s['locked'],array_diff(array_keys($this->catalog()),array_keys($visible)))));
         }
         $s['maxImportBytes'] = (int) config('myvue-framework.config.max_import_bytes', 1048576);
         $s['catalogMismatch'] = $this->snapshot()['catalogMismatch'];
@@ -166,6 +175,18 @@ final class MyConfigService
         return ['changes' => $normalized, 'values' => $effective];
     }
 
+    private function prepareAuthorized(array $current,array $changes,ConfigContext $context,bool $writing=false): array
+    {
+        $guardedKeys=array_values(array_column(array_filter($changes,fn($c)=>str_starts_with($c['key']??'', 'administration.admin.')||(config('myvue-framework.groups.enabled')&&in_array($c['key']??null,\MyVueFramework\Groups\GroupsService::developerKeys(),true))),'key'));
+        $prepare=fn()=> $this->prepare($current,$changes);
+        if (!$guardedKeys && !($context->channel==='http' && config('myvue-framework.administration.enabled'))) return $prepare();
+        try {
+            if (!config('myvue-framework.groups.enabled')) throw new ConfigException('groups-disabled',403,$guardedKeys);
+            if ($context->channel!=='http' && !config('myvue-framework.groups.console_writes')) throw new ConfigException('groups-console-forbidden',403,$guardedKeys);
+            return app(\MyVueFramework\Groups\GroupsService::class)->guardPolicy($changes,$context,$prepare,$writing);
+        } catch (\MyVueFramework\Groups\GroupsException $e) { throw new ConfigException('groups-'.$e->reason,$e->getStatusCode(),$guardedKeys); }
+    }
+
     private function expected(string $expectedRevision): int
     {
         if (!preg_match('/\A'.preg_quote($this->fingerprint, '/').':(0|[1-9][0-9]*)\z/D', $expectedRevision, $m)
@@ -177,20 +198,20 @@ final class MyConfigService
 
     public function preview(array $changes, string $expectedRevision, ConfigContext $context): array
     {
-        $context->authorize('manage'); $s = $this->snapshot(false);
+        $context->authorizeChanges($changes); $s = $this->snapshot(false);
         if (!$this->active() || $s['status'] !== 'ready') throw new ConfigException('storage-unavailable', 503);
         if ($s['catalogMismatch']) throw new ConfigException('catalog-upgrade-required', 409);
         $this->expected($expectedRevision);
         if ($s['revision'] !== $expectedRevision) throw new ConfigException('revision-conflict', 409);
-        return $this->prepare($s['overrides'], $changes) + ['revision' => $s['revision'], 'dryRun' => true];
+        return $this->prepareAuthorized($s['overrides'], $changes, $context) + ['revision' => $s['revision'], 'dryRun' => true];
     }
 
     public function apply(array $changes, string $expectedRevision, ConfigContext $context): array
     {
         $this->preview($changes, $expectedRevision, $context);
-        $result = $this->repository->apply($this->expected($expectedRevision), $this->catalog->fingerprint(), $context,
-            fn ($current) => $this->prepare($current, $changes));
-        $this->invalidate();
+        try { $result = $this->repository->apply($this->expected($expectedRevision), $this->catalog->fingerprint(), $context,
+            fn ($current) => $this->prepareAuthorized($current, $changes, $context, true)); }
+        finally { $this->invalidate(); }
         return $result + ['token' => $this->token($result['revision'])];
     }
 
@@ -203,11 +224,11 @@ final class MyConfigService
         if (!$this->active() || $s['status'] !== 'ready') throw new ConfigException('storage-unavailable', 503);
         $expected = $this->expected($revision);
         if ($s['revision'] !== $revision) throw new ConfigException('revision-conflict', 409);
-        $plan = $this->prepare($s['overrides'], $changes);
+        $plan = $this->prepareAuthorized($s['overrides'], $changes, $context);
         if ($dryRun || (!$s['catalogMismatch'] && !$plan['changes'])) return ['changes' => $plan['changes'], 'catalogActivation' => $s['catalogMismatch'], 'revision' => $revision, 'dryRun' => $dryRun];
-        $result = $this->repository->apply($expected, $this->catalog->fingerprint(), $context,
-            fn ($current) => $this->prepare($current, $changes), $s['catalogMismatch'], $s['storedCatalog']);
-        $this->invalidate();
+        try { $result = $this->repository->apply($expected, $this->catalog->fingerprint(), $context,
+            fn ($current) => $this->prepareAuthorized($current, $changes, $context, true), $s['catalogMismatch'], $s['storedCatalog']); }
+        finally { $this->invalidate(); }
         return $result + ['token' => $this->token($result['revision'])];
     }
 
@@ -223,6 +244,7 @@ final class MyConfigService
         if ($this->snapshot()['status'] !== 'ready') throw new ConfigException('storage-unavailable', 503);
         $entries = [];
         foreach (array_intersect_key($this->snapshot()['overrides'], $this->catalog()) as $key => $value) {
+            if(config('myvue-framework.administration.enabled')&&$context->channel==='http'&&!app(\MyVueFramework\Groups\GroupsService::class)->isDeveloper($context->principal())&&!app(\MyVueFramework\Administration\AdministrativePrivileges::class)->configAllowed($context->principal(),$this->catalog()[$key]))continue;
             $this->validateValue($key, $value); $entries[] = ['key' => $key, 'op' => 'set', 'value' => $value];
         }
         return ['schema' => 1, 'catalog' => $this->catalog->fingerprint(), 'changes' => $entries];

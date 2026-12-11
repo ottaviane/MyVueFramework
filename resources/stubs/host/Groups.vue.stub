@@ -1,0 +1,7 @@
+<!-- MyGroups HOST wrapper — 0.1.0 — 2026-12-06. Nessun motore o catalogo duplicato. Layout fornito dall’HOST. -->
+<script setup>
+import { Head } from '@inertiajs/vue3'
+import MyGroups from '@MyVueFramework/Groups/MyGroups.vue'
+defineProps({ myvueGroupsEndpoints: { type:Object,required:true } })
+</script>
+<template><Head title="Gruppi e appartenenze" /><main class="mx-auto max-w-7xl p-4"><MyGroups :endpoints="myvueGroupsEndpoints" /></main></template>

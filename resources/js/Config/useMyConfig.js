@@ -1,6 +1,6 @@
 /*
  * File: resources/js/Config/useMyConfig.js
- * Versione componente: 0.1.0 — Aggiornamento: 2026-12-04
+ * Versione componente: 0.2.0 — Aggiornamento: 2026-12-07
  * Composable condiviso e adapter props: distingue presenza, null, alias camel/kebab e default Vue.
  * Preferenze MyDataApp solo allowlist, schema additivo e contesto app/utente gestito dall'HOST.
  */
@@ -52,14 +52,19 @@ export function useMyConfig() {
         clearTemporary(key) { [...(releases.get(key) ?? [])].forEach(stop => stop()) },
     }
 }
+// Metadati della medesima risoluzione: nessuna seconda precedenza ergonomica.
+const propOrigins = new WeakMap()
+export function hasMyConfigPropOverride(props, name) {
+    return propOrigins.get(props)?.(name)?.source !== 'package'
+}
 export function useMyConfigProps(raw, bindings) {
     const instance = getCurrentInstance()
     const presence = shallowRef(Object.keys(instance?.vnode.props ?? {}).sort().join('|'))
     onBeforeUpdate(() => { presence.value = Object.keys(instance?.vnode.props ?? {}).sort().join('|') })
-    return new Proxy(raw, {
-        get(target, prop) {
+    const explain = prop => {
+            const target = raw
             const key = Object.prototype.hasOwnProperty.call(bindings, prop) ? bindings[prop] : null
-            if (!key || typeof window === 'undefined') return Reflect.get(target, prop)
+            if (!key || typeof window === 'undefined') return { value: Reflect.get(target, prop), source: 'package' }
             presence.value // Traccia anche passaggi assente ↔ esplicito con lo stesso valore del default.
             const input = instance?.vnode.props ?? {}
             const kebab = String(prop).replace(/[A-Z]/g, c => '-'+c.toLowerCase())
@@ -68,7 +73,9 @@ export function useMyConfigProps(raw, bindings) {
             if (MyConfig.state.personalEnabled && MyConfig.definitions.find(d => d.key === key)?.user_overridable) {
                 try { personal = readPreference(key) } catch { /* Storage non disponibile: default/configurazione server. */ }
             }
-            return MyConfig.resolve(key, { present, instance: Reflect.get(target, prop), fallback: Reflect.get(target, prop), personal })
-        },
-    })
+            return MyConfig.explain(key, { present, instance: Reflect.get(target, prop), fallback: Reflect.get(target, prop), personal })
+    }
+    const proxy = new Proxy(raw, { get: (target, prop) => explain(prop).value })
+    propOrigins.set(proxy, explain)
+    return proxy
 }

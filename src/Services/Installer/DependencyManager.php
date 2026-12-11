@@ -1,8 +1,8 @@
 <?php
 /**
  * File: src/Services/Installer/DependencyManager.php
- * Versione componente: 0.1.1
- * Aggiornamento: 2026-12-05
+ * Versione componente: 0.1.2
+ * Aggiornamento: 2026-12-08
  * Scopo: Piano centralizzato, backup e installazione mirata delle dipendenze autorizzate.
  * Nessun aggiornamento del framework o update globale; versioni effettive rilette dai metadati su disco.
  * Destinazione framework: 1.2.0 in sviluppo; collaudo manuale da eseguire.
@@ -64,9 +64,7 @@ class DependencyManager
         // Manifest non standard o linea major diversa: richiedono consenso specifico, anche se node_modules è vecchio ma compatibile.
         $hostConflict = false;
         if ($declared !== null) {
-            preg_match('/^[\^~]?(\d+)\./', $declared, $host);
-            preg_match('/^[\^~]?(\d+)\./', $entry['version'], $wanted);
-            $hostConflict = !$host || !$wanted || $this->catalog->satisfies($host[1].'.999.999', $entry['version']) !== true;
+            $hostConflict = !$this->catalog->declaredCompatible($declared,$entry['version']);
         }
         $status = $hostConflict ? 'INCOMPATIBLE' : ($version ? ($ok === true ? 'INSTALLED' : 'INCOMPATIBLE') : ($declared ? 'DECLARED_NOT_INSTALLED' : 'ABSENT'));
         return ['manager' => $manager, 'name' => $name, 'constraint' => $entry['version'], 'modules' => $entry['modules'], 'status' => $status, 'declared' => $declared, 'version' => $version, 'section' => $entry['section'] ?? 'require', 'needs_declaration' => $manager === 'npm' && $declared === null];

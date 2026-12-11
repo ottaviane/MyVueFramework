@@ -1,7 +1,7 @@
 {
   "component": "MyTheme catalog",
-  "version": "0.2.0",
-  "updated": "2026-12-04",
+  "version": "0.3.0",
+  "updated": "2026-12-07",
   "default": "classic",
   "requiredTokens": [
     "primary",
@@ -60,7 +60,13 @@
     "on-success-surface",
     "on-warning-surface",
     "on-danger-surface",
-    "on-info-surface"
+    "on-info-surface",
+    "primary-surface",
+    "on-primary-surface",
+    "folder-surface",
+    "on-folder-surface",
+    "developer-surface",
+    "on-developer-surface"
   ],
   "themes": [
     {
@@ -125,7 +131,13 @@
         "on-success-surface": "#2B533F",
         "on-warning-surface": "#63461C",
         "on-danger-surface": "#773642",
-        "on-info-surface": "#294F68"
+        "on-info-surface": "#294F68",
+        "primary-surface": "#EDEFF1",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -190,7 +202,13 @@
         "on-success-surface": "#29503D",
         "on-warning-surface": "#5F431B",
         "on-danger-surface": "#733440",
-        "on-info-surface": "#284D65"
+        "on-info-surface": "#284D65",
+        "primary-surface": "#EBEFF2",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -255,7 +273,13 @@
         "on-success-surface": "#2A513E",
         "on-warning-surface": "#61441B",
         "on-danger-surface": "#763541",
-        "on-info-surface": "#294E67"
+        "on-info-surface": "#294E67",
+        "primary-surface": "#EBEFF2",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -320,7 +344,13 @@
         "on-success-surface": "#2A513E",
         "on-warning-surface": "#5F431B",
         "on-danger-surface": "#743540",
-        "on-info-surface": "#284D65"
+        "on-info-surface": "#284D65",
+        "primary-surface": "#EDEFED",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -385,7 +415,13 @@
         "on-success-surface": "#294F3C",
         "on-warning-surface": "#5F431B",
         "on-danger-surface": "#733440",
-        "on-info-surface": "#284B62"
+        "on-info-surface": "#284B62",
+        "primary-surface": "#ECEFEE",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -450,7 +486,13 @@
         "on-success-surface": "#2A523E",
         "on-warning-surface": "#62451B",
         "on-danger-surface": "#763541",
-        "on-info-surface": "#294E67"
+        "on-info-surface": "#294E67",
+        "primary-surface": "#EBF0EF",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -515,7 +557,13 @@
         "on-success-surface": "#2A513E",
         "on-warning-surface": "#61441B",
         "on-danger-surface": "#763541",
-        "on-info-surface": "#294E67"
+        "on-info-surface": "#294E67",
+        "primary-surface": "#F1EFEC",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -580,7 +628,13 @@
         "on-success-surface": "#2B533F",
         "on-warning-surface": "#63461C",
         "on-danger-surface": "#773642",
-        "on-info-surface": "#2A5069"
+        "on-info-surface": "#2A5069",
+        "primary-surface": "#F0EFED",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -645,7 +699,13 @@
         "on-success-surface": "#2A513E",
         "on-warning-surface": "#61441B",
         "on-danger-surface": "#743540",
-        "on-info-surface": "#294D65"
+        "on-info-surface": "#294D65",
+        "primary-surface": "#F2EEEC",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -710,7 +770,13 @@
         "on-success-surface": "#29503D",
         "on-warning-surface": "#5E431A",
         "on-danger-surface": "#743441",
-        "on-info-surface": "#284C64"
+        "on-info-surface": "#284C64",
+        "primary-surface": "#F2EDEE",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -775,7 +841,13 @@
         "on-success-surface": "#29503D",
         "on-warning-surface": "#5F431B",
         "on-danger-surface": "#743540",
-        "on-info-surface": "#284D65"
+        "on-info-surface": "#284D65",
+        "primary-surface": "#EFEEF2",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -840,7 +912,13 @@
         "on-success-surface": "#29503D",
         "on-warning-surface": "#5F431B",
         "on-danger-surface": "#733440",
-        "on-info-surface": "#284C64"
+        "on-info-surface": "#284C64",
+        "primary-surface": "#F0EEF0",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -905,7 +983,13 @@
         "on-success-surface": "#29503D",
         "on-warning-surface": "#61441B",
         "on-danger-surface": "#743540",
-        "on-info-surface": "#294D65"
+        "on-info-surface": "#294D65",
+        "primary-surface": "#F2EEEF",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -970,7 +1054,13 @@
         "on-success-surface": "#2A523E",
         "on-warning-surface": "#62451B",
         "on-danger-surface": "#773642",
-        "on-info-surface": "#294E66"
+        "on-info-surface": "#294E66",
+        "primary-surface": "#F2EEED",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -1035,7 +1125,13 @@
         "on-success-surface": "#29503D",
         "on-warning-surface": "#5F431B",
         "on-danger-surface": "#733440",
-        "on-info-surface": "#284C64"
+        "on-info-surface": "#284C64",
+        "primary-surface": "#ECEFF0",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -1100,7 +1196,13 @@
         "on-success-surface": "#2A523E",
         "on-warning-surface": "#61441B",
         "on-danger-surface": "#763541",
-        "on-info-surface": "#294E67"
+        "on-info-surface": "#294E67",
+        "primary-surface": "#EDEFF0",
+        "on-primary-surface": "#202C3A",
+        "folder-surface": "#FCF6EA",
+        "on-folder-surface": "#6A4F10",
+        "developer-surface": "#F4EAFC",
+        "on-developer-surface": "#501485"
       }
     },
     {
@@ -1165,7 +1267,13 @@
         "on-success-surface": "#B2CCBD",
         "on-warning-surface": "#DBC496",
         "on-danger-surface": "#E7BBC3",
-        "on-info-surface": "#AFCADD"
+        "on-info-surface": "#AFCADD",
+        "primary-surface": "#40464F",
+        "on-primary-surface": "#F1F4F8",
+        "folder-surface": "#494435",
+        "on-folder-surface": "#ECDBB4",
+        "developer-surface": "#3B2F53",
+        "on-developer-surface": "#D9C0EF"
       }
     },
     {
@@ -1230,7 +1338,13 @@
         "on-success-surface": "#ADC9B8",
         "on-warning-surface": "#D9C08F",
         "on-danger-surface": "#E4B5BD",
-        "on-info-surface": "#A9C6DA"
+        "on-info-surface": "#A9C6DA",
+        "primary-surface": "#384356",
+        "on-primary-surface": "#F1F4F8",
+        "folder-surface": "#42423A",
+        "on-folder-surface": "#EBD8AD",
+        "developer-surface": "#352D58",
+        "on-developer-surface": "#D5BAEE"
       }
     },
     {
@@ -1295,7 +1409,13 @@
         "on-success-surface": "#BAD2C4",
         "on-warning-surface": "#DEC99F",
         "on-danger-surface": "#E9C2C9",
-        "on-info-surface": "#B8CFE1"
+        "on-info-surface": "#B8CFE1",
+        "primary-surface": "#3C4D46",
+        "on-primary-surface": "#F1F4F8",
+        "folder-surface": "#464930",
+        "on-folder-surface": "#EFE1C0",
+        "developer-surface": "#38344E",
+        "on-developer-surface": "#D9C0EF"
       }
     },
     {
@@ -1360,7 +1480,13 @@
         "on-success-surface": "#B6CFC0",
         "on-warning-surface": "#DDC69A",
         "on-danger-surface": "#E7BDC5",
-        "on-info-surface": "#B2CCDF"
+        "on-info-surface": "#B2CCDF",
+        "primary-surface": "#4A4558",
+        "on-primary-surface": "#F1F4F8",
+        "folder-surface": "#50433C",
+        "on-folder-surface": "#EEDEBA",
+        "developer-surface": "#422F59",
+        "on-developer-surface": "#D9C0EF"
       }
     }
   ],
@@ -1368,6 +1494,12 @@
     "on-success-surface": "success",
     "on-warning-surface": "warning",
     "on-danger-surface": "danger",
-    "on-info-surface": "info"
+    "on-info-surface": "info",
+    "primary-surface": "secondary",
+    "on-primary-surface": "on-secondary",
+    "folder-surface": "warning-surface",
+    "on-folder-surface": "on-warning-surface",
+    "developer-surface": "accent",
+    "on-developer-surface": "on-accent"
   }
 }

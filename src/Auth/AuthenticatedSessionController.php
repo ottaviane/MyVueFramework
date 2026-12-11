@@ -1,8 +1,8 @@
 <?php
 /**
  * File: src/Auth/AuthenticatedSessionController.php
- * Versione componente: 0.2.0
- * Aggiornamento: 2026-12-04
+ * Versione componente: 0.4.0
+ * Aggiornamento: 2026-12-07
  * Ambito: CORE Auth; destinazione framework 1.2.0 in sviluppo.
  * Provenienza: Legacy/be/app/Http/Controllers/Auth/AuthenticatedSessionController.php, create/local_store/destroy
  * Scopo: Login/logout generici con contratto u/p, esito/redirect e rigenerazione sessione preservati.
@@ -46,11 +46,14 @@ class AuthenticatedSessionController
         $routes = config('myvue-framework.auth.routes');
         $parameters = $request->route()?->parameters() ?? [];
         $router = app('router');
-        return [
+        return app(LoginIdentifiers::class)->publicConfiguration() + [
             'loginUrl' => $router->has($routes['login_name']) ? route($routes['login_name'], $parameters, false) : null,
             'csrfRefreshUrl' => config('myvue-framework.auth.csrf.enabled', true) && $router->has($routes['csrf_name'])
                 ? route($routes['csrf_name'], $parameters, false) : null,
             'timeoutMs' => config('myvue-framework.auth.csrf.timeout_ms', 15000),
+            'appName' => (string) config('app.name', ''),
+            'usernameInput' => config('myvue-framework.auth.username_input', 'u'),
+            'passwordInput' => config('myvue-framework.auth.password_input', 'p'),
         ];
     }
 
@@ -74,10 +77,16 @@ class AuthenticatedSessionController
 
     public function store(Request $request, Authenticator $authenticator)
     {
-        $request->validate(config('myvue-framework.auth.validation') ?? [
+        $validation=config('myvue-framework.auth.validation') ?? [
             config('myvue-framework.auth.username_input') => ['required', 'string'],
             config('myvue-framework.auth.password_input') => ['required', 'string'],
-        ]);
+        ];
+        // La modalità pubblica governa solo la regola del campo identificativo; altre regole HOST restano.
+        if ($authenticator instanceof LaravelAuthenticator && !config('myvue-framework.auth.credentials')) {
+            $validation[config('myvue-framework.auth.username_input')]=['required','string','max:512'];
+            if(app(LoginIdentifiers::class)->mode()==='email')$validation[config('myvue-framework.auth.username_input')][]='email';
+        }
+        $request->validate($validation);
         if (!$authenticator->authenticate($request)) {
             return response()->json(['esito' => 'KO', 'message' => 'Credenziali non valide'], 401);
         }

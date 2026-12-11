@@ -1,7 +1,7 @@
 <!--
 File: resources/js/UI/MyBadge.vue
-Versione componente: 1.2.1
-Aggiornamento: 2026-12-05
+Versione componente: 1.2.3
+Aggiornamento: 2026-12-07
 MyConfig: default generali reattivi; props esplicite e API originali preservati.
 Provenienza: Legacy/3/MyFramework/1.1.4/UI/MyBadge.vue
 Versione storica di riferimento: 1.0.0
@@ -70,7 +70,10 @@ const props = useMyConfigProps(rawProps, {"size":"components.badge.size","rounde
 
 const classes = computed(() => [
 
+    'my-badge',
     'inline-flex',
+    'gap-1',
+    'leading-none',
     'items-center',
     'font-medium',
 
@@ -109,7 +112,7 @@ const classes = computed(() => [
 
 <template>
 
-    <span
+    <span data-myvue-root
         :class="classes"
     >
 

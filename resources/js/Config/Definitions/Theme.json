@@ -1,7 +1,7 @@
 {
   "component": "MyConfig definitions Theme",
-  "version": "0.2.0",
-  "updated": "2026-12-04",
+  "version": "0.3.0",
+  "updated": "2026-12-07",
   "definitions": [
     {
       "key": "theme.button_variant",
@@ -82,6 +82,52 @@
       "rules": {
         "enum_from": "mytheme"
       }
+    },
+    {
+      "key": "theme.profile",
+      "category": "Theme",
+      "default": "normal",
+      "type": "enum",
+      "unit": "—",
+      "user_overridable": false,
+      "apply_mode": "immediato",
+      "description": "Profilo ergonomico generale: Normale conserva la geometria corrente; Compatto e Confortevole adattano i controlli standard.",
+      "origin": "Theme/profiles.json",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "enum": [
+          "compact",
+          "normal",
+          "comfortable"
+        ]
+      }
+    },
+    {
+      "key": "theme.personal_enabled",
+      "category": "Theme",
+      "default": false,
+      "type": "boolean",
+      "unit": "—",
+      "user_overridable": false,
+      "apply_mode": "immediato",
+      "description": "Consenti preferenze personali di tema e profilo, isolate per utente e applicativo tramite MyDataApp.",
+      "origin": "Theme/MyTheme.js",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {}
     }
   ]
 }

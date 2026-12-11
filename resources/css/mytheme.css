@@ -1,7 +1,14 @@
-/* MyTheme Design Tokens — versione 0.2.0 — 2026-12-04.
+/* MyTheme Design Tokens — versione 0.5.0 — 2026-12-07.
  * Palette esclusivamente nel catalogo Theme/themes.json; variabili applicate da bootstrap/MyTheme.
  * Tailwind 4: alias semantici statici, nessuna generazione dinamica di utility. */
 @theme inline {
+    --color-my-primary-surface: var(--my-primary-surface);
+    --color-my-on-primary-surface: var(--my-on-primary-surface);
+    --color-my-folder-surface: var(--my-folder-surface);
+    --color-my-on-folder-surface: var(--my-on-folder-surface);
+    --color-my-developer-surface: var(--my-developer-surface);
+    --color-my-on-developer-surface: var(--my-on-developer-surface);
+
     --color-my-primary: var(--my-primary);
     --color-my-on-primary: var(--my-on-primary);
     --color-my-primary-hover: var(--my-primary-hover);
@@ -62,7 +69,61 @@
     --color-my-muted: var(--my-text-muted);
 }
 @layer base {
-    body { background-color: var(--my-background); color: var(--my-text); }
-    :where(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--my-focus); outline-offset: 2px; }
-    ::selection { background-color: var(--my-selection); color: var(--my-on-selection); }
+    html[data-myvue-document] body { background-color: var(--my-background); color: var(--my-text); }
+    :where(html[data-myvue-document], [data-myvue-root]) :where(button, a, input, select, textarea):focus-visible,
+    :where(button, a, input, select, textarea)[data-myvue-root]:focus-visible { outline: 2px solid var(--my-focus); outline-offset: 2px; }
+    :where(html[data-myvue-document], [data-myvue-root])::selection, :where(html[data-myvue-document], [data-myvue-root]) ::selection { background-color: var(--my-selection); color: var(--my-on-selection); }
+}
+
+/* Allineamento condiviso: il glifo Font Awesome ::before è un elemento flex,
+ * non una baseline da compensare. Stesso standard per icone nude e chip. */
+:is(.my-icon,.my-semantic-icon,.my-action-icon),
+:is(.my-button,.my-badge,.my-toolbar,.my-tree,.my-context-menu,.my-administration) :is(.fa-solid,.fa-regular,.fa-brands) {
+  --fa-display:inline-flex; display:inline-flex; align-items:center; justify-content:center;
+  line-height:1; vertical-align:middle; flex-shrink:0;
+}
+:is(.my-icon,.my-semantic-icon,.my-action-icon)::before { display:block; line-height:1; }
+:is(.my-icon,.my-semantic-icon,.my-action-icon)[data-tone="folder"] { --my-icon-bg:var(--my-folder-surface); --my-icon-fg:var(--my-on-folder-surface); }
+:is(.my-icon,.my-semantic-icon,.my-action-icon)[data-tone="developer"] { --my-icon-bg:var(--my-developer-surface); --my-icon-fg:var(--my-on-developer-surface); }
+:is(.my-icon,.my-semantic-icon,.my-action-icon)[data-tone="info"] { --my-icon-bg:var(--my-info-surface); --my-icon-fg:var(--my-on-info-surface); }
+:is(.my-icon,.my-semantic-icon,.my-action-icon)[data-tone="success"] { --my-icon-bg:var(--my-success-surface); --my-icon-fg:var(--my-on-success-surface); }
+:is(.my-icon,.my-semantic-icon,.my-action-icon)[data-tone="danger"] { --my-icon-bg:var(--my-danger-surface); --my-icon-fg:var(--my-on-danger-surface); }
+:is(.my-icon,.my-semantic-icon,.my-action-icon)[data-tone="warning"] { --my-icon-bg:var(--my-warning-surface); --my-icon-fg:var(--my-on-warning-surface); }
+:is(.my-icon,.my-semantic-icon,.my-action-icon)[data-tone="primary"] { --my-icon-bg:var(--my-primary-surface); --my-icon-fg:var(--my-on-primary-surface); }
+.my-icon { width:1.25em; height:1.25em; color:var(--my-icon-fg,inherit); }
+.my-semantic-icon { border-radius:.4rem; width:1.75rem; height:1.75rem; background:var(--my-icon-bg,transparent); color:var(--my-icon-fg,inherit); }
+.my-action-icon { width:1.5rem; height:1.5rem; background:transparent; color:var(--my-icon-fg,inherit); }
+.my-action-icon[data-disabled="true"] { color:var(--my-text-disabled); }
+.my-button-content { display:inline-flex; align-items:center; justify-content:center; gap:inherit; min-width:0; line-height:1.25; }
+.my-toolbar-icon-wrap { display:inline-flex; align-items:center; }
+.my-notice-summary { display:flex; align-items:center; gap:.5rem; list-style:none; }
+.my-notice-summary::-webkit-details-marker { display:none; }
+.my-notice-summary::after { content:'›'; margin-inline-start:auto; line-height:1; font-size:1.1em; }
+details[open] > .my-notice-summary::after { content:'⌄'; }
+.my-selectable { position:relative; }
+.my-selectable[data-selected="true"] { background:var(--my-primary-surface); color:var(--my-on-primary-surface); }
+.my-selectable[data-selected="true"]::before { content:""; position:absolute; inset-block:.4rem; inset-inline-start:0; width:3px; border-radius:3px; background:var(--my-primary); }
+.my-selectable:not([data-selected="true"]):hover { background:var(--my-surface-hover); color:var(--my-text); }
+.my-selectable:focus-visible { outline:2px solid var(--my-focus); outline-offset:-2px; }
+.my-detail-list { display:grid; grid-template-columns:minmax(7rem,auto) minmax(0,1fr); gap:.7rem 1.25rem; font-size:.875rem; }
+.my-detail-list dt { color:var(--my-text-muted); }
+.my-detail-list dd { margin:0; overflow-wrap:anywhere; }
+@media (max-width:380px) { .my-detail-list { grid-template-columns:1fr; gap:.3rem; } .my-detail-list dd { margin-bottom:.6rem; } }
+
+/* MyBusy 0.1.0: un solo progress nativo Inertia; colori dal catalogo, nessun token nuovo. */
+html[data-my-busy-owner] #nprogress .bar { background:var(--my-primary); height:3px; }
+html[data-my-busy-owner] #nprogress .peg { box-shadow:none; }
+html[data-my-busy-measured="false"] #nprogress .bar { width:32%; transform:none!important; animation:my-busy-sweep 1.2s ease-in-out infinite; }
+@keyframes my-busy-sweep { from { left:-32%; } to { left:100%; } }
+@media (prefers-reduced-motion:reduce) { html[data-my-busy] #nprogress .bar { animation:none; transition:none; left:0; width:100%; } html[data-my-busy] #nprogress .spinner { display:none; } .my-button[aria-busy="true"] .animate-spin, .my-login .animate-spin { animation:none; } }
+
+/* Preferenze di movimento: solo superfici framework, senza cambiare l'HOST. */
+@media (prefers-reduced-motion:reduce) {
+  :where([data-myvue-root]), :where([data-myvue-root]) *, :where([data-myvue-root]) *::before, :where([data-myvue-root]) *::after { transition-duration:0s; animation-duration:0s; }
+}
+
+/* Target standard touch: resta indipendente dal profilo e dagli stili HOST espliciti. */
+@media (pointer:coarse) {
+  :where([data-myvue-root])[data-my-ergonomic], :where([data-myvue-root]) [data-my-ergonomic] { min-height:44px; min-width:44px; }
+  :where([data-myvue-root]) [data-my-row] { min-height:44px; }
 }

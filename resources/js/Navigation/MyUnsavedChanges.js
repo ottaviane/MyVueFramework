@@ -1,13 +1,14 @@
 /*
  * File: resources/js/Navigation/MyUnsavedChanges.js
- * Versione componente: 1.0.0
- * Aggiornamento: 2026-12-05
+ * Versione componente: 1.0.1
+ * Aggiornamento: 2026-12-07
  * Provenienza: Legacy/3/MyFramework/1.1.4/Navigation/MyUnsavedChanges.js
  * Versione storica di riferimento: 1.0.0
  * Scopo: Guard globale per modifiche non salvate; API init/register/hasUnsavedChanges.
  * Documentazione autonoma: LAYOUT_COMPONENTS_API.md#myunsavedchanges. Nessun evento pubblico.
  * Dipendenze: @inertiajs/vue3, ../Modal/MyModal.js, ../Alert/MyAlert.js
  * Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
+ * Consolidamento 1.0.1: dispose HMR libera router.before e beforeunload.
  */
 /*
 |--------------------------------------------------------------------------
@@ -518,6 +519,7 @@ function onBeforeUnload(event) {
 |--------------------------------------------------------------------------
 */
 
+let stopBeforeVisit = null
 function init() {
 
     /*
@@ -532,7 +534,7 @@ function init() {
 
     initialized = true
 
-    router.on(
+    stopBeforeVisit = router.on(
         'before',
         onBeforeVisit
     )
@@ -559,3 +561,8 @@ export default {
     hasUnsavedChanges,
 
 }
+if (import.meta.hot) import.meta.hot.dispose(() => {
+    stopBeforeVisit?.()
+    if (typeof window !== 'undefined') window.removeEventListener('beforeunload', onBeforeUnload)
+    initialized = false
+})

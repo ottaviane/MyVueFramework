@@ -1,7 +1,7 @@
 /*
  * File: resources/js/Wiki/Composables/useMyWiki.js
- * Versione componente: 1.1.0
- * Aggiornamento: 2026-12-02
+ * Versione componente: 1.1.1
+ * Aggiornamento: 2026-12-08
  * Provenienza: Legacy/3/MyFramework/1.1.4/Wiki/Composables/useMyWiki.js
  * Versione storica di riferimento: assente (inizializzazione a 0.1.0)
  * Scopo: Risorsa di supporto useMyWiki.
@@ -13,7 +13,7 @@ import { computed, ref } from 'vue'
 import { useMyDataApp } from '../../Data/useMyDataApp.js'
 import { useMyModal } from '../../Modal/useMyModal.js'
 import { MyWikiApi } from '../Services/MyWikiApi.js'
-import { flattenWikiTree, normalizeWikiTree, wikiNodePath } from '../Utilities/wikiTree.js'
+import { flattenWikiTree, normalizeWikiTree, wikiNodePath, wikiChapterFor } from '../Utilities/wikiTree.js'
 
 const errorMessage = reason => {
     const errors = reason.response?.data?.errors
@@ -66,15 +66,7 @@ export function useMyWiki({ editor, preferencesKey = 'wiki_preferences' }) {
         }
     }
 
-    const chapterFor = node => {
-        if (!node) return null
-        if (node.type === 'capitolo') return node
-        if (node.type !== 'paragrafo') return null
-
-        return allNodes.value.find(candidate => candidate.type === 'capitolo'
-            && candidate.join.wiki_libro_id === node.join.wiki_libro_id
-            && candidate.data.id === node.join.wiki_capitolo_id) ?? null
-    }
+    const chapterFor = node => wikiChapterFor(node, allNodes.value)
 
     const loadChapter = async node => {
         const chapter = chapterFor(node)

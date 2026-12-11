@@ -1,7 +1,7 @@
 <?php
 /**
  * File: src/Config/ConfigCatalog.php
- * Versione componente: 0.2.0 — Aggiornamento: 2026-12-04
+ * Versione componente: 0.5.0 — Aggiornamento: 2026-12-07
  * MyTheme: enum_from=mytheme risolto dal catalogo pubblico unico dei temi.
  * Catalogo modulare PHP/Vue: JSON dichiarativo unico, nessuna query o callback nei file config.
  */
@@ -15,15 +15,29 @@ final class ConfigCatalog
     {
         if ($this->entries !== null) return $this->entries;
         $entries = [];
-        foreach (glob(dirname(__DIR__, 2).'/resources/js/Config/Definitions/*.json') as $file) {
+        $files=glob(dirname(__DIR__, 2).'/resources/js/Config/Definitions/*.json');
+        // Catalogo Wiki opt-in: gli HOST che non lo attivano conservano il fingerprint.
+        if(config('myvue-framework.wiki.enabled',false))$files[]=dirname(__DIR__,2).'/resources/js/Config/Optional/Wiki.json';
+        foreach ($files as $file) {
             $group = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
             foreach ($group['definitions'] as $entry) {
                 if (($entry['rules']['enum_from'] ?? null) === 'mytheme') $entry['rules']['enum'] = app(\MyVueFramework\Theme\ThemeCatalog::class)->ids();
                 $key = $entry['key'];
+                // Metadati derivati nel catalogo unico, estendibili nelle definizioni JSON.
+                $structural = str_starts_with($key,'auth.') || str_starts_with($key,'mail.') || str_starts_with($key,'groups.') || $key==='session.lifetime_minutes';
+                $entry['administration'] = array_replace(['read'=>'public','write'=>$structural?'developer':'admin',
+                    'dashboard'=>$structural?'developer':'admin','responsibility'=>$structural?'structural':'operational',
+                    'sensitive'=>false,'modules'=>[explode('.',$key)[0]],'effective'=>$entry['apply_mode']??'prossima richiesta'], $entry['administration']??[]);
+                if(!in_array($entry['administration']['read'],['public','admin','developer'],true))throw new \LogicException('Visibilità amministrativa non valida.');
+                if(!in_array($entry['administration']['write'],['admin','developer'],true)||$entry['administration']['sensitive'])throw new \LogicException('Metadati amministrativi MyConfig non validi: i segreti restano privati HOST.');
                 if (!preg_match('/\A[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+\z/D', $key) || isset($entries[$key]) || $entry['sensitive'] || $entry['frontend_visibility'] !== 'public') throw new \LogicException('Catalogo MyConfig non valido.');
                 if ($entry['security'] && ($entry['user_overridable'] || $entry['instance_overridable'] || $entry['temporary_overridable'])) throw new \LogicException('Policy MyConfig non valida.');
                 $entries[$key] = $entry;
             }
+        }
+        foreach (app(\MyVueFramework\Administration\AdministrativePrivileges::class)->configDefinitions() as $entry) {
+            if (isset($entries[$entry['key']])) throw new \LogicException('Collisione prerogativa MyConfig.');
+            $entries[$entry['key']] = $entry;
         }
         $visiting = []; $visited = [];
         $check = function ($key) use (&$check, &$visiting, &$visited, $entries) {
@@ -47,7 +61,7 @@ final class ConfigCatalog
     {
         $schema = array_map(fn ($entry) => array_intersect_key($entry, array_flip([
             'key', 'type', 'nullable', 'security', 'admin_writable', 'user_overridable',
-            'instance_overridable', 'temporary_overridable', 'rules', 'depends_on',
+            'instance_overridable', 'temporary_overridable', 'rules', 'depends_on', 'administration',
         ])), $this->all());
         return hash('sha256', json_encode($schema, JSON_THROW_ON_ERROR));
     }

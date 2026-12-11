@@ -1,18 +1,24 @@
-/* MyVueFramework HOST — 0.1.0 — 2026-12-05. Entry dedicata, personalizzabile; nessun clone dei servizi. */
+/* MyVueFramework HOST — 0.3.1 — 2026-12-07. Entry dedicata, personalizzabile; nessun clone dei servizi. */
+import MyBusy from '@MyVueFramework/Busy/MyBusy.js'
 import '@fortawesome/fontawesome-free/css/all.min.css'
 import axios from 'axios'
 import { createApp, h } from 'vue'
-import { createInertiaApp } from '@inertiajs/vue3'
+import { createInertiaApp, router, progress } from '@inertiajs/vue3'
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers'
 import MyTheme from '@MyVueFramework/Theme/MyTheme.js'
 
 createInertiaApp({
+    progress: {{BUSY_PROGRESS}},
     resolve: name => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
+        {{BUSY_EARLY_INIT}}
+        // Il target document/scoped proviene dal bootstrap Blade/configurazione HOST.
         MyTheme.init({ config: { ...props.initialPage.props.myvueConfig, httpClient: axios } })
         const app = createApp({ render: () => h(App, props) }).use(plugin)
         // Ziggy è fornito da @routes nella vista HOST; niente URL o alias locali duplicati.
         app.provide('route', globalThis.route)
         return app.mount(el)
     },
+}).then(() => {
+    {{BUSY_INIT}}
 })

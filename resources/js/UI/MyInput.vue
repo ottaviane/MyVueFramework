@@ -1,7 +1,7 @@
 <!--
 File: resources/js/UI/MyInput.vue
-Versione componente: 1.2.1
-Aggiornamento: 2026-12-04
+Versione componente: 1.3.0
+Aggiornamento: 2026-12-07
 MyConfig: default generali reattivi; props esplicite e API originali preservati.
 Provenienza: Legacy/3/MyFramework/1.1.4/UI/MyInput.vue
 Versione storica di riferimento: 1.0.0
@@ -12,7 +12,7 @@ MyTheme: colori semantici da token CSS; props/slot/classi HOST esplicite restano
 Contrasto: foreground coerenti con le superfici; eredità intenzionale e stati senza opacità del testo.
 -->
 <script setup>
-import { useMyConfigProps } from '../Config/useMyConfig.js'
+import { useMyConfigProps, hasMyConfigPropOverride } from '../Config/useMyConfig.js'
 
 /**
  * File:
@@ -261,7 +261,7 @@ function clear() {
 
 <template>
 
-<div class="w-full">
+<div data-myvue-root class="w-full">
 
     <label
         v-if="label"
@@ -295,6 +295,7 @@ function clear() {
         </div>
 
         <input
+            :data-my-ergonomic="!hasMyConfigPropOverride(props, 'size') ? '' : undefined"
             v-bind="attrs"
             :id="inputId"
             :name="name"

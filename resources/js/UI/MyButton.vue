@@ -1,7 +1,7 @@
 <!--
 File: resources/js/UI/MyButton.vue
-Versione componente: 1.2.2
-Aggiornamento: 2026-12-05
+Versione componente: 1.4.0
+Aggiornamento: 2026-12-07
 MyConfig: default generali reattivi; props esplicite e API originali preservati.
 Provenienza: Legacy/3/MyFramework/1.1.4/UI/MyButton.vue
 Versione storica di riferimento: 1.0.0
@@ -13,7 +13,8 @@ Contrasto: foreground coerenti con le superfici; eredità intenzionale e stati s
 API, esempi e limiti: BASIC_COMPONENTS_API.md (sezione MyButton).
 -->
 <script setup>
-import { useMyConfigProps } from '../Config/useMyConfig.js'
+import { useMyBusy } from '../Busy/useMyBusy.js'
+import { useMyConfigProps, hasMyConfigPropOverride } from '../Config/useMyConfig.js'
 
 /**
  * File:
@@ -76,6 +77,9 @@ const rawProps = defineProps({
         default: null,
     },
 
+    busyScope: { type:String, default:null },
+    busyAction: { type:String, default:null },
+    busyText: { type:String, default:null },
     loading: {
         type: Boolean,
         default: false,
@@ -98,12 +102,16 @@ const rawProps = defineProps({
 })
 const props = useMyConfigProps(rawProps, {"size":"components.button.size","variant":"theme.button_variant"})
 
+const busyState=useMyBusy()
+const operationLoading=computed(()=>!!props.busyScope && busyState.operations.value.some(o=>o.scope===props.busyScope&&(!props.busyAction||o.action===props.busyAction)))
+const effectiveLoading=computed(()=>props.loading||operationLoading.value)
+
 const emit = defineEmits([
     'click',
 ])
 
 const isDisabled = computed(() => {
-    return props.disabled || props.loading
+    return props.disabled || effectiveLoading.value
 })
 
 const variantClasses = computed(() => {
@@ -190,7 +198,7 @@ const iconClasses = computed(() => {
 
 const buttonClasses = computed(() => {
     return [
-        'inline-flex items-center justify-center rounded-md border font-medium',
+        'my-button inline-flex items-center justify-center rounded-md border font-medium',
         'transition-colors duration-150',
         'focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-my-background',
         'disabled:cursor-not-allowed',
@@ -226,16 +234,17 @@ function handleClick(event) {
 
 <template>
 
-<button
+<button data-myvue-root
+    :data-my-ergonomic="!hasMyConfigPropOverride(props, 'size') ? '' : undefined"
     :type="type"
     :disabled="isDisabled"
-    :aria-busy="loading || undefined"
+    :aria-busy="effectiveLoading || undefined"
     :title="title"
     :class="buttonClasses"
     @click="handleClick"
 >
     <svg
-        v-if="loading"
+        v-if="effectiveLoading"
         :class="[
             iconClasses,
             'animate-spin',
@@ -278,9 +287,9 @@ function handleClick(event) {
 
     <span
         v-if="$slots.default"
-        class="truncate"
+        class="my-button-content truncate"
     >
-        <slot />
+        <template v-if="effectiveLoading && busyText">{{ busyText }}</template><slot v-else />
     </span>
 
     <component

@@ -1,3 +1,4 @@
+<!-- Generato da documentation/Wiki/manual/MODAL_API.md; modificare la fonte, poi build-guide.py. -->
 # MyModal — API effettive
 
 Documento originale 0.1.0 — 2026-12-05; target stabile 1.2.0. Ricavato esclusivamente
@@ -9,8 +10,8 @@ attesta collaudo funzionale o accessibilità completa.
 | File resources/js/Modal/ | Versione | Ruolo |
 | --- | --- | --- |
 | MyModal.js | 1.2.0 | API singleton, Promise e risoluzione |
-| MyModal.vue | 1.3.1 | Presentazione ed eventi, utilizzabile direttamente |
-| MyModalContainer.vue | 1.2.0 | Rendering dello store e gestione tastiera |
+| MyModal.vue | 1.3.4 | Presentazione ed eventi, utilizzabile direttamente |
+| MyModalContainer.vue | 1.2.2 | Rendering dello store e gestione tastiera |
 | MyModalStore.js | 1.1.0 | items reattivi; non modificare direttamente dall’HOST |
 | useMyModal.js | 1.1.0 | Restituisce la stessa API singleton, senza nuova istanza |
 
@@ -93,3 +94,32 @@ può annullare una conferma persistent quando showCancel è vero.
 Verifica manuale: montaggio unico, conferma/annulla/close, oggetti link, modali
 multiple, tasti, props esplicite/MyConfig, temi e focus/scroll. Nessuna autorizzazione
 backend deriva dal risultato della modale; l’HOST deve comunque verificarla.
+
+## Focus e sovrapposizioni — MyModal 1.3.2 / MyModalContainer 1.2.1
+
+Le props, gli slot default/body e confirm/cancel/close/select rimangono invariati.
+La primitiva associa aria-labelledby al titolo (fallback aria-label), porta il
+focus nel dialogo e cicla Tab/Shift+Tab solo tra elementi visibili e abilitati.
+Il dialogo superiore possiede focus/tastiera; a unmount viene ripristinato il
+focus precedente se ancora nel DOM. Escape mantiene la semantica del container:
+Annulla se showCancel, altrimenti Close solo se closable e non persistent.
+Non conferma scritture implicitamente. Il container conserva Enter e shortcut
+storici ma non li applica a un dialogo HOST sovrapposto. Listener rimossi a unmount. Un dialogo indipendente HOST sovrapposto mantiene
+il proprio focus e la propria gestione di Escape; il container non agisce al suo posto.
+Le modali specializzate MyModalForm e viewer non sono state riscritte né deprecate;
+il loro consolidamento assistivo resta distinto dal fix della primitiva.
+
+## Root e portale MyTheme — 2026-12-07
+
+Il container globale teletrasporta il gruppo in `themePortal()` condiviso, senza
+aggiungere un nuovo stacking context o duplicare lo store. MyModal diretto mantiene
+la posizione DOM, gli attributi HOST e il contratto dei wrapper; nessuna nuova prop.
+La root circoscritta eredita palette/profilo. Focus/Tab/Escape rimangono nel componente
+originale, senza nuovo motore modale. Contratto completo in THEME_API.md. Da collaudare.
+
+## Corpo opzionale e dimensionamento
+
+MyModal 1.3.4 monta il contenitore body solo quando lo slot è presente; fuori
+da `viewFull` non applica altezza percentuale al contenuto. Le conferme semplici
+restano compatte, senza una superficie vuota alta quanto il viewport. Dialoghi
+con contenuto e modalità piena conservano i rispettivi slot e overflow.

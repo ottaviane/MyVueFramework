@@ -1,7 +1,7 @@
 <!--
 File: resources/js/Wiki/Components/MyWikiToolbar.vue
-Versione componente: 0.1.0
-Aggiornamento: 2026-12-02
+Versione componente: 0.1.1
+Aggiornamento: 2026-12-07
 Provenienza: Legacy/3/MyFramework/1.1.4/Wiki/Components/MyWikiToolbar.vue
 Versione storica di riferimento: assente (inizializzazione a 0.1.0)
 Scopo: Risorsa di supporto MyWikiToolbar.
@@ -41,6 +41,7 @@ defineEmits(['update:mode', 'update:search', 'update:simulatedRole', 'refresh', 
 </template>
 
 <style scoped>
+@reference "tailwindcss";
 .wiki-tool-button { @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed; }
 .wiki-role-button { @apply inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-semibold transition; }
 </style>

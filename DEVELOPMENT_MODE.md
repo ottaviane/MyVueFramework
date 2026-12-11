@@ -1,8 +1,52 @@
+<!-- Generato da documentation/Wiki/manual/DEVELOPMENT_MODE.md; modificare la fonte, poi build-guide.py. -->
 # Development Mode — API e protocollo operativo
 
-Versione documento 0.3.0 — 2026-12-06. Prima beta **1.2.0-beta.1**, stabile **1.2.0**.
+Versione documento 0.4.0 — 2026-12-08. Prima beta **1.2.0-beta.1**, stabile **1.2.0**.
 Implementazione iniziale **Da collaudare**. Nessuna tabella, servizio web o uso di
 MyConfig per lo stato personale della workstation.
+
+## Contratto CLI corretto — candidato beta.2
+
+Il parametro RELEASE è **`--release-version`**. La precedente opzione locale
+`--version` collideva con quella globale Symfony e impediva il caricamento dei
+comandi. La sostituzione è una modifica del contratto CLI esplicitamente autorizzata:
+nessun alias della vecchia sintassi. `php artisan --version` e `--version` sui
+comandi mantengono esclusivamente il comportamento nativo Laravel/Symfony.
+Aggiornare gli script che passavano `myvue:release --version=...`.
+
+ModeCommand **1.0.0** introduce il cambio CLI autorizzato; il campo interno del
+piano rimane `version`. Nessun cambio a nome/formato dei manifest, lock, journal,
+runner o opzioni di ripresa/ripristino. ModeRuntime **0.1.1** aggiorna la diagnostica
+e protegge la sostituzione del symlink durante il ritorno a una sorgente remota.
+I runner già preparati conservano la propria copia verificata del runtime:
+non vengono riscritti o aggiornati sotto un consenso esistente.
+
+Caricamento delle definizioni e help di tutti i comandi myvue, dry-run/status dei
+tre modi, consenso, preparazione Artisan, runner emesso e DEVELOPMENT con Composer
+verificati in HOST temporanei. Mantengono validità le precedenti evidenze isolate
+su backup, conflitti, concorrenza, ripresa e produzione: non ripetute senza motivo.
+Queste evidenze non certificano un HOST reale, HMR remoto o Windows.
+
+RELEASE e SNAPSHOT sono stati esercitati realmente contro il repository pubblico
+HTTPS, usando il tag già esistente `v1.2.0-beta.1`, commit
+`12498043d27ff217f5d4e1c11e17ec507d24d414`. HEAD pulito, lock e metadati installati
+coincidono; dipendenze HOST invariate, status/Doctor conclusivi positivi.
+Verificata anche la ripresa dopo un prerequisito frontend mancante nella fixture.
+Non è una prova di distribuzione remota beta.2, che non è pubblicata. L’installazione
+della beta.1 conserva il suo codice storico, inclusa la vecchia collisione CLI;
+nessun tag remoto è stato corretto o sostituito. Restano HMR/Windows e collaudo HOST
+reale. Le altre protezioni del motore già positive non sono state ripetute.
+
+## Sostituzione sicura del collegamento DEVELOPMENT
+
+Composer VCS può seguire il symlink vendor e rifiutare il checkout locale dirty
+prima della sostituzione. Per RELEASE/SNAPSHOT il piano registra il link osservato;
+il runner lo ricontrolla dopo backup, risoluzione e consenso alle dipendenze.
+Rimuove **solo il symlink vendor**, mai la directory di destinazione o le modifiche
+Git. Un link cambiato dopo il piano blocca l’operazione. Checkpoint e ripresa
+rimangono attivi. Non viene eseguito alcun reset/clean o scarto delle modifiche.
+Il ripristino resta condizionato ai manifest/lock; vendor non è ripristinato
+atomicamente e può richiedere una nuova installazione dopo un’interruzione.
 
 ## Comandi disponibili
 
@@ -10,7 +54,7 @@ MyConfig per lo stato personale della workstation.
 | --- | --- |
 | `myvue:dev --path=/percorso/checkout` | DEVELOPMENT: checkout Git modificabile, repository Composer path e symlink verificato |
 | `myvue:dev --path=/nuova/destinazione --repository=URL --branch=main` | Crea una copia Git nuova nel secondo passo; la directory genitore deve già esistere |
-| `myvue:release --version=1.2.0-beta.1 --repository=URL` | RELEASE: tag remoto esatto verificato; nessun tag o pubblicazione creato |
+| `myvue:release --release-version=v1.2.0-beta.1 --repository=URL` | RELEASE: tag remoto esatto verificato; nessun tag o pubblicazione creato |
 | `myvue:snapshot --commit=SHA_COMPLETO --repository=URL` | SNAPSHOT: commit remoto esatto e metadati letti dallo stesso commit |
 | `myvue:dev --status` | Sola lettura dello stato dichiarato/osservato; equivalente disponibile sugli altri due comandi |
 | `myvue:dev --resume=latest` | Mostra il runner pendente; accetta anche l’ID della transizione |
@@ -19,9 +63,10 @@ MyConfig per lo stato personale della workstation.
 Opzioni comuni: `--dry-run` (nessuna scrittura o rete), `--yes` (consenso al piano
 Artisan), `--composer=/eseguibile/composer`, `--ttl=3600` (60–86400 secondi).
 `--no-interaction` senza `--yes` non prepara transizioni. `--path`, `--branch`,
-`--version`, `--commit` sono pertinenti alla rispettiva modalità. RELEASE senza
+`--release-version`, `--commit` sono pertinenti alla rispettiva modalità. RELEASE senza
 versione propone quella ufficiale precedente, se registrata; altrimenti serve
-`--version`. Un ramo `dev-main` o un tag locale non certificano una release.
+`--release-version`. Il valore deve coincidere con il tag remoto, incluso l’eventuale prefisso `v`.
+Un ramo `dev-main` o un tag locale non certificano una release.
 
 URL ammessi: HTTPS senza credenziali incorporate oppure SSH. Nessun recupero di
 credenziali da file applicativi; usare i normali meccanismi sicuri Git/Composer.
@@ -260,7 +305,7 @@ Eseguire il nuovo runner, verificare HEAD/reference e poi:
 
 ```bash
 clear
-php artisan myvue:release --repository=https://HOST/OWNER/REPOSITORY.git --version=1.2.0-beta.1
+php artisan myvue:release --repository=https://HOST/OWNER/REPOSITORY.git --release-version=v1.2.0-beta.1
 ```
 
 Eseguire il nuovo runner; controllare conservazione delle personalizzazioni HOST e

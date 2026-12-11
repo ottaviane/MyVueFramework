@@ -1,8 +1,8 @@
 <?php
 /**
  * File: src/Console/Commands/ModeCommand.php
- * Versione componente: 0.1.0
- * Aggiornamento: 2026-12-06
+ * Versione componente: 1.0.0
+ * Aggiornamento: 2026-12-08
  * Scopo: UX comune del protocollo in due passi; piano, consenso e ripresa.
  * Nessun cambio vendor nel processo Artisan. API CLI in DEVELOPMENT_MODE.md.
  * Target 1.2.0; Da collaudare.
@@ -16,7 +16,7 @@ use Throwable;
 abstract class ModeCommand extends Command
 {
     protected string $mode;
-    protected const OPTIONS = ' {--path= : Checkout Git esterno esistente o nuova destinazione} {--repository= : Remoto Git HTTPS/SSH autorizzato} {--branch=main : Ramo per una nuova copia, mai cambia checkout esistenti} {--version= : Tag RELEASE esatto} {--commit= : Commit SNAPSHOT completo} {--composer= : Eseguibile Composer 2.9.x} {--ttl=3600 : Validità consenso in secondi, massimo 86400} {--status : Sola lettura della modalità effettiva} {--dry-run : Mostra piano senza scrivere} {--yes : Approva il piano senza domanda interattiva} {--resume= : Mostra runner di una transizione, ID oppure latest}';
+    protected const OPTIONS = ' {--path= : Checkout Git esterno esistente o nuova destinazione} {--repository= : Remoto Git HTTPS/SSH autorizzato} {--branch=main : Ramo per una nuova copia, mai cambia checkout esistenti} {--release-version= : Tag RELEASE esatto} {--commit= : Commit SNAPSHOT completo} {--composer= : Eseguibile Composer 2.9.x} {--ttl=3600 : Validità consenso in secondi, massimo 86400} {--status : Sola lettura della modalità effettiva} {--dry-run : Mostra piano senza scrivere} {--yes : Approva il piano senza domanda interattiva} {--resume= : Mostra runner di una transizione, ID oppure latest}';
 
     public function handle(ModeManager $manager): int
     {
@@ -33,7 +33,9 @@ abstract class ModeCommand extends Command
                 $this->runner($runner, '--resume'); return self::SUCCESS;
             }
             $o = [];
-            foreach (['path','repository','branch','version','commit','composer'] as $k) $o[$k] = (string) ($this->option($k) ?? '');
+            foreach (['path','repository','branch','commit','composer'] as $k) $o[$k] = (string) ($this->option($k) ?? '');
+            // Contratto CLI corretto: --version resta riservata a Symfony.
+            $o['version'] = (string) ($this->option('release-version') ?? '');
             $o['ttl'] = filter_var($this->option('ttl'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 60, 'max_range' => 86400]]);
             if ($o['ttl'] === false) throw new \RuntimeException('TTL consenso ammesso: 60–86400 secondi.');
             if (!preg_match('/^[A-Za-z0-9][A-Za-z0-9._\/-]*$/D', $o['branch'])) throw new \RuntimeException('Nome ramo non valido.');

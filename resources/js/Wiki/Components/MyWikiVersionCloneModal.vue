@@ -1,7 +1,7 @@
 <!--
 File: resources/js/Wiki/Components/MyWikiVersionCloneModal.vue
-Versione componente: 0.1.0
-Aggiornamento: 2026-12-02
+Versione componente: 0.1.1
+Aggiornamento: 2026-12-07
 Provenienza: Legacy/3/MyFramework/1.1.4/Wiki/Components/MyWikiVersionCloneModal.vue
 Versione storica di riferimento: assente (inizializzazione a 0.1.0)
 Scopo: Risorsa di supporto MyWikiVersionCloneModal.
@@ -55,6 +55,7 @@ const submit = () => {
 </template>
 
 <style scoped>
+@reference "tailwindcss";
 .wiki-version-field { @apply block; }
 .wiki-version-field span { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
 .wiki-version-field input, .wiki-version-field textarea { @apply w-full rounded-xl border-slate-200 bg-slate-50 text-sm focus:border-violet-500 focus:ring-violet-500; }

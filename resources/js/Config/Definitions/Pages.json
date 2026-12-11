@@ -1,0 +1,45 @@
+{
+  "component": "MyPages configuration",
+  "version": "0.1.0",
+  "updated": "2026-12-06",
+  "definitions": [
+    {
+      "key": "pages.default_layout",
+      "category": "Pages",
+      "default": "",
+      "type": "string",
+      "unit": null,
+      "user_overridable": false,
+      "apply_mode": "prossima risoluzione della pagina Inertia",
+      "description": "Identificativo del catalogo Layouts HOST. Una stringa vuota non applica un layout globale; layout espliciti e persistenti HOST sono preservati.",
+      "title": "Layout globale delle pagine",
+      "tooltip": "Esempio MainLayout. Richiede il resolver Inertia configurato esplicitamente; non aggiunge wrapper a pagine HOST esistenti.",
+      "examples": [
+        "MainLayout",
+        "GuestLayout",
+        ""
+      ],
+      "origin": "resources/js/Navigation/Navigation.js",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {},
+      "administration": {
+        "read": "public",
+        "write": "developer",
+        "dashboard": "developer",
+        "responsibility": "structural",
+        "sensitive": false,
+        "modules": [
+          "pages"
+        ],
+        "effective": "prossima risoluzione Inertia"
+      }
+    }
+  ]
+}

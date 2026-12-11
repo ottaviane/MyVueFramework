@@ -26,6 +26,7 @@
         }
     },
     "suggest": {
+        "nikic/php-parser": "^5.0: analisi AST opzionale MyRoutes; nessuna esecuzione dei sorgenti HOST.",
         "illuminate/auth": "Gestione auth/audit con guard dell’host (Laravel ^13).",
         "illuminate/http": "Controller, middleware e UploadedFile (Laravel ^13).",
         "illuminate/routing": "Rotte HTTP e middleware dei moduli attivati (Laravel ^13).",
@@ -37,7 +38,14 @@
         "ext-iconv": "Normalizzazione testo PDF in DigitalSign.",
         "setasign/fpdi": "Solo fusione/numerazione PDF opzionale.",
         "setasign/fpdf": "Base FPDF per l’utility PdfMerger opzionale.",
-        "tightenco/ziggy": "Rotte Laravel nel frontend dei profili layout/Inertia; linea compatibile ^2.0."
+        "tightenco/ziggy": "Rotte Laravel nel frontend dei profili layout/Inertia; linea compatibile ^2.0.",
+        "laravel/fortify": "^1.37: soltanto MyAuth gestito opt-in, mai imposto agli HOST EXISTING.",
+        "illuminate/mail": "^13.0: MyMail opzionale, SMTP nativo.",
+        "illuminate/notifications": "^13.0: notifiche auth native.",
+        "ext-zip": "Solo portabilità archivi MyWiki; non richiesta dai moduli che non la usano.",
+        "symfony/process": "^7.4 || ^8.0: processo isolato del modulo opzionale pdf_render (WeasyPrint esterno).",
+        "ext-dom": "Proiezione HTML del modulo opzionale pdf_render.",
+        "ext-fileinfo": "Validazione MIME delle risorse PDF e upload."
     },
     "archive": {
         "exclude": [
@@ -89,7 +97,10 @@
             "/LEGACY_INSTALLER_PROPOSAL.md",
             "/composer.lock",
             "/.idea",
-            "/.vscode"
+            "/.vscode",
+            "/BACKLOG.md",
+            "/ROADMAP.md",
+            "/WIKI_FOUNDATIONS.md"
         ]
     },
     "keywords": [

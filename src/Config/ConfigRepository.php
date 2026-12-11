@@ -1,7 +1,7 @@
 <?php
 /**
  * File: src/Config/ConfigRepository.php
- * Versione componente: 0.1.0 — Aggiornamento: 2026-12-04
+ * Versione componente: 0.1.1 — Aggiornamento: 2026-12-06
  * Snapshot collettive, cache per revisione e CAS transazionale con audit senza valori.
  * Tre tabelle myvue_config/state/audit; nessuna FK User, query o migration al bootstrap.
  */
@@ -22,6 +22,8 @@ final class ConfigRepository
     public function read(bool $allowCacheWrite = true): array
     {
         try {
+            // Una verifica autorizzativa nel CAS non pubblica snapshot non ancora confermate.
+            if($this->db()->transactionLevel()>0)$allowCacheWrite=false;
             $state = $this->db()->table('myvue_config_state')->where('id', 1)->first();
             if (!$state) throw new ConfigException('storage-uninitialized', 503);
             $key = $this->cacheKey((int) $state->revision);

@@ -1,9 +1,10 @@
+<!-- Generato da documentation/Wiki/manual/DOCUMENT_VIEWER_API.md; modificare la fonte, poi build-guide.py. -->
 # MyDocumentViewer — API effettive
 
 Documento originale 0.1.0 — 2026-12-05. Descrive il codice corrente, non riproduce
 la guida storica. Target stabile 1.2.0; collaudo funzionale ancora da eseguire.
 
-Tutte le cinque unità in resources/js/DocumentViewer sono versione 1.0.0:
+MyDocumentViewer.vue è 1.0.1; le altre quattro unità restano 1.0.0:
 MyDocumentViewer.js/.vue, MyDocumentViewerStore.js, MyDocumentViewerContainer.vue
 e useMyDocumentViewer.js. Il singleton e il composable condividono lo stesso store.
 
@@ -12,8 +13,8 @@ e useMyDocumentViewer.js. Il singleton e il composable condividono lo stesso sto
 Montare una volta MyDocumentViewerContainer oppure MyDocumentViewer.vue nel layout.
 MyLayout include già il visualizzatore; non duplicarlo. Il componente non espone
 props/emits o metodi defineExpose: l’apertura è governata dal servizio/store.
-Richiede Vue, MyIcon e MyAlert per gli errori; gli stili correnti del viewer usano
-anche colori fissi, non un’integrazione completa MyTheme. Non ha impostazioni
+Richiede Vue, MyIcon e MyAlert per gli errori; cornice, toolbar, loading e overlay usano i token MyTheme e il portale
+condiviso; PDF e immagini conservano lo sfondo bianco del contenuto. Non ha impostazioni
 MyConfig proprie. Nessun backend di storage o URL pubblico viene creato.
 
 ```vue
@@ -73,3 +74,6 @@ bus viene promesso; osservare state tramite il composable.
 Collaudo manuale: PDF e immagini autorizzate, MIME/estensioni, URL mancante,
 formato non supportato, loading/error, download consentito/negato, chiusura e
 sostituzione documento. Verificare anche focus, CSP e accesso negato dall’HOST.
+
+Aggiornamento MyTheme 2026-12-07: THEME_API.md descrive modalità scoped/document,
+preferenze e limiti. Nessuna modifica alle API documentali, rotte o storage. Da collaudare.

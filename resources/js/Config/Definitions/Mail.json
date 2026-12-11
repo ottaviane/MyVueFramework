@@ -1,0 +1,32 @@
+{
+  "component": "MyConfig definitions Mail",
+  "version": "0.1.0",
+  "updated": "2026-12-06",
+  "definitions": [
+    {
+      "key": "mail.enabled",
+      "category": "Mail",
+      "default": true,
+      "type": "boolean",
+      "unit": null,
+      "user_overridable": false,
+      "apply_mode": "prossima richiesta; sessioni esistenti non revocate automaticamente",
+      "description": "Consente check e invio attraverso il mailer SMTP Laravel configurato dall’HOST. Host, username e password SMTP restano nell’ambiente privato; nessun invio automatico di prova.",
+      "title": "Abilita invio email MyMail",
+      "tooltip": "Consente check e invio attraverso il mailer SMTP Laravel configurato dall’HOST. Host, username e password SMTP restano nell’ambiente privato; nessun invio automatico di prova.",
+      "examples": [
+        "Attiva soltanto dopo aver predisposto i requisiti HOST."
+      ],
+      "origin": "src/Mail/MyMailService.php",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": true,
+      "depends_on": [],
+      "rules": {}
+    }
+  ]
+}

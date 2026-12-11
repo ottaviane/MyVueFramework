@@ -1,10 +1,12 @@
 /*
  * File: resources/js/Config/MyConfig.js
- * Versione componente: 0.2.0 — Aggiornamento: 2026-12-04
+ * Versione componente: 0.3.2 — Aggiornamento: 2026-12-08
  * Snapshot pubblica reattiva, trasporto HOST, operazioni admin serializzate e senza retry.
  * Le letture amministrative riallineano anche lo snapshot pubblico (solo campi del catalogo), senza GET aggiuntivi.
- * Nessuno storage per snapshot/draft; sicurezza autorevole solo backend. Dipendenze: Vue, MyEvents.
+ * Nessuno storage per snapshot/draft; sicurezza autorevole solo backend. Dipendenze: Vue, Axios, MyEvents; client HOST esplicito, globale legacy o modulo Axios nativo.
  */
+import MyBusy from '../Busy/MyBusy.js'
+import defaultAxios from 'axios'
 import { reactive, readonly } from 'vue'
 import MyEvents from '../Events/MyEvents.js'
 import { definitions } from './catalog.js'
@@ -13,7 +15,7 @@ const catalog = new Map(definitions.map(d => [d.key, d]))
 const state = reactive({ values: Object.fromEntries(definitions.map(d => [d.key, d.default])), sources: {}, revision: null, status: 'defaults', loading: false, error: null, personalEnabled: false })
 const settings = { publicUrl: null, adminUrl: null, httpClient: null }
 const temporary = reactive(new Map())
-let loading = null, controller = null, generation = 0, busy = false, stopObservation = null
+let loading = null, controller = null, generation = 0, contextGeneration = 0, busy = false, stopObservation = null
 function observe() {
     if (stopObservation || typeof window === 'undefined' || !settings.publicUrl) return
     const refresh = () => { if (document.visibilityState === 'visible') MyConfig.load({ force: true }) }
@@ -59,15 +61,22 @@ function accept(snapshot) {
     emit(state.status === 'degraded' ? 'degraded' : 'loaded')
 }
 async function admin(action, data = undefined, revision = undefined) {
+    if(busy)throw fail('busy')
+    return MyBusy.run(operation=>adminRequest(action,data,revision,operation),{scope:'config',action:'admin',message:'Aggiornamento della configurazione…',write:['apply','reset','import'].includes(action)})
+}
+async function adminRequest(action, data, revision, operation) {
     if (busy) throw fail('busy')
     busy = true
+    let stopBusy=null
+    const requestGeneration = contextGeneration
     try {
-        const axios = settings.httpClient ?? globalThis.axios
+        const axios = settings.httpClient ?? globalThis.axios ?? defaultAxios
         if (typeof axios?.create !== 'function') throw fail('http-client-required')
         const endpoint = url(settings.adminUrl).replace(/\/$/, '')
         const suffix = { view: '', preview: '/preview', apply: '', reset: '/reset', export: '/export', importPreview: '/import/preview', import: '/import' }[action]
         const method = ['view', 'export'].includes(action) ? 'get' : action === 'apply' ? 'patch' : 'post'
-        const response = await axios.create({ timeout: 15000, validateStatus: status => status >= 200 && status < 300 }).request({
+        const client=axios.create({...operation.request,timeout:15000,validateStatus:status=>status>=200&&status<300});stopBusy=MyBusy.registerAxios(client)
+        const response = await client.request({
             method, url: endpoint + suffix, data,
             headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', ...(revision ? { 'If-Match': revision } : {}) },
         })
@@ -78,10 +87,11 @@ async function admin(action, data = undefined, revision = undefined) {
             : ['preview', 'importPreview'].includes(action) ? Array.isArray(body.changes) && typeof body.revision === 'string'
             : typeof body.changed === 'boolean' && typeof body.token === 'string' && Array.isArray(body.keys)
         if (!valid) throw fail('invalid-response')
+        if (requestGeneration !== contextGeneration) throw fail('identity-context-changed')
         if (action === 'view') MyConfig.configure({ bootstrap: { values: body.values, sources: body.sources, revision: body.revision, status: body.status, catalog: body.catalog } })
         if (['apply', 'reset', 'import'].includes(action)) {
             generation++; controller?.abort(); loading = null
-            await MyConfig.load({ force: true })
+            await MyConfig.load({ force: true, operation })
             const hasReset = action === 'reset' || (data?.changes ?? data?.document?.changes ?? []).some(change => change.op === 'reset')
             if (response.data.changed) emit(hasReset ? 'reset' : 'updated', null, response.data.keys ?? [])
         }
@@ -92,10 +102,15 @@ async function admin(action, data = undefined, revision = undefined) {
         const reason = local.includes(error.reason) ? error.reason : (reasons.includes(error.response?.data?.code) ? error.response.data.code : 'request-failed')
         state.error = reason; emit('error', reason)
         throw fail(reason, error.httpStatus ?? error.response?.status ?? null)
-    } finally { busy = false }
+    } finally { stopBusy?.();busy = false }
 }
 const MyConfig = {
     state: readonly(state), definitions: readonly(definitions),
+    resetContext() {
+        generation++; contextGeneration++; controller?.abort(); loading = null; temporary.clear();
+        Object.assign(state, { values: Object.fromEntries(definitions.map(d => [d.key, d.default])), sources: {}, revision: null, status: 'defaults', loading: false, error: null, personalEnabled: false });
+        settings.publicUrl = null; settings.adminUrl = null; stopObservation?.(); emit('context-reset'); emit('loaded');
+    },
     configure(options = {}) {
         for (const key of ['publicUrl', 'adminUrl', 'httpClient', 'preferenceResolver']) if (Object.prototype.hasOwnProperty.call(options, key)) settings[key] = options[key]
         if (typeof options.personalEnabled === 'boolean') state.personalEnabled = options.personalEnabled
@@ -108,9 +123,11 @@ const MyConfig = {
         observe()
         return this
     },
-    load({ force = false } = {}) {
+    load({ force = false, operation = null } = {}) {
         if (loading) return loading
         if (!force && state.status === 'ready') return Promise.resolve(this.state)
+        const owned=!operation
+        operation??=MyBusy.begin({scope:'config',action:'public',mode:'silent',message:'Aggiornamento automatico della configurazione…'})
         const version = generation
         const promise = Promise.resolve().then(async () => {
             state.loading = true; state.error = null; const abort = new AbortController(); controller = abort
@@ -123,11 +140,12 @@ const MyConfig = {
                 if (version === generation) accept(data)
             } catch {
                 if (version === generation) {
+                    operation?.outcome(owned?'failed':'saved-refresh-failed')
                     state.status = 'degraded'; state.error = 'public-unavailable'
                     for (const d of definitions.filter(d => d.security)) { state.values[d.key] = null; state.sources[d.key] = 'unverified' }
                     emit('degraded', 'public-unavailable')
                 }
-            } finally { clearTimeout(timeout); if (version === generation) state.loading = false; if (loading === promise) loading = null }
+            } finally { if(owned)operation?.finish();clearTimeout(timeout); if (version === generation) state.loading = false; if (loading === promise) loading = null }
             return this.state
         })
         loading = promise; return promise

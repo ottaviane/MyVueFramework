@@ -1,8 +1,8 @@
 <?php
 /**
  * File: src/Development/ModeRuntime.php
- * Versione componente: 0.1.0
- * Aggiornamento: 2026-12-06
+ * Versione componente: 0.1.1
+ * Aggiornamento: 2026-12-08
  * Scopo: protocollo nativo RELEASE/DEVELOPMENT/SNAPSHOT, copiabile fuori vendor.
  * API: plan(), execute(), observe(); nessun autoload Laravel nel runner.
  * Backup/CAS, journal, lock HOST/checkout, Composer mirato senza plugin/script.
@@ -217,7 +217,7 @@ final class ModeRuntime
             else self::remote($remote);
         } else self::remote($remote);
         $version = $options['version'] ?: ($previous['release'] ?? '');
-        if ($mode === 'RELEASE' && !preg_match('/^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/D', $version)) throw new RuntimeException('Specificare --version con un tag RELEASE esatto, ad esempio 1.2.0-beta.1.');
+        if ($mode === 'RELEASE' && !preg_match('/^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/D', $version)) throw new RuntimeException('Specificare --release-version con un tag RELEASE esatto, ad esempio 1.2.0-beta.1.');
         $commit = $options['commit'];
         if ($mode === 'SNAPSHOT' && !preg_match('/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/D', $commit)) throw new RuntimeException('SNAPSHOT richiede --commit con SHA completo.');
         $hashes = [];
@@ -238,7 +238,7 @@ final class ModeRuntime
             'hashes' => $hashes, 'manifest' => $base, 'lock' => $seed, 'previous' => $previous,
             'targets' => array_values(array_unique(array_merge([self::PACKAGE], $changes))), 'shared' => $shared,
             'expires' => time() + $options['ttl'], 'installed' => $installed,
-            'package_path' => $vendor.'/myvue/framework', 'package_hash' => is_link($vendor.'/myvue/framework') ? null : self::treeHash($vendor.'/myvue/framework'), 'package_git' => self::packageGit($vendor.'/myvue/framework')];
+            'package_path' => $vendor.'/myvue/framework', 'package_link' => is_link($vendor.'/myvue/framework') ? readlink($vendor.'/myvue/framework') : null, 'package_hash' => is_link($vendor.'/myvue/framework') ? null : self::treeHash($vendor.'/myvue/framework'), 'package_git' => self::packageGit($vendor.'/myvue/framework')];
     }
 
     private static function mergeLocks(array $baseHost, array $host, array $baseLocal, array $local): array
@@ -451,6 +451,14 @@ final class ModeRuntime
             if (!$j['composer_done']) {
                 self::checkpoint($dir, $j, 'COMPOSER_RUNNING', ['composer_in_progress' => true, 'composer_attempted' => true]);
                 try {
+                    // Composer VCS controlla il target già durante download(): non deve
+                    // seguire il symlink verso un checkout DEVELOPMENT modificabile.
+                    // Dopo consenso/backup si rimuove solo il link registrato nel piano.
+                    if ($p['mode'] !== 'DEVELOPMENT' && is_link($p['package_path'])) {
+                        if (readlink($p['package_path']) !== ($p['package_link'] ?? null)) throw new RuntimeException('Collegamento vendor cambiato dopo il piano.');
+                        self::checkpoint($dir, $j, 'COMPOSER_RUNNING', ['package_link_detached' => true]);
+                        if (!unlink($p['package_path'])) throw new RuntimeException('Impossibile rimuovere il solo collegamento vendor. Checkout preservato.');
+                    }
                     self::process(array_merge([$p['composer'], 'install', '--prefer-source'], $common), $p['host'], $env, 1800);
                     if ($p['mode'] !== 'DEVELOPMENT' && !self::packageGit($p['package_path'])) {
                         // Un dist già installato alla stessa versione non viene convertito da install.
@@ -553,7 +561,10 @@ final class ModeRuntime
     private static function protectInstalled(array $p): void
     {
         $path = $p['package_path'];
-        if (is_link($path)) return; // Il checkout esterno non è possesso del gestore.
+        if (is_link($path)) {
+            if (readlink($path) !== ($p['package_link'] ?? null)) throw new RuntimeException('Collegamento vendor cambiato dopo il piano.');
+            return; // Il checkout esterno non è possesso del gestore.
+        }
         $current = self::packageGit($path);
         if ($current && ($current['dirty'] || ($current['unpublished'] ?? 0) > 0)) throw new RuntimeException('Sorgenti vendor modificati o commit locali: salvarli in un checkout esterno prima di sostituirli.');
         if (self::treeHash($path) !== $p['package_hash']) throw new RuntimeException('Sorgenti vendor cambiati dopo il piano.');

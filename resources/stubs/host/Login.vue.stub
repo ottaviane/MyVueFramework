@@ -1,4 +1,4 @@
-<!-- MyVueFramework HOST — 0.1.0 — 2026-12-05. Wrapper MyLogin/useMyAuth, nessuna credenziale persistita. -->
+<!-- MyVueFramework HOST — 0.2.0 — 2026-12-05. Wrapper MyLogin/useMyAuth, nessuna credenziale persistita. -->
 <script setup>
 import { ref } from 'vue'
 import axios from 'axios'
@@ -27,6 +27,6 @@ async function submit() {
 <template>
     <Head title="Accedi" />
     <MyLogin v-model:username="username" v-model:password="password"
-        :clean-username-domain="false" username-placeholder="Email"
+        :clean-username-domain="false"
         :logging="logging" :error="error" @submit="submit" />
 </template>

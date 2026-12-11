@@ -1,8 +1,8 @@
 <?php
 /**
  * File: src/Console/Commands/IntegrationCommand.php
- * Versione componente: 0.6.0
- * Aggiornamento: 2026-12-06
+ * Versione componente: 0.6.2
+ * Aggiornamento: 2026-12-08
  * Scopo: Flusso condiviso install/update con piano, autorizzazioni distinte e checkpoint parziali.
  * Dry-run senza scritture; nessuna selezione dedotta dalla sola presenza di dipendenze.
  * LEGACY: lettura per default, lotto B su consenso esplicito; API LEGACY_INSTALLER_API.md.
@@ -56,7 +56,7 @@ abstract class IntegrationCommand extends Command
             if ($bootstrap) $selection = $catalog->expand(array_merge($selection, ['inertia']));
             $paths = $frontend ? $environment->paths($this->option('vite') ?: ($old['paths']['vite'] ?? null), $this->option('css') ?: ($old['paths']['css'] ?? null)) : ($old['paths'] ?? ['vite' => 'vite.config.js', 'css' => 'resources/css/app.css']);
             $publishing = (bool) ($this->option('migrations') || $this->option('run-migrations') || ($old['publish_migrations'] ?? false));
-            if (!$publishing && array_intersect(['documentazione', 'config'], $selection) && $this->input->isInteractive()) $publishing = $this->confirm('Pubblicare le sole migration dei moduli selezionati (esecuzione separata)?', false);
+            if (!$publishing && array_intersect(array_keys($catalog->all()['migrations']), $selection) && $this->input->isInteractive()) $publishing = $this->confirm('Pubblicare le sole migration dei moduli selezionati (esecuzione separata)?', false);
             $rows = $dependencies->inspect($selection, $frontend);
             $this->table(['Gestore', 'Dipendenza', 'Requisito', 'Stato effettivo'], array_map(fn ($r) => [$r['manager'], $r['name'], $r['constraint'], $r['status'].(($r['needs_lock_sync'] ?? false) ? ' / LOCK DA ALLINEARE' : '')], $rows));
             foreach ($rows as $row) if ($row['manager'] === 'system' && $row['status'] !== 'INSTALLED') $this->warn('Prerequisito '.$row['name'].': installare/abilitare manualmente nel PHP CLI o nel PATH dello stesso utente. Verifica: '.(str_starts_with($row['name'], 'ext-') ? 'php --ini e php -m' : (in_array($row['name'], ['package.json', 'package-lock.json'], true) ? 'correggere il JSON HOST' : $row['name'].' --version')).'; nessuna configurazione di sistema modificata.');
@@ -163,7 +163,7 @@ abstract class IntegrationCommand extends Command
                 if ($code !== 0) { $blocked = true; $processFailed = true; $cacheFailed = true; }
             }
             $reevaluated = false;
-            if ($runMigrations && array_intersect(['documentazione', 'config'], $selection) && $flagOK) {
+            if ($runMigrations && array_intersect(array_keys($catalog->all()['migrations']), $selection) && $flagOK) {
                 $migrationOK = false;
                 $activationBefore = is_file($files->path('config/myvue-modules.php')) ? hash_file('sha256', $files->path('config/myvue-modules.php')) : null;
                 try {
@@ -191,6 +191,7 @@ abstract class IntegrationCommand extends Command
                     $results[] = $result;
                     $rows = $fresh['requirements'];
                     $plan['blocked'] = $fresh['blocked']; $plan['modules'] = $fresh['modules'];
+                    $plan['manual'] = $fresh['manual']; // Istruzioni dallo schema corrente, non dall’anteprima iniziale.
                     $this->recordFeatures($state, $selection, $catalog, $rows, $plan['blocked'], true, $frontOK);
                     $blocked = $processFailed || (bool) $plan['blocked'] || (bool) array_filter($results, fn ($r) => $r['status'] === 'BLOCKED');
                     $reevaluated = true;

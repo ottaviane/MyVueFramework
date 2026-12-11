@@ -1,0 +1,6 @@
+<!-- MyVueFramework HOST — 0.1.0 — 2026-12-06. Wrapper condiviso MyAdmin/MyDeveloper; autorizzazioni e catalogo backend. -->
+<script setup>
+import MyAdministration from '@MyVueFramework/Administration/MyAdministration.vue'
+defineProps({ myvueAdministration: { type: Object, required: true } })
+</script>
+<template><MyAdministration :context="myvueAdministration" /></template>

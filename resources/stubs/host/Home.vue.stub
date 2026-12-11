@@ -1,4 +1,4 @@
-<!-- MyVueFramework HOST — 0.1.1 — 2026-12-06. Wrapper dell’area iniziale; componenti originali Package. -->
+<!-- MyVueFramework HOST — 0.4.0 — 2026-12-07. Wrapper dell’area iniziale; componenti originali Package. -->
 <script setup>
 import { computed } from 'vue'
 import { Head, usePage } from '@inertiajs/vue3'
@@ -11,7 +11,7 @@ const layoutProps = computed(() => ({
     loginRoute: host.value.auth ? host.value.loginRoute : 'myvue.host.home',
     logoutRoute: host.value.logoutRoute, sessionRoute: host.value.sessionRoute,
     manageSession: host.value.session,
-    vociDiMenu: [{ label: 'Home', route_name: 'myvue.host.home' }],
+    vociDiMenu: [{ label: 'Home', route_name: 'myvue.host.home' }, ...(host.value.wikiUrl ? [{label:'Biblioteca',route_name:'myvue.wiki.page'}] : [])],
 }))
 </script>
 <template>
@@ -21,6 +21,7 @@ const layoutProps = computed(() => ({
             <MyCard>
                 <h1 class="text-2xl font-semibold">MyVueFramework è pronto</h1>
                 <p class="mt-3">Questa è un’area HOST dedicata. Personalizza questa pagina utilizzando i componenti originali del pacchetto.</p>
+                <p v-if="host.wikiUrl" class="mt-3"><a :href="host.wikiUrl" class="text-my-link underline">Apri la biblioteca MyWiki</a></p>
                 <p class="mt-3 text-my-muted">Gli utenti, le autorizzazioni e le policy rimangono responsabilità dell’applicazione.</p>
             </MyCard>
         </section>

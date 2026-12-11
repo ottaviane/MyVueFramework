@@ -1,0 +1,930 @@
+{
+  "schema_version": 1,
+  "fixture": "original-compiled-readonly",
+  "viewport": {
+    "width": 840,
+    "height": 1100
+  },
+  "sources": {
+    "resources/js/Administration/AdminPrivileges.vue": "2d8175897f175009bb2c72aef9ba28daf2a679e564d392854577f5e697542b25",
+    "resources/js/Administration/BootstrapSection.vue": "804a2b58df3ceec83bc76e93a586013fa11101984712113fcc1c8f35774d3582",
+    "resources/js/Administration/MyAdministration.vue": "8125beef163948ce529fb672a8f13851cb2b004352c00da1fd1c3982d88ec6fd",
+    "resources/js/Administration/SessionSection.vue": "4cb34d71d43a3075b7cd829e648c9757945ba0b5f6f00b221030d081da752e93",
+    "resources/js/Alert/MyAlert.js": "b49b32ddffa146e292a62cb8e5e037ad1721a49db22a249c11cffc6a36f27c1a",
+    "resources/js/Alert/MyAlert.vue": "80583ff84595085d2a9a16de3f909b8875e58116e8f7fba6b61d4d060487580a",
+    "resources/js/Alert/MyAlertContainer.vue": "e9d5410e499657dfecd3f447a58a3711908c366d6ff06ec8724c734de8146858",
+    "resources/js/Alert/MyAlertStore.js": "45896f5ea1dc012db2dd6768c1ae183d47cd9efe592b5722af9cf018a80bc4f9",
+    "resources/js/Alert/useMyAlert.js": "0742dccd15570c949006d35530ad64d241685c02f9bcb51c7f2e8cdc81e4396c",
+    "resources/js/ApplicationDesign/ApplicationDesign.vue": "09678482743ee8c8b48e76dc3f97c69308b2e67451dd715176773c0d9a7ec1aa",
+    "resources/js/ApplicationDesign/applicationModel.js": "f3f89429195236695ae10e509233fc88a860b0a0be5aa8079fc2c17a9981aead",
+    "resources/js/ApplicationDesign/useApplicationDesign.js": "12e23048f6889e97b933418f03838faba5ad36a09f1c347697dcf4e719471b71",
+    "resources/js/Auth/MyAuth.js": "db1dd852aa2b9b1e62361a8dc0eb30a2019b6708f843813f1c5c7aeaabb9f25a",
+    "resources/js/Auth/MyAuthPage.vue": "3310fb42be2576bce6d9758f6a99330a901642a8770e5685a2b37d055a29eab8",
+    "resources/js/Auth/MyLogin.vue": "1ddf9d4089df3f2edb0e93ac5b52243d6ea9637eb95981ba0ac59e6ee8e275cb",
+    "resources/js/Auth/createMyAuth.js": "d232d1d66f10a6e95aebd53e3e388acb6fb4fd103a0dddbb8ef5ceca39e9fab5",
+    "resources/js/Auth/login.js": "969b40c24c983b10c14acb047a688f73ae8ae1eae6f5b384061c254fa72eff9a",
+    "resources/js/Auth/useMyAuth.js": "16491ddcdfeb9d8a549910d3f89c9f66e89c55e6c41adb94aa248dd774042a22",
+    "resources/js/Busy/MyBusy.js": "7baf74311c89346c7d199b145cdf68d9abe21f241c524da652bf5133955810d4",
+    "resources/js/Busy/useMyBusy.js": "9764f3d9ecf77a9a181c827e19a468bcddd4c5b9bd2cc695743c4fc2d1fd61a2",
+    "resources/js/Config/MyConfig.js": "dab647e3a3f304e61c266148486b46fefbb0eac7445fb185999a98bbb6269fef",
+    "resources/js/Config/MyConfig.vue": "ffb1dfd5d083167b29df7889ebd53a743adb50ecc2b70194dfe65dc8e52993c1",
+    "resources/js/Config/catalog.js": "22c58e252ed226801c4e34db9d0aff29f802c32896785722b290814a115b2f65",
+    "resources/js/Config/useMyConfig.js": "d01d552e0b1e9eedd8394114053036a21668c0c937b74a873d57c71a25662951",
+    "resources/js/Data/MyDataApp.js": "46fb9315b6fb26f03fcd09d8fa63dc4ff5be7f641578c139628ea3d99efd5133",
+    "resources/js/Data/useMyDataApp.js": "448ac759e52206ac6acb2a0fa9166ac188605e03589a9262e8cde95e409a96d0",
+    "resources/js/Demo/DemoPlayground.vue": "1d1351c80381816a4bc76e16845b6f1fb32ac35dfd2099c03bd02da23a01f929",
+    "resources/js/DocumentViewer/MyDocumentViewer.js": "320a46b299253a5cd81b3928bec55a4eb79b1d0f96617a8fefdab80616814a81",
+    "resources/js/DocumentViewer/MyDocumentViewer.vue": "9bad7c189b05dfcb6dd8dd6ebf6da934565106bfbd27b00c08d028c40ec31bc8",
+    "resources/js/DocumentViewer/MyDocumentViewerContainer.vue": "a86a032055b346f12cdf228e7c88d33daecf179c9409165377b5583a51cb73d4",
+    "resources/js/DocumentViewer/MyDocumentViewerStore.js": "8b06251ce5d853ac6684251dd422c34b6d298f79c7bbacc159960dc61e513737",
+    "resources/js/DocumentViewer/useMyDocumentViewer.js": "68b26991e71ed87bcd98f12267a3d53cfed306bb21ffe213726ff57548845506",
+    "resources/js/DragDrop/MyDnD.vue": "c7671cb741249c75cb8ab7b42b99a5c1540cba1503bbaad6f7d69721c1581a1d",
+    "resources/js/Events/MyEvents.js": "687988e1780504d8cde85bf5728bf10e2799c9e67e0cf2dd7c9cd096da447412",
+    "resources/js/Events/useMyEvents.js": "38dcc82aad9bfacca8471c6d9b91f69c3295c6ef215b6e2c684210dc72a6ee55",
+    "resources/js/File/MyFileDropField.vue": "2d68e815e14f66e04589dfda597991b1ea506f62522482ada8875b2f10b6231e",
+    "resources/js/File/MyFilePicker.vue": "e3a59711dd666b6a8da6fcdf45b11f52d156a2d75c55bed0219a82d188b4ee7d",
+    "resources/js/File/MyFileUploader.vue": "3076b01005a20a58a6675aa2e145864eba6326399fe74c1efe6568685578ba8d",
+    "resources/js/Form/MyForm.vue": "a25ab07429686d624b27b7790cd4700db4d06444e6c8e7aa474bfe18721851f1",
+    "resources/js/Form/MyModalForm.vue": "dc04465b5a436c0b6194fc0aabb818b857922b9b64937c9b49b9935dbd6cf8b6",
+    "resources/js/Groups/MyGroups.vue": "a0eb7e1001b6427f189dccb2be2cdc88097f30918e87e05db0a1d2728f623606",
+    "resources/js/Groups/useGroupsExplorer.js": "102cc4e8e268496dd4993369597b60aadc54720d28eadf4dd1e4c2495754ebbc",
+    "resources/js/Groups/useMyGroups.js": "314ea5d3309eb684b548ab4a7133f2a261c07764517e975ab33d6e70d6370f13",
+    "resources/js/HeroIcons/HeroIcon.vue": "048a753e1f63388cd83f682fb4318feb88eec7126baf5b28900ce19e58b8576d",
+    "resources/js/HeroIcons/icons.js": "155a28c845cfe9eb4cd5d292cf51867bf87430958755a7636b1888c1ec33a902",
+    "resources/js/HeroIcons.js": "5ddfdbf5672da5ebdcf95de5fb851dc3e0818141e52cf2e847aff44a61899b90",
+    "resources/js/Icon/MyIcon.vue": "c42e9d5a95f8514ce0a4a57e16077f216c2b722bb10e1f56a9c23aff0840f181",
+    "resources/js/Icons/CheckIcon.vue": "b172663d30bf5f46ef6a84bc8bce6b23f9f5051af3f938d8e1527d9b72428b15",
+    "resources/js/Icons/CloseIcon.vue": "a07fd1ecb91c4b13dc10c4ff8495ad494d6ecff623b630ae14529905dc3f88ec",
+    "resources/js/Icons/DownloadIcon.vue": "faca900a92dbc450d6b28735789fc5a86fe9ce5448a6be623e0d820fbdabf190",
+    "resources/js/Icons/EyeIcon.vue": "c376f27647f806c0b1ba954a47c025ffa03ab21fd783682dd162ac0be823acc2",
+    "resources/js/Icons/PencilIcon.vue": "ea69704f92684815400b15db4f2a0761cb9bfc4cd098afe4a244bbddc993959c",
+    "resources/js/Icons/TrashIcon.vue": "d36eb211f6103b806ebe26f061f9a1bb14097c485196b4be7d8196f46f21af50",
+    "resources/js/Icons/UploadIcon.vue": "f82f1de24c8c655e98d8b414882a0b324afceb5374fb6842d10b90cb87452c94",
+    "resources/js/Inertia/ContextProjections.js": "2f11c4b824e4b8f33e62ac97fe89a0db8864f74d84b15c7f95d6dcc5328798ca",
+    "resources/js/Inertia/MyInertiaInspector.vue": "84dafa4203fb2117d3568debe3f2c4f3eb353cb4ca2c38226004123f08db2cf6",
+    "resources/js/Inertia/useMyInertia.js": "9ed9f8d7f7800428c7ea50731de5d367204760e971ccc55159ff8596d34555fa",
+    "resources/js/Inertia/useMyInertiaBridge.js": "fce8456df8253fee8bcf326c4ef47f71c00aced9397ea4ea066b006e53d34691",
+    "resources/js/Input/MySmartSelect.vue": "34a6018b8d87a58c11c0e0b54895fab8d618b507df040f3036636cf7080914be",
+    "resources/js/Label/MyLabel.vue": "24d03eca22d73a0feecccf871bb451bf8277e0df7de4d2c450fd642df91cd66b",
+    "resources/js/Layout/ApplicationLogo.vue": "93ee14d11e0f7f8781684d6a6bdb4bd4d21334f14e0125b229ab7cd9c230b3d3",
+    "resources/js/Layout/Dropdown.vue": "44594f9b970e3c8e2e5bb59cebd617545bc5163271e30b3a0ef49b89678b5b67",
+    "resources/js/Layout/DropdownLink.vue": "c4bfeaeae15754546a015dba5ef21aea7ba373556b37042dc6ac3dfd1a264010",
+    "resources/js/Layout/MyLayout.vue": "3d8bfdfa368cdb5c8c8d37729c227fff0b042ff54ce71162c57a486eacdf1011",
+    "resources/js/Layout/NavLink.vue": "b57f80abbea220ed6d81b5713f6005bcb1c9717f9a8c223410f6a6af75983b22",
+    "resources/js/Layout/ResponsiveNavLink.vue": "787b95aafc383691a0dc56a7563865cc05a7e11393e73483a63ac78221f92d60",
+    "resources/js/Layout/adminNavigation.js": "4b925955d3cb66bf60a0436808176e70478a6e45c05156e8991eae1c9bcc1987",
+    "resources/js/Log/MyLog.js": "d571a6d853fe08e919fb2d40e9cf9f44b12db4b78e55621bc0c3b96f9f6f5d6c",
+    "resources/js/Mail/MyMail.vue": "665c41e751bdc86f4ae9572f15fa5a3839a0036c961d74f3977aa3360b4a4794",
+    "resources/js/Modal/MyModal.js": "4afb19266b2134382590448e414ef5f0f6578d7560e6deea4dfb4966052c329c",
+    "resources/js/Modal/MyModal.vue": "c59403c0c55f0c4772634331b9972cae10e7767642a3eea5d88f14c49c649dad",
+    "resources/js/Modal/MyModalContainer.vue": "cb8c2ce024321fac2654e79fe3ea41cf535c6c75b586f8758032b9b81b56a5e6",
+    "resources/js/Modal/MyModalStore.js": "8c0bf028ea167f74a69045b927613fd32e16acf4bcd06046ba543b5775cbde95",
+    "resources/js/Modal/useMyModal.js": "abdb076ab80784beaeee13ee6b12c1e8b3234f658a45a122a74161dec3b4ff8a",
+    "resources/js/MyTest.vue": "5113d3f9ae73418496c7c98b3f5de003c5b8191962ab266cf8c0cdceee09b97a",
+    "resources/js/Navigation/Administration/NavigationEditor.vue": "0cd0df774282281aa3ae0ba32c5cba9bf7bdc27ca62a1f2a65c20dc61eb8b33c",
+    "resources/js/Navigation/MenuBranch.vue": "3c6c9628a9e721c511dd0955e096741c41c7381f695134e42057965af62e8f6e",
+    "resources/js/Navigation/MyMenu.vue": "23e3a9dc55ebb63f2380b979cadcc00e28b0031f0ae595a87b3f3d5994f50f71",
+    "resources/js/Navigation/MyPages.vue": "53f6884592d968e7a7a2a17a34e1a96a70273be39526b007721124f704508c00",
+    "resources/js/Navigation/MyUnsavedChanges.js": "62eee4f572b18bb787e9447ead4c976004cc0fe120d89144f336c78eb3efe187",
+    "resources/js/Navigation/Navigation.js": "806bf119a7e3783580d1836ed6de16cd30b9c22a71d10efd43042613789954cb",
+    "resources/js/Navigation/useNavigation.js": "d55c814846ab4bc09de94e828ffadc71ae301274b25418b020c95c713d58546d",
+    "resources/js/Pdf/MyPdfConfigurator.vue": "379bf51171699be022607ff1e60b34ff2dd561823d7b4011e2e0d84544bab1d0",
+    "resources/js/Pdf/MyPdfDropViewer.vue": "8c18c92dc5069766c4d23b538a66d088eca977ff49586439e1b7e065fb261f36",
+    "resources/js/Pdf/MyPdfViewer.vue": "44a7037bc6fd3f193ef5882d1d50decd75e490b342a33f9fee81ca5760ecd5af",
+    "resources/js/Routes/MyRoutes.vue": "f686b28a961bef76df43666680883ce5b6cbec30f1c8d453148974480e5acaf4",
+    "resources/js/Routes/RouteTree.vue": "894214b20874cb56ad31e42e6bb744831f6215edd4ddbc653874407e54140756",
+    "resources/js/Session/MySession.js": "4e83169fd2819344deb1e1515c9452fcf0830f8aa1f952021c843a3b21fd1234",
+    "resources/js/Session/MySessionIndicator.vue": "6cbc4507ff8db88effd3308259933d59425174e51c9e09ffc27272510a34a0e2",
+    "resources/js/Session/MySessionProvider.vue": "2f9b409bd6a5da66e8973e0e6caeacc6667cf36c4c27c2a063602bf4c5711ef8",
+    "resources/js/Session/useMySession.js": "7296bb8a96580a0f8452418122c45913453944b3db6dc951790e63d659303a1f",
+    "resources/js/Table/MyTable.vue": "84ad9830cd6bd9c0660df161d6716f99e14a701425a436b9773b0ebf28a556d3",
+    "resources/js/Theme/MyTheme.js": "41620d680595c6bd38229068cde5437c9d123bf6eeed3a63cb0a88c70b165360",
+    "resources/js/Theme/MyThemeSelector.vue": "aeb5325cf4131838470bc640543d3fd0c2b5d7c49b4bc598db060f78627e7ad1",
+    "resources/js/Theme/bootstrap.js": "39f9eca436ba5c774338305df7bdd152efdaa656c87f60d8c5bfdeabe5361a8c",
+    "resources/js/Theme/catalog.js": "8f9e07a540b373bc99e71109bfa5afb4a2946e7988ec778f3f31257f6f5d66b5",
+    "resources/js/Theme/surfaceForeground.js": "2a24a4d0e521b14477916391f8458fd353791aa46b538fbaa8c2955185c33965",
+    "resources/js/Theme/useMyTheme.js": "b55ed5a83b0295ed700e48e16fae672c8732bcfb22b4e678c528d4f662757c5b",
+    "resources/js/UI/MyBadge.vue": "7073c8ee63b8eee0b1a405c32093306ade3058acf5e1c75a9ffc83d360747776",
+    "resources/js/UI/MyButton.vue": "3069e9535d8340c92348b25e0b18c80b32f48b8bb5d9c0f59ec5b3ac811ada48",
+    "resources/js/UI/MyCard.vue": "7f167163e2514fcfc5d9ef878df0bd30c604a88ee047270414e903583e9912c8",
+    "resources/js/UI/MyContextMenu.vue": "caa2217692b9e8c2dfd772eeec4d4e6ee3329427e600f0d28c58032f171c480b",
+    "resources/js/UI/MyInput.vue": "27150d01952117b73fbabebe33d5d93026149823a32bfd8801dd344921431358",
+    "resources/js/UI/MyInputAutocomplete.vue": "be771e664cdf75aaec4a33d2a1a239a83c1bd7ab3bea607e69ceb309e75fe0a4",
+    "resources/js/UI/MyPanel.vue": "2abfeeebf299416dff2864dad448445315ad05c00a3dcf8eaedd6bc2d0577805",
+    "resources/js/UI/MyQuickHelp.vue": "53f37d5a7a865c3ac6230ebd6ea2f3730418a7256c54eee99038f1fdf3578958",
+    "resources/js/UI/MySplit.vue": "6d02bbb43114f327e931ac2958a89789168dc1e127d335e302fb35ad555f3c9a",
+    "resources/js/UI/MyToolbar.vue": "9a7075924b2e74075f0892ea1197dba95767457cf94ffe1f8f81bb3609ad9669",
+    "resources/js/UI/MyTree.vue": "571b728d8cb46d49273c0328104c092ed2d527f9537bdfc30841979f74a4e231",
+    "resources/js/UI/actionCatalog.js": "92474e6797f41c8d0101b5074dfcd21245bc42dc2e8fc55d6a14f803b61f1e4b",
+    "resources/js/UI/treeModel.js": "f7bf983bba8c611a6a52cf2896258904c514ec251a0d51d932e4b0d9832d5df9",
+    "resources/js/Users/MyUsers.vue": "102bb577da3971be63399ee73592e90a8b68cc444a49c2405b8035e7fd5b779e",
+    "resources/js/Utils/date.js": "9da69a4c2e2c31ff41c5043dcc86a6bd4e0d05e98d9550b7fcc3e68ac90c9316",
+    "resources/js/Wiki/Components/MyWikiBreadcrumb.vue": "f3e585e9705715e01fba042ab912318a7483dd3952691f5ff79a7c73e7156677",
+    "resources/js/Wiki/Components/MyWikiDocument.vue": "122842aa06cf4619e968b91e94219bf105f2075f549a19b0f2ced11b4f0abe6e",
+    "resources/js/Wiki/Components/MyWikiEmptyState.vue": "69b30947449e0b9d35cdaeca87cebb967b7c4ecdad3aad5a0aafeb09dcd87eb7",
+    "resources/js/Wiki/Components/MyWikiExtractedBooksContent.vue": "c4e4eec9240512c8ffa15d627e092f77e293e771d1ffb6e739643e4bb15f393f",
+    "resources/js/Wiki/Components/MyWikiHtmlEditor.vue": "20fdd47cd25e2ad339d0112a25035349ba3e599c9d0a2daaf0e61b67cc8e8ff6",
+    "resources/js/Wiki/Components/MyWikiInspector.vue": "4f26868efb3a6125ee40902afe5fb1d77ddd17e679d947faddb2f4fc03488b86",
+    "resources/js/Wiki/Components/MyWikiLegacyViewer.vue": "aef97fc98f068cb6744c5aa3b8a8868c7f0c800f696dc64f66c9194e19ed4dd4",
+    "resources/js/Wiki/Components/MyWikiLegacyVisualEditor.vue": "205072039c6d1efd2fcae2343c9678a3e2675aeb086dd3b8f760964254368d2c",
+    "resources/js/Wiki/Components/MyWikiLibrary.vue": "ee071c574b93a6da6dc57bda40d63b3d0a59bdb123a6d6e29c02bbac71b67ddb",
+    "resources/js/Wiki/Components/MyWikiNodeContextMenu.vue": "d348f0daf70039c46c788cccd4dfda6756cd11938c1f4eaecb438adb231864ce",
+    "resources/js/Wiki/Components/MyWikiNodeFormModal.vue": "c41c685bb3b73cc0554df647fedcdc69e5503611b9355db32de76cddbda605e6",
+    "resources/js/Wiki/Components/MyWikiSidebar.vue": "b6c971f45276141701f24ac858d7a00afd342d011695a7157ffec6c0c9e7c914",
+    "resources/js/Wiki/Components/MyWikiStructuredEditor.vue": "bbb74a81a6ac6df19c06c6d53e22aa1137c210dae5244d4091d430193148b8f6",
+    "resources/js/Wiki/Components/MyWikiToolbar.vue": "79d1827f419db7379a4c728cb3b5b501a52cb71dd4c61f37930d050f20db976f",
+    "resources/js/Wiki/Components/MyWikiTreeNode.vue": "79bafeb98b9d36c4435e9dbb9014679bac557c62dde3f0e45c047050611ac407",
+    "resources/js/Wiki/Components/MyWikiVersionCloneModal.vue": "74d030f8a2428c20ab13a1721b232f05800c76470af47c286cb8d057c1f3604d",
+    "resources/js/Wiki/Components/MyWikiVersionContextMenu.vue": "80bc4d6ab0bdbb7407e39bc71589abaac66c43d7324e3fc3ce9941ceb375f785",
+    "resources/js/Wiki/Components/MyWikiViewer.vue": "7b793db2559a399c179154508a8e3d60eeccecc9315e4eaa9066300f7e15402c",
+    "resources/js/Wiki/Components/MyWikiVisualEditor.vue": "275043e9bee994f8b744012544332c9a96eaaa11411c947a39468daa0bfa9062",
+    "resources/js/Wiki/Components/MyWikiWorkspace.vue": "a3812489e9f85e551759cca3b112796b1b49843a57990b5a7a46ef331963097c",
+    "resources/js/Wiki/Composables/useMyWiki.js": "d62d1e5b1d686ed8aa4e0238a3ac23d71d5d03d8803fb4cccd37daf95a36939a",
+    "resources/js/Wiki/Composables/useMyWikiExtractedBooks.js": "b9e43d230d75256ad70a25414e03c20e5228a3df51a9a018805838e0954de7fd",
+    "resources/js/Wiki/Composables/useMyWikiLayout.js": "2fb5b7fe3713c08cdb2c37a011a25f41a028b3d6f24dd7d934e40156624b4879",
+    "resources/js/Wiki/Composables/useWikiReading.js": "e2713aa8ca03050b56edf2da5ecb4ed610302708feb4c4c2bc310fa891ac2b1c",
+    "resources/js/Wiki/Documentation/Examples/IsolatedScenarios.vue": "d4823bd9ff3d20b063ba7fc27c2b4d7f34a375790b29376275797ad0e170a3ce",
+    "resources/js/Wiki/Documentation/Examples/MyWikiScenarios.vue": "cbe348749309fec006ae58851e7cdadd856b36d169b4b1851d67c4f3b932b68c",
+    "resources/js/Wiki/Documentation/Examples/administrativeFixtures.js": "c0c0bd0d37cb4ec4df4fbd8f9e6e1e3dbdceb4c3e1e0902e2f62a677ac206440",
+    "resources/js/Wiki/Documentation/Examples/scenarios.js": "28a13c9a0a25d5946740c7d8d96dc3f061d1f580deb5a27e0fab5d0a05241528",
+    "resources/js/Wiki/Documentation/MyWikiExample.vue": "493965888ae621be6ce98c84d424ef8e591ce77693b823c5cde40712cc86a884",
+    "resources/js/Wiki/Documentation/guide.js": "b544dfc6f09262fc43865fad4f0aa93e285060f1214b448e6284de8fed33e683",
+    "resources/js/Wiki/MyWiki.vue": "f1f5eb445f1d29f61348fb0e376c158807de94bd92fc598e0a1e847a66286ce9",
+    "resources/js/Wiki/MyWikiExtractedBooks.vue": "ba08f75eb08c4e20752294fd42feb666b1bacb66f279d54a8711cee7f8c40236",
+    "resources/js/Wiki/MyWikiLegacy.vue": "51cf7db6156f5081bb49cd3b08dbd2c4928114060adf97a7378b483de61a0619",
+    "resources/js/Wiki/Services/MyWikiApi.js": "1a23f5cdc94fb12389ac202c1845e5e7255f221c11ce480f2bf52cbd3db19d5d",
+    "resources/js/Wiki/Services/createGuideClient.js": "e98a9110d6ce68e677d29c22fbfd6c7fb4334fb76443386654815ca18183695f",
+    "resources/js/Wiki/Services/createWikiClient.js": "746b07afc759d29867fdbb9715d0b7777cd0c8cc82a6d8909a9cc1d71d9d7bd4",
+    "resources/js/Wiki/Utilities/uuid.js": "ca91d7979bd631f14b886532178363d38f129ec6e6b549b562b4cc878d3370b8",
+    "resources/js/Wiki/Utilities/wikiTree.js": "428bc338c248757ebfa26f939a652afcec98ccde3c3783f9169da634aff48274",
+    "resources/js/Wiki/wiki-content.css": "d14bf8ef58e7adcaecc92886122cbda0f47777241f65f5b80856ccf18d9013d9",
+    "resources/js/Wiki/wiki-library.css": "2204cca147f4a44193ce0dcdd8de98225100e7a296b1bc11a19d64d62527525a",
+    "resources/css/mytheme.css": "0a2b598de87df6f130561221b73c01808fa0d8d827ecbd1f4d7f6bc327d2bd96",
+    "documentation/Wiki/examples.json": "22d8f9e9104bd65a755913c570592098c314b3a0cfdfcc6169ce573e29c68556",
+    "documentation/Wiki/contracts.json": "f25704717482cc3d9e3215ce3cfa489e5e40451035cc528113187efb00f79555",
+    "documentation/Wiki/pdf-capture-entry.js": "738029b2b56f285687909b924ef0bcb3606e95d204f8d10e348090cbcaa02eca",
+    "documentation/Wiki/pdf-fixtures/technical-sample.pdf": "e9d7d1e4a7a7492ed41b18f3b107b56650dd6f16574c1c1738ffed893b702e32",
+    "documentation/Wiki/pdf-fixtures/technical-sample.json": "76b059b180a195905e059f37a5c23e0883e7f6efde7467490093a1b92396f413"
+  },
+  "examples": {
+    "components.my-button.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyButton — Confronto fra varianti, dimensioni e stati",
+        "code": "<script setup>\nimport MyButton from '@MyVueFramework/UI/MyButton.vue'\nimport CheckIcon from '@MyVueFramework/Icons/CheckIcon.vue'\nconst demoProps = {\n  variant: \"primary\",\n  size: \"md\",\n  icon: CheckIcon,\n  loading: false,\n  disabled: false,\n  block: false,\n  title: \"Esempio locale: nessun dato HOST viene modificato\"\n}\nconst slotText = \"Prova il pulsante\"\nfunction onClick(event) { /* evento nativo; non serializzare DOM/target */ }\n</script>\n<template>\n  <MyButton v-bind=\"demoProps\" @click=\"onClick\" aria-label=\"Azione dimostrativa\"><span v-text=\"slotText\" /></MyButton>\n</template>\n\n<!-- Confronto originale delle varianti e degli stati -->\n<MyButton variant=\"primary\">primary</MyButton>\n<MyButton variant=\"secondary\">secondary</MyButton>\n<MyButton variant=\"success\">success</MyButton>\n<MyButton variant=\"danger\">danger</MyButton>\n<MyButton variant=\"warning\">warning</MyButton>\n<MyButton variant=\"ghost\">ghost</MyButton>\n<MyButton disabled>Disabilitato</MyButton>\n<MyButton loading>Caricamento</MyButton>",
+        "component_version": "1.4.0",
+        "contract_path": "resources/js/UI/MyButton.vue",
+        "file": "6fe2d0252cd7998e57d1d7fa.png",
+        "sha256": "0cefd362076d5af44c2cd4f4981721288d8d81f81cbc959f8c4065f67ffac21b",
+        "width": 759,
+        "height": 147.59375
+      }
+    ],
+    "components.my-badge.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyBadge — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport MyBadge from '@MyVueFramework/UI/MyBadge.vue'\nconst demoProps = {\n  color: \"primary\"\n}\nconst slotText = \"Anteprima badge\"\n</script>\n<template>\n  <MyBadge v-bind=\"demoProps\"><span v-text=\"slotText\" /></MyBadge>\n</template>",
+        "component_version": "1.2.3",
+        "contract_path": "resources/js/UI/MyBadge.vue",
+        "file": "27120129bc15bd3d1fc7a7f7.png",
+        "sha256": "9416397b2323cff8863d301f5ee80cf5d8c30c197c4448da48976c1f6545f764",
+        "width": 774,
+        "height": 112
+      }
+    ],
+    "components.my-label.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyLabel — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport MyLabel from '@MyVueFramework/Label/MyLabel.vue'\n</script>\n<template>\n  <MyLabel :copyable='true'>Testo copiabile</MyLabel>\n</template>",
+        "component_version": "1.2.3",
+        "contract_path": "resources/js/Label/MyLabel.vue",
+        "file": "9be0cdda739bf3a6645553aa.png",
+        "sha256": "d70e24bb7d40cd2f0f137dc479b2fcb5f890e1310ddba86c324801bb1fb0f59e",
+        "width": 184.359375,
+        "height": 21
+      }
+    ],
+    "components.my-card.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyCard — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport MyCard from '@MyVueFramework/UI/MyCard.vue'\n</script>\n<template>\n  <MyCard :clickable='true' :selected='false' :disabled='false' :padding='\"md\"'><h4>Scheda originale</h4><p>Seleziona, disabilita e modifica il padding.</p></MyCard>\n</template>",
+        "component_version": "0.3.3",
+        "contract_path": "resources/js/UI/MyCard.vue",
+        "file": "86c235498358e12613dac5e9.png",
+        "sha256": "d203832e05019e257f7381c9d3cc7efc6537420787501bf6544760c614da276d",
+        "width": 740,
+        "height": 76
+      }
+    ],
+    "components.my-panel.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyPanel — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport MyPanel from '@MyVueFramework/UI/MyPanel.vue'\n</script>\n<template>\n  <MyPanel :title='\"Pannello originale\"' :subtitle='\"Esempio tramite slot\"' :padding='\"md\"'><p>Corpo del pannello originale.</p><template #footer>Footer tramite slot</template></MyPanel>\n</template>",
+        "component_version": "1.2.2",
+        "contract_path": "resources/js/UI/MyPanel.vue",
+        "file": "9fed24f632412b038fae59ad.png",
+        "sha256": "45757234596110b5a604a891e4f7d0f92253a1f6ae887cfad95c2cba22cf1242",
+        "width": 740,
+        "height": 202
+      }
+    ],
+    "components.my-toolbar.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyToolbar — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport MyToolbar from '@MyVueFramework/UI/MyToolbar.vue'\nimport MyButton from '@MyVueFramework/UI/MyButton.vue'\n</script>\n<template>\n  <MyToolbar><template #left><MyButton>Salva</MyButton><MyButton variant=\"ghost\">Annulla</MyButton></template><template #right>3 elementi</template></MyToolbar>\n</template>",
+        "component_version": "1.2.0",
+        "contract_path": "resources/js/UI/MyToolbar.vue",
+        "file": "fd7aeba6c4b489871207a9d5.png",
+        "sha256": "e92b252d088a969bdfe04b0da3924e29b5b124deff203426616846c86b25c36a",
+        "width": 740,
+        "height": 62
+      }
+    ],
+    "components.my-input.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyInput — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport MyInput from '@MyVueFramework/UI/MyInput.vue'\nimport { ref } from 'vue'\nconst value = ref('')\n</script>\n<template>\n  <MyInput :label='\"Nome dimostrativo\"' :placeholder='\"Scrivi qui\"' :disabled='false' :readonly='false' v-model=\"value\" />\n</template>",
+        "component_version": "1.3.0",
+        "contract_path": "resources/js/UI/MyInput.vue",
+        "file": "82e4b5e2211078a23be87e3c.png",
+        "sha256": "0505b1ca2dd4bd38b59cb867d82af1589add8d43251a3a8d30307e6e2657d90d",
+        "width": 740,
+        "height": 64
+      }
+    ],
+    "components.my-smart-select.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MySmartSelect — Ricerca «la» con risultati aperti",
+        "code": "<script setup>\nimport MySmartSelect from '@MyVueFramework/Input/MySmartSelect.vue'\nimport { ref } from 'vue'\nconst value = ref('')\n</script>\n<template>\n  <MySmartSelect :searchMode='\"smart\"' :creatable='false' :disabled='false' :clearable='true' v-model=\"value\" :options=\"[{id:'vue',label:'Vue'},{id:'laravel',label:'Laravel'}]\" />\n</template>",
+        "component_version": "1.3.0",
+        "contract_path": "resources/js/Input/MySmartSelect.vue",
+        "file": "12d45846e835b3a041b63799.png",
+        "sha256": "7a699c771e624447906d5bdf96f2fc5ca2a71a92a1d646c07105549db97b2476",
+        "width": 740,
+        "height": 80
+      }
+    ],
+    "components.my-tree.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyTree — Gerarchia espansa e paragrafo selezionato",
+        "code": "<script setup>\nimport MyTree from '@MyVueFramework/UI/MyTree.vue'\nimport { ref, reactive } from 'vue'\nconst expanded = reactive(new Set([\"root\",\"chapter\"]))\nconst selected = ref(\"paragraph\")\nconst nodes = [{id:'root',label:'Manuale',hasChildren:true},{id:'chapter',parentId:'root',label:'Capitolo',hasChildren:true},{id:'paragraph',parentId:'chapter',label:'Paragrafo'},{id:'shared-position',parentId:'root',label:'Seconda posizione'}]\n</script>\n<template>\n  <MyTree :search='\"\"' :disabled='false' :nodes=\"nodes\" :expanded=\"expanded\" :selected=\"selected\" @toggle=\"node => expanded.has(node.id) ? expanded.delete(node.id) : expanded.add(node.id)\" @select=\"node => selected = node.id\" />\n</template>",
+        "component_version": "0.5.1",
+        "contract_path": "resources/js/UI/MyTree.vue",
+        "file": "89df7e1061c4873adb94ed3f.png",
+        "sha256": "ed9bd674037992388d6b4b7197ab2008f24da4e1b3ae3204e5680a272faafa22",
+        "width": 740,
+        "height": 160
+      }
+    ],
+    "components.my-split.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MySplit — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport MySplit from '@MyVueFramework/UI/MySplit.vue'\n</script>\n<template>\n  <MySplit :orientation='\"horizontal\"' :resizable='true' :firstSize='\"45%\"' :reverse='false'><template #first>Indice</template><template #second>Documento</template></MySplit>\n</template>",
+        "component_version": "0.4.1",
+        "contract_path": "resources/js/UI/MySplit.vue",
+        "file": "3b6a212403a84e384ff6ed40.png",
+        "sha256": "41241bca399473da45e32e997cb2ce7547e5616c17f137fb2f80d8da34dbf654",
+        "width": 740,
+        "height": 260
+      }
+    ],
+    "components.my-quick-help.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyQuickHelp — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport MyQuickHelp from '@MyVueFramework/UI/MyQuickHelp.vue'\nimport { createActionCatalog } from '@MyVueFramework/UI/actionCatalog.js'\nconst actions = createActionCatalog([{id:'save',label:'Salva',shortcut:'Ctrl+S',run:()=>{}}],()=>({}))\n</script>\n<template>\n  <MyQuickHelp :title='\"Comandi rapidi\"' :visible='true' instance-id=\"demo.help\" :persistent=\"false\" :actions=\"actions\" />\n</template>",
+        "component_version": "0.3.0",
+        "contract_path": "resources/js/UI/MyQuickHelp.vue",
+        "file": "4dda4fa9fb3e18d5f312c000.png",
+        "sha256": "cf03e954d182384c64db8ab67852e23bfbff43b9211a8da13635b7fce52fc384",
+        "width": 740,
+        "height": 41
+      }
+    ],
+    "components.my-context-menu.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyContextMenu — Menu contestuale aperto",
+        "code": "<MyContextMenu :open=\"open\" :position=\"{x:100,y:100}\" :actions=\"actions.list()\" @action=\"id => actions.execute(id)\" @close=\"open=false\" />",
+        "component_version": "0.2.2",
+        "contract_path": "resources/js/UI/MyContextMenu.vue",
+        "file": "c08ddffe5f95551e6279a5f0.png",
+        "sha256": "0f661ef2483bea1735c67df18a3b5e982fa9845da0594c501e5a2e9ab05141ee",
+        "width": 256,
+        "height": 118
+      }
+    ],
+    "components.my-modal.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyModal — Dialogo aperto",
+        "code": "import { useMyModal } from '@MyVueFramework/Modal/useMyModal.js'\nconst modal = useMyModal()\nconst confirmed = await modal.confirm({ title: 'Conferma esempio', message: 'Nessun dato reale sarà modificato.', showCancel: true })",
+        "component_version": "1.3.4",
+        "contract_path": "resources/js/Modal/MyModal.vue",
+        "file": "8d5ca371d1ff33a6d5df665f.png",
+        "sha256": "f553f84ef65d9d1a9fd3d1be7fa85568907a262932ae97152e0663efd55bb311",
+        "width": 512,
+        "height": 163
+      }
+    ],
+    "components.my-document-viewer.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyDocumentViewer — componente originale in una configurazione documentale",
+        "code": "import { useMyDocumentViewer } from '@MyVueFramework/DocumentViewer/useMyDocumentViewer.js'\nconst viewer = useMyDocumentViewer()\n// URL affidabile autorizzato dall’HOST.\nviewer.open({ title: 'Documento', url: '/documenti/preview', mime: 'image/png', allowDownload: false })",
+        "component_version": "1.0.1",
+        "contract_path": "resources/js/DocumentViewer/MyDocumentViewer.vue",
+        "file": "1755d8af74f462f89a0c1a7e.png",
+        "sha256": "c6bdc1962ee4a872c8bfef9077aba740d682fac8a1d7d682f149126aa933511c",
+        "width": 174.015625,
+        "height": 36
+      }
+    ],
+    "components.my-file-uploader.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyFileUploader — componente originale in una configurazione documentale",
+        "code": "<MyFileUploader url=\"/upload-autorizzato\" :enabled=\"false\" caption=\"Acquisizione dimostrativa disattivata\" />\n<!-- La guida non invia file. L’HOST deve fornire endpoint autorizzato e validazione. -->",
+        "component_version": "1.2.0",
+        "contract_path": "resources/js/File/MyFileUploader.vue",
+        "file": "1f65c801a34b6d4ae947e889.png",
+        "sha256": "bd43da5dccb2f443287a45706990ff79041f7f165de39956fc076240ef26c8c8",
+        "width": 217.09375,
+        "height": 38
+      }
+    ],
+    "components.my-theme.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyTheme — componente originale in una configurazione documentale",
+        "code": "import { themeCatalog, themeVariables, themeProfiles } from '@MyVueFramework/Theme/catalog.js'\nconst theme = themeCatalog.themes.find(t => t.id === \"classic\")\nconst profile = themeProfiles.find(p => p.id === \"normal\")\nconst style = { ...themeVariables(theme), ...Object.fromEntries(Object.entries(profile.tokens).map(([k,v]) => ['--my-'+k,v])) }\n// <section :style=\"style\"><MyButton>Anteprima locale</MyButton></section>",
+        "component_version": "0.2.0",
+        "contract_path": "resources/js/Theme/MyTheme.js",
+        "file": "4ff671fd5a550d10cc8eaf65.png",
+        "sha256": "24ab2633aa3a0b7e073c7c99830ec45c2cb4c5d55067fdb0147ef937f0d4c17b",
+        "width": 740,
+        "height": 139
+      }
+    ],
+    "components.my-busy.basic": [
+      {
+        "props": {},
+        "representation": "code",
+        "caption": "MyBusy — API osservata nella fixture readonly",
+        "code": "import MyBusy from '@MyVueFramework/Busy/MyBusy.js'\nconst operation = MyBusy.begin({ scope: 'demo', action: 'work', mode: \"normal\", message: 'Elaborazione…' })\noperation?.update(50)\n// Alla conclusione del tuo lavoro, anche in caso di errore:\noperation?.finish('completed')",
+        "component_version": "0.2.0",
+        "contract_path": "resources/js/Busy/MyBusy.js",
+        "result": "Avvia operazione locale\nAnnulla\n0%\n\nPronto"
+      }
+    ],
+    "components.my-data-app.basic": [
+      {
+        "props": {},
+        "representation": "code",
+        "caption": "MyDataApp — API osservata nella fixture readonly",
+        "code": "import { MyDataApp } from '@MyVueFramework/Data/MyDataApp.js'\n// Il contesto app/utente è già inizializzato dal bootstrap HOST.\nMyDataApp.init({ items: { 'demo.counter': { default: 0, storage: 'memory', scope: 'user' } } })\nconst counter = MyDataApp.use('demo.counter')\ncounter.value += 1",
+        "component_version": "1.3.1",
+        "contract_path": "resources/js/Data/MyDataApp.js",
+        "result": "Incrementa\nRipristina\n1\n\nincremento: 1"
+      }
+    ],
+    "components.my-events.basic": [
+      {
+        "props": {},
+        "representation": "code",
+        "caption": "MyEvents — API osservata nella fixture readonly",
+        "code": "import MyEvents from '@MyVueFramework/Events/MyEvents.js'\nconst stop = MyEvents.on('demo:hello', value => console.log(value))\nMyEvents.emit('demo:hello', { message: 'Ciao' })\nstop() // cleanup allo smontaggio",
+        "component_version": "1.0.1",
+        "contract_path": "resources/js/Events/MyEvents.js",
+        "result": "Emetti evento locale\n\nevento ricevuto: Ciao"
+      }
+    ],
+    "components.my-inertia.basic": [
+      {
+        "props": {},
+        "representation": "code",
+        "caption": "MyInertia — API osservata nella fixture readonly",
+        "code": "import { contextValue } from '@MyVueFramework/Inertia/useMyInertia.js'\n// Dati dimostrativi; in una pagina usa useMyInertia('app').\nconst props = { app: { title: 'Esempio' } }\nconst app = contextValue(props, 'app')",
+        "component_version": "0.3.0",
+        "contract_path": "resources/js/Inertia/useMyInertia.js",
+        "result": "Risolvi proiezione fittizia\n\nNessun reload né lettura di identità HOST.\n\ncontextValue: Esempio"
+      }
+    ],
+    "components.my-config.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyConfig — componente originale in una configurazione documentale",
+        "code": "import MyConfig from '@MyVueFramework/Config/MyConfig.js'\nconst value = MyConfig.resolve('layout.show_session_timeout')\nconst source = MyConfig.explain('layout.show_session_timeout')\n// Pagina amministrativa: <MyConfig :endpoints=\"{ adminUrl: '/myvue/config/admin' }\" />\n// Endpoint e Gate devono essere predisposti dall’HOST.",
+        "component_version": "0.4.1",
+        "contract_path": "resources/js/Config/MyConfig.vue",
+        "file": "e55ceddcaa48b0dc33fdeffe.png",
+        "sha256": "4db4ff0626c9ea113cee58b63d1b5c1b901f44927000e29165f7f0d427a1a4ae",
+        "width": 740,
+        "height": 520
+      }
+    ],
+    "components.my-groups.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyGroups — Esploratore originale con gerarchia sintetica",
+        "code": "<MyGroups :endpoints=\"{ baseUrl: '/myvue/groups' }\" />\n<!-- Il backend autorizza ogni operazione. Nessuna eredità di appartenenze. -->",
+        "component_version": "0.7.1",
+        "contract_path": "resources/js/Groups/MyGroups.vue",
+        "file": "1c46022a64ec739c129f84f4.png",
+        "sha256": "7ed1e143f6f5f34caa45784ad47345bd44bc69be9dab723cdd36fc604346f2a6",
+        "width": 740,
+        "height": 520
+      }
+    ],
+    "components.my-layout.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyLayout — componente originale in una configurazione documentale",
+        "code": "<MyLayout app-name=\"Applicazione\" :debug=\"true\" :manage-session=\"false\" :fixed-layout=\"false\">\n  <template #header>Pagina dimostrativa</template>\n  <p>Contenuto applicativo</p>\n</MyLayout>\n<!-- manageSession=false solo per anteprima; il bootstrap HOST gestisce l’integrazione reale. -->",
+        "component_version": "1.10.1",
+        "contract_path": "resources/js/Layout/MyLayout.vue",
+        "file": "b096b3a0f412f4a36998bef3.png",
+        "sha256": "e95792949221adecaa38ff90ae90a4998ab30dd818bb6ecf4a430cd598ba4384",
+        "width": 725,
+        "height": 520
+      }
+    ],
+    "components.my-wiki.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyWiki — componente originale in una configurazione documentale",
+        "code": "<MyWiki contract=\"library-json-v1\" :guide=\"guide\" preferences-key=\"docs.example\" />\n<!-- guide: indice e caricatore chiusi; nessun DB richiesto per la consultazione. -->",
+        "component_version": "1.2.0",
+        "contract_path": "resources/js/Wiki/MyWiki.vue",
+        "file": "ac8c3f1c11ef06694de5fba1.png",
+        "sha256": "244c5ffb3038faf4e038863cf9b060bf096e4dd16cf38dd63d53d2e94f3b04e9",
+        "width": 740,
+        "height": 520
+      }
+    ],
+    "components.application-design.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "ApplicationDesign — componente originale in una configurazione documentale",
+        "code": "<ApplicationDesign :endpoints=\"{ baseUrl: '/myvue/application-design' }\" />\n<!-- Confronto/preparazione web; applicazione protetta dalla CLI. -->",
+        "component_version": "0.1.0",
+        "contract_path": "resources/js/ApplicationDesign/ApplicationDesign.vue",
+        "file": "fd596cfd6600abedc7ee024e.png",
+        "sha256": "7549746bd4d6744962c90fb55fbdf1527e62df6a94af69c8fc91f5ded518f238",
+        "width": 740,
+        "height": 520
+      }
+    ],
+    "components.application-logo.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "ApplicationLogo — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport ApplicationLogo from '@MyVueFramework/Layout/ApplicationLogo.vue'\n</script>\n<template>\n  <ApplicationLogo />\n</template>",
+        "component_version": "0.1.0",
+        "contract_path": "resources/js/Layout/ApplicationLogo.vue",
+        "file": "8f4a0fa514ae352df4e903a7.png",
+        "sha256": "2d98d97b57a50ac761495b1c134abd7345fa1236e054e20ac0840cc2801baf0b",
+        "width": 118.71875,
+        "height": 19
+      }
+    ],
+    "components.dropdown.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "Dropdown — componente originale in una configurazione documentale",
+        "code": "<Dropdown><template #trigger><MyButton>Apri menu</MyButton></template><template #content><button type=\"button\">Comando locale</button></template></Dropdown>",
+        "component_version": "0.3.0",
+        "contract_path": "resources/js/Layout/Dropdown.vue",
+        "file": "04689e9bf1f611833cfab27b.png",
+        "sha256": "f23fb5562137d2bf47710c9c23ba9ef79bb557184c1d02a16afa9d35508b2741",
+        "width": 740,
+        "height": 36
+      }
+    ],
+    "components.nav-link.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "NavLink — componente originale in una configurazione documentale",
+        "code": "<NavLink href=\"#esempio\" :active=\"true\" @click.prevent>Pagina corrente</NavLink>",
+        "component_version": "0.2.2",
+        "contract_path": "resources/js/Layout/NavLink.vue",
+        "file": "629e6c48072f85d82b3eff06.png",
+        "sha256": "6c9ca35bbd9fbce9b5c2c36a96530e3777621d3c88d3894a70207ce5d2816dc5",
+        "width": 139.234375,
+        "height": 22
+      }
+    ],
+    "components.responsive-nav-link.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "ResponsiveNavLink — componente originale in una configurazione documentale",
+        "code": "<ResponsiveNavLink href=\"#esempio\" :active=\"true\" @click.prevent>Pagina corrente</ResponsiveNavLink>",
+        "component_version": "0.3.0",
+        "contract_path": "resources/js/Layout/ResponsiveNavLink.vue",
+        "file": "5fc15dd96aa668ba7e85216d.png",
+        "sha256": "c9b984cd72bdbe89249b730525028e7ffbc72b3886b903c795f4c01d507b62f4",
+        "width": 740,
+        "height": 40
+      }
+    ],
+    "components.dropdown-link.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "DropdownLink — componente originale in una configurazione documentale",
+        "code": "<DropdownLink href=\"#esempio\" @click.prevent>Voce del menu</DropdownLink>",
+        "component_version": "0.2.1",
+        "contract_path": "resources/js/Layout/DropdownLink.vue",
+        "file": "a4e964dcad275f6f43a47d6f.png",
+        "sha256": "eb8d3b1a6a0bb005d5494b3821d101042612d807fe708dc1785b01c5ec214933",
+        "width": 740,
+        "height": 36
+      }
+    ],
+    "components.my-form.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyForm — componente originale in una configurazione documentale",
+        "code": "<MyForm title=\"Scheda dimostrativa\" @save=\"save\" @cancel=\"cancel\"><MyInput v-model=\"value\" label=\"Nome\" /></MyForm>\n<!-- save e cancel sono callback HOST, non invii HTTP automatici. -->",
+        "component_version": "1.1.0",
+        "contract_path": "resources/js/Form/MyForm.vue",
+        "file": "ef37976ef181a0cdcee2c8da.png",
+        "sha256": "89b9c483d55aaeda677d907bbb3196c1117e0133bbf1658f87b612da1b35185f",
+        "width": 740,
+        "height": 242
+      }
+    ],
+    "components.my-modal-form.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyModalForm — componente originale in una configurazione documentale",
+        "code": "<MyModalForm v-model=\"open\" title=\"Scheda dimostrativa\" @save=\"save\"><MyInput v-model=\"value\" label=\"Nome\" /></MyModalForm>",
+        "component_version": "1.0.0",
+        "contract_path": "resources/js/Form/MyModalForm.vue",
+        "file": "4d17b33bc3976fd6c5305cbf.png",
+        "sha256": "4bdb39a79a44523b63bf057964b2e6f2d5cf91da6c8a7061096655f52560e3e6",
+        "width": 103.03125,
+        "height": 36
+      }
+    ],
+    "components.my-table.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyTable — componente originale in una configurazione documentale",
+        "code": "<MyTable :rows=\"[{id:1,name:'Vue'},{id:2,name:'Laravel'}]\" :columns=\"[{key:'name',label:'Tecnologia'}]\" />",
+        "component_version": "1.3.0",
+        "contract_path": "resources/js/Table/MyTable.vue",
+        "file": "f0f31a6270946e081f5ad769.png",
+        "sha256": "76e3d4e5707460457f9c0ef06f88a836b17d7cb667b2733e605bc896fd8530d7",
+        "width": 740,
+        "height": 119
+      }
+    ],
+    "components.my-alert.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyAlert — componente originale in una configurazione documentale",
+        "code": "<MyAlert type=\"good\" title=\"Operazione locale\" message=\"Dati dimostrativi, nessuna scrittura HOST.\" />",
+        "component_version": "1.2.2",
+        "contract_path": "resources/js/Alert/MyAlert.vue",
+        "file": "5a5a9c06786dd082b97d3622.png",
+        "sha256": "8177e65e0b2afdc589bc1ff3fd9df1dd4908285f93b14414c10a402566272934",
+        "width": 448,
+        "height": 68
+      }
+    ],
+    "components.my-dn-d.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyDnD — componente originale in una configurazione documentale",
+        "code": "<MyDnD drop-mode=\"data\" :draggable=\"true\" :drag-data=\"{id:'demo'}\">Trascina un elemento dimostrativo</MyDnD>",
+        "component_version": "2.4.0",
+        "contract_path": "resources/js/DragDrop/MyDnD.vue",
+        "file": "1dcfdadd28cc83dcc64f09bd.png",
+        "sha256": "8ef51b00f8eb52ebc7872b729a89268f8c2176202e6c92691f228ba72f19674b",
+        "width": 740,
+        "height": 53
+      }
+    ],
+    "components.my-file-picker.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyFilePicker — componente originale in una configurazione documentale",
+        "code": "<MyFilePicker caption=\"Seleziona un file locale\" @file_selected=\"observeSelection\" />\n<!-- Nessun invio remoto: l’HOST decide come usare la selezione. -->",
+        "component_version": "1.0.0",
+        "contract_path": "resources/js/File/MyFilePicker.vue",
+        "file": "84167a21637c470037d4c596.png",
+        "sha256": "6c64d15aca1d90f1aeed3af28ab2d2bc08d42f0b487f8033947803384b2d764b",
+        "width": 236.890625,
+        "height": 38
+      }
+    ],
+    "components.my-file-drop-field.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyFileDropField — componente originale in una configurazione documentale",
+        "code": "<MyFileDropField title=\"Acquisizione locale\" @dropped=\"observeSelection\" />\n<!-- Acquisizione senza upload automatico. -->",
+        "component_version": "1.1.0",
+        "contract_path": "resources/js/File/MyFileDropField.vue",
+        "file": "ccdf1761880e807cece1ccd7.png",
+        "sha256": "1cb81615ed5a12f1d902ec67a7e7cf935a4493aee2e8892f7e6cca11306d63fe",
+        "width": 740,
+        "height": 186
+      }
+    ],
+    "components.my-pdf-viewer.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyPdfViewer — componente originale in una configurazione documentale",
+        "code": "<MyPdfViewer src=\"/documenti/autorizzati/esempio.pdf\" title=\"Documento dimostrativo\" />",
+        "component_version": "1.1.0",
+        "contract_path": "resources/js/Pdf/MyPdfViewer.vue",
+        "file": "6f0fea68aeb288833385a2a8.png",
+        "sha256": "ffdcdeb41ed2bde47dbc9a0cddcd50db80e77cd65e8c9ff1a9dd202197cb862e",
+        "width": 740,
+        "height": 314
+      }
+    ],
+    "components.my-input-autocomplete.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyInputAutocomplete — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport MyInputAutocomplete from '@MyVueFramework/UI/MyInputAutocomplete.vue'\nimport { ref } from 'vue'\nconst value = ref('')\n</script>\n<template>\n  <MyInputAutocomplete :strict='false' :clearable='true' v-model=\"value\" :items=\"['Vue','Laravel','Inertia']\" />\n</template>",
+        "component_version": "1.0.0",
+        "contract_path": "resources/js/UI/MyInputAutocomplete.vue",
+        "file": "93d0fc8875acff05cebb35af.png",
+        "sha256": "533bdc0643f0b219818ffce1bd0b8c28e7903a4fb24bb7fe3f69a04468b5e863",
+        "width": 740,
+        "height": 38
+      }
+    ],
+    "components.my-auth.basic": [
+      {
+        "props": {},
+        "representation": "code",
+        "caption": "MyAuth — API osservata nella fixture readonly",
+        "code": "import { useMyAuth } from '@MyVueFramework/Auth/useMyAuth.js'\nconst auth = useMyAuth()\n// Computed Inertia, nessuna copia dell’identità:\nconst authenticated = auth.isAuthenticated\n// Non interpretare logout() === true come successo: osserva onLogoutSuccess.",
+        "component_version": "1.5.0",
+        "contract_path": "resources/js/Auth/MyAuth.js",
+        "result": "Esempio isolato · dati in memoria · nessuna scrittura HOST\n\nMyAuth · proiezione fittizia\n\nAutenticato: true\n\nIdentità dimostrativa: demo@example.invalid\n\nNessun login, logout o richiesta HOST viene eseguito."
+      }
+    ],
+    "components.my-session.basic": [
+      {
+        "props": {},
+        "representation": "code",
+        "caption": "MySession — API osservata nella fixture readonly",
+        "code": "import { useMySession } from '@MyVueFramework/Session/useMySession.js'\nconst session = useMySession({ observeOnly: true, autoStart: false })\n// Riusa il monitor del layout: non avviare un secondo polling.\nconst remaining = session.formattedExpiresIn",
+        "component_version": "1.4.1",
+        "contract_path": "resources/js/Session/MySession.js",
+        "result": "Esempio isolato · dati in memoria · nessuna scrittura HOST\n\nMySession · osservatore originale\n\nResiduo: --:--\n\nPolling non avviato. Nessuna scadenza reale simulata come risposta Laravel."
+      }
+    ],
+    "components.my-login.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyLogin — componente originale in una configurazione documentale",
+        "code": "<MyLogin v-model:username=\"username\" v-model:password=\"password\" @submit=\"submit\" />\n<!-- Il wrapper delega a MyAuth e pulisce la password in finally; nessun selettore provider. -->",
+        "component_version": "1.4.1",
+        "contract_path": "resources/js/Auth/MyLogin.vue",
+        "file": "e2678d063dbb9c543ae4ea33.png",
+        "sha256": "0d16fffa61a0e9f01165a2afddab3981d00eaeba01834f889c33f35e76dc16f1",
+        "width": 740,
+        "height": 520
+      }
+    ],
+    "components.my-menu.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyMenu — componente originale in una configurazione documentale",
+        "code": "<MyMenu :resolved-items=\"[{id:'demo',type:'URL',title:'Pagina',href:'#demo',children:[],active:true,activeBranch:true}]\" @navigate=\"observe\" />",
+        "component_version": "0.1.0",
+        "contract_path": "resources/js/Navigation/MyMenu.vue",
+        "file": "bc522b4eb0c5650aec99f9f1.png",
+        "sha256": "0629943ed525b43c3696d9ac607a6abf7a5248fb54322e4495f6eb0af7c02d23",
+        "width": 740,
+        "height": 45
+      }
+    ],
+    "components.my-pages.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyPages — componente originale in una configurazione documentale",
+        "code": "<MyPages :pages=\"[{key:'demo',label:'Pagina',action:()=>{}}]\" active=\"demo\" />",
+        "component_version": "2.1.1",
+        "contract_path": "resources/js/Navigation/MyPages.vue",
+        "file": "d891114f32f275a7e4e0642e.png",
+        "sha256": "34d3949d5fd3363adcc87833f24a0e3e53f9bd3b743796e731c0915dab9e35bd",
+        "width": 740,
+        "height": 61
+      }
+    ],
+    "components.my-users.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyUsers — componente originale in una configurazione documentale",
+        "code": "<MyUsers :endpoints=\"{baseUrl:usersUrl}\" :http-client=\"http\" />\n<!-- usersUrl e http provengono dall’HOST; Laravel verifica le autorizzazioni. -->",
+        "component_version": "0.4.0",
+        "contract_path": "resources/js/Users/MyUsers.vue",
+        "file": "4eaacad52379506bbbe9d2dc.png",
+        "sha256": "46b9b9a3972c928db0e25df869e6d1adee6ed5f672c5463f248fe47363178310",
+        "width": 740,
+        "height": 520
+      }
+    ],
+    "components.my-mail.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyMail — componente originale in una configurazione documentale",
+        "code": "<MyMail :endpoints=\"{checkUrl:checkUrl,testUrl:testUrl}\" :http-client=\"http\" />\n<!-- Endpoint autorizzati e client Axios HOST; ogni invio reale richiede conferma. -->",
+        "component_version": "0.2.0",
+        "contract_path": "resources/js/Mail/MyMail.vue",
+        "file": "e967c2648f03a1b532a22767.png",
+        "sha256": "93e4cceb13c78e7ae38b90c49888efdd557cc43fb5ad985e6794498b478bc440",
+        "width": 740,
+        "height": 520
+      }
+    ],
+    "components.my-icon.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyIcon — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport MyIcon from '@MyVueFramework/Icon/MyIcon.vue'\n</script>\n<template>\n  <MyIcon :name='\"plus\"' :size='\"24\"' />\n</template>",
+        "component_version": "1.0.0",
+        "contract_path": "resources/js/Icon/MyIcon.vue",
+        "file": "7b063b13398c5e0e825b54e7.png",
+        "sha256": "8c9b0d6c0edc7cd1fb8260747b36f8d09a3d57f14f00c1c31968a38bb12b69c3",
+        "width": 24,
+        "height": 24
+      }
+    ],
+    "components.checkicon.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "CheckIcon — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport CheckIcon from '@MyVueFramework/Icons/CheckIcon.vue'\n</script>\n<template>\n  <CheckIcon class=\"h-8 w-8\" />\n</template>",
+        "component_version": "0.1.1",
+        "contract_path": "resources/js/Icons/CheckIcon.vue",
+        "file": "692f5a0b609dee2175fd51e4.png",
+        "sha256": "0ba54049849ef3f829682d65573cc37dbdf452581a345ec5672a85fe3ab86e7d",
+        "width": 32,
+        "height": 32
+      }
+    ],
+    "components.closeicon.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "CloseIcon — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport CloseIcon from '@MyVueFramework/Icons/CloseIcon.vue'\n</script>\n<template>\n  <CloseIcon class=\"h-8 w-8\" />\n</template>",
+        "component_version": "0.1.1",
+        "contract_path": "resources/js/Icons/CloseIcon.vue",
+        "file": "7b4313e96eca0b446d45de75.png",
+        "sha256": "e757d7bec7d16a0801bb21ed9fc6f0bde7b65eae950b9323ed083b9e1a18c471",
+        "width": 32,
+        "height": 32
+      }
+    ],
+    "components.downloadicon.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "DownloadIcon — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport DownloadIcon from '@MyVueFramework/Icons/DownloadIcon.vue'\n</script>\n<template>\n  <DownloadIcon class=\"h-8 w-8\" />\n</template>",
+        "component_version": "0.1.1",
+        "contract_path": "resources/js/Icons/DownloadIcon.vue",
+        "file": "c285f900a18932cac9f0355c.png",
+        "sha256": "e71a9a34ba2f344321ff84c819d5203301d73242cccce73b5fd22d0f99ef3714",
+        "width": 32,
+        "height": 32
+      }
+    ],
+    "components.eyeicon.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "EyeIcon — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport EyeIcon from '@MyVueFramework/Icons/EyeIcon.vue'\n</script>\n<template>\n  <EyeIcon class=\"h-8 w-8\" />\n</template>",
+        "component_version": "0.1.1",
+        "contract_path": "resources/js/Icons/EyeIcon.vue",
+        "file": "90d75827a120fb41647ea602.png",
+        "sha256": "5b51d9f4e0ab76b00e7b8762777779ce1eb55ff5a071c6927c5020fed0842aba",
+        "width": 32,
+        "height": 32
+      }
+    ],
+    "components.pencilicon.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "PencilIcon — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport PencilIcon from '@MyVueFramework/Icons/PencilIcon.vue'\n</script>\n<template>\n  <PencilIcon class=\"h-8 w-8\" />\n</template>",
+        "component_version": "0.1.1",
+        "contract_path": "resources/js/Icons/PencilIcon.vue",
+        "file": "d0dbc6e7e3634232bc2b3283.png",
+        "sha256": "2c1faf9a0b7455bae71c5ae7a5110e4a03e9445a803fc852f66550ec356d0852",
+        "width": 32,
+        "height": 32
+      }
+    ],
+    "components.trashicon.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "TrashIcon — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport TrashIcon from '@MyVueFramework/Icons/TrashIcon.vue'\n</script>\n<template>\n  <TrashIcon class=\"h-8 w-8\" />\n</template>",
+        "component_version": "0.1.1",
+        "contract_path": "resources/js/Icons/TrashIcon.vue",
+        "file": "72e8dd86ce97a1b83539e6c3.png",
+        "sha256": "b9159cb6a08c5df1a4c219974498046082047963de34d29fc67606b7058d5e8b",
+        "width": 32,
+        "height": 32
+      }
+    ],
+    "components.uploadicon.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "UploadIcon — componente originale in una configurazione documentale",
+        "code": "<script setup>\nimport UploadIcon from '@MyVueFramework/Icons/UploadIcon.vue'\n</script>\n<template>\n  <UploadIcon class=\"h-8 w-8\" />\n</template>",
+        "component_version": "0.1.1",
+        "contract_path": "resources/js/Icons/UploadIcon.vue",
+        "file": "9b0e35ca512d4b75f071433e.png",
+        "sha256": "0baa2b3c698c1744e3201f7a295737e8a6ded0be6922f6f84ccb92a352a03095",
+        "width": 32,
+        "height": 32
+      }
+    ],
+    "components.my-pdf-configurator.basic": [
+      {
+        "props": {},
+        "representation": "image",
+        "caption": "MyPdfConfigurator — Impostazioni e anteprima di un PDF sintetico effettivo",
+        "code": "<MyPdfConfigurator :generate-preview=\"generatePreview\" :download-artifact=\"downloadArtifact\" />\n<!-- Callback HOST: autorizzazione, profilo e artefatto effettivo; nessun renderer nel componente. -->",
+        "component_version": "0.1.1",
+        "contract_path": "resources/js/Pdf/MyPdfConfigurator.vue",
+        "file": "251f158ee51435e8b4793f49.png",
+        "sha256": "30c3d837ae692cd1566387114ffb14710dbfc688cf387025b5ffedf4a9219adb",
+        "width": 725,
+        "height": 760
+      }
+    ]
+  },
+  "refresh": {
+    "keys": [
+      "components.my-tree.basic",
+      "components.my-pdf-configurator.basic"
+    ],
+    "previous_manifest_sha256": "320c221afee9a143c614b28dad65fdee41e40dc53c84e97724b0beece160f3e3"
+  }
+}

@@ -1,0 +1,582 @@
+{
+  "schema_version": 1,
+  "authority": "documentation/Wiki/manual",
+  "groups": [
+    {
+      "id": "introduction",
+      "title": "Introduzione e filosofia",
+      "introduction": "Perché MyVueFramework, come orientarsi e come distinguere sorgente in sviluppo e release."
+    },
+    {
+      "id": "installation",
+      "title": "Installazione e aggiornamento",
+      "introduction": "Preparare un HOST senza sostituire autenticazione, sorgenti o configurazioni; piano, consensi, backup e ripresa."
+    },
+    {
+      "id": "architecture",
+      "title": "Architettura",
+      "introduction": "Native First, confini Package/HOST, un solo motore per ogni responsabilità e caricamento opt-in.",
+      "part": "introduction"
+    },
+    {
+      "id": "core",
+      "title": "Core",
+      "introduction": "Servizi condivisi: configurazioni, stato applicativo, eventi e coordinamento delle operazioni.",
+      "part": "reference"
+    },
+    {
+      "id": "security",
+      "title": "Autenticazione e sicurezza",
+      "introduction": "LOCAL/LDAP e autorizzazioni distinte; protezioni native Laravel e controllo backend.",
+      "part": "reference"
+    },
+    {
+      "id": "components",
+      "title": "Componenti grafici",
+      "introduction": "Prima il componente originale in funzione, poi le specifiche e il codice da riutilizzare.",
+      "part": "reference"
+    },
+    {
+      "id": "layout",
+      "title": "Layout e navigazione",
+      "introduction": "Comporre pannelli, alberi e navigazione con le infrastrutture esistenti.",
+      "part": "reference"
+    },
+    {
+      "id": "design",
+      "title": "Progettazione applicativa",
+      "introduction": "Menu First nella progettazione, codice nativo Laravel/Vue nell’esecuzione.",
+      "part": "reference"
+    },
+    {
+      "id": "theme",
+      "title": "Design System",
+      "introduction": "Palette, foreground coerenti, ergonomia e personalizzazioni senza alterare l’HOST.",
+      "part": "reference"
+    },
+    {
+      "id": "administration",
+      "title": "Amministrazione",
+      "introduction": "Prerogative effettive, utenti, gruppi e operazioni protette senza privilegi impliciti.",
+      "part": "reference"
+    },
+    {
+      "id": "documents",
+      "title": "File e documenti",
+      "introduction": "Acquisizione autorizzata, visualizzazione e moduli backend indipendenti.",
+      "part": "reference"
+    },
+    {
+      "id": "wiki",
+      "title": "MyWiki",
+      "introduction": "Leggere, organizzare, scrivere, riusare e pubblicare opere secondo le capacità consentite.",
+      "part": "reference"
+    },
+    {
+      "id": "development",
+      "title": "Sviluppo avanzato",
+      "introduction": "Development Mode, contratti, estensioni, licenze e procedure di distribuzione.",
+      "part": "reference"
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Risoluzione dei problemi",
+      "introduction": "Diagnosi e verifiche riproducibili; un controllo tecnico non equivale a collaudo funzionale."
+    },
+    {
+      "id": "history",
+      "title": "Cronologia e disponibilità",
+      "introduction": "Beta immutata, modifiche Unreleased e traccia delle decisioni superate."
+    }
+  ],
+  "units": {
+    "MyButton": {
+      "group": "components",
+      "path": "resources/js/UI/MyButton.vue",
+      "title": "MyButton",
+      "example": "components.my-button.basic",
+      "description": "Pulsante HTML nativo per azioni, submit e reset; varianti semantiche, icone, loading e blocco MyBusy senza sostituire i form Laravel."
+    },
+    "MyBadge": {
+      "group": "components",
+      "path": "resources/js/UI/MyBadge.vue",
+      "title": "MyBadge",
+      "example": "components.my-badge.basic"
+    },
+    "MyLabel": {
+      "group": "components",
+      "path": "resources/js/Label/MyLabel.vue",
+      "title": "MyLabel",
+      "example": "components.my-label.basic",
+      "description": "Etichetta testuale e copia esplicita tramite Clipboard API; errore gestito quando il browser non consente l’operazione."
+    },
+    "MyCard": {
+      "group": "components",
+      "path": "resources/js/UI/MyCard.vue",
+      "title": "MyCard",
+      "example": "components.my-card.basic",
+      "description": "Superficie per contenuti con padding, selezione e interazione opzionali; gli attributi HOST restano disponibili."
+    },
+    "MyPanel": {
+      "group": "components",
+      "path": "resources/js/UI/MyPanel.vue",
+      "title": "MyPanel",
+      "example": "components.my-panel.basic",
+      "description": "Pannello con intestazione, corpo e footer tramite slot, senza un secondo motore di layout."
+    },
+    "MyToolbar": {
+      "group": "components",
+      "path": "resources/js/UI/MyToolbar.vue",
+      "title": "MyToolbar",
+      "example": "components.my-toolbar.basic",
+      "description": "Composizione responsive di comandi nei gruppi left, center e right; le azioni appartengono al catalogo del consumer."
+    },
+    "MyInput": {
+      "group": "components",
+      "path": "resources/js/UI/MyInput.vue",
+      "title": "MyInput",
+      "example": "components.my-input.basic",
+      "description": "Campo HTML con v-model, etichetta, suggerimenti, errori, cancellazione e dimensioni; nessun trasporto dati implicito."
+    },
+    "MySmartSelect": {
+      "group": "components",
+      "path": "resources/js/Input/MySmartSelect.vue",
+      "title": "MySmartSelect",
+      "example": "components.my-smart-select.basic",
+      "description": "Selezione ricercabile strict, smart e fuzzy con tastiera, valori personalizzati opzionali e slot; non interroga automaticamente un servizio remoto."
+    },
+    "MyInputAutocomplete": {
+      "group": "components",
+      "path": "resources/js/UI/MyInputAutocomplete.vue",
+      "title": "MyInputAutocomplete",
+      "example": "components.my-input-autocomplete.basic"
+    },
+    "MyTable": {
+      "group": "components",
+      "path": "resources/js/Table/MyTable.vue",
+      "title": "MyTable",
+      "example": "components.my-table.basic",
+      "description": "Righe e colonne fornite dal consumer, filtro locale, eventi di riga e slot. Non contiene un backend di ricerca o paginazione remoto."
+    },
+    "MyForm": {
+      "group": "components",
+      "path": "resources/js/Form/MyForm.vue",
+      "title": "MyForm",
+      "example": "components.my-form.basic",
+      "description": "Contenitore form con eventi submit/save/cancel, stato saving e azioni nel footer. Il consumer decide persistenza e trasporto."
+    },
+    "MyModalForm": {
+      "group": "components",
+      "path": "resources/js/Form/MyModalForm.vue",
+      "title": "MyModalForm",
+      "example": "components.my-modal-form.basic"
+    },
+    "MyAlert": {
+      "group": "components",
+      "path": "resources/js/Alert/MyAlert.vue",
+      "title": "MyAlert",
+      "example": "components.my-alert.basic"
+    },
+    "MyDnD": {
+      "group": "components",
+      "path": "resources/js/DragDrop/MyDnD.vue",
+      "title": "MyDnD",
+      "example": "components.my-dn-d.basic"
+    },
+    "MyLayout": {
+      "group": "layout",
+      "path": "resources/js/Layout/MyLayout.vue",
+      "title": "MyLayout",
+      "example": "components.my-layout.basic",
+      "description": "Struttura applicativa con navigazione desktop/mobile, sessione opzionale e accesso Admin nativo. Integra i contenitori condivisi senza richiederne copie nel layout HOST."
+    },
+    "MySplit": {
+      "group": "layout",
+      "path": "resources/js/UI/MySplit.vue",
+      "title": "MySplit",
+      "example": "components.my-split.basic",
+      "description": "Splitter su uno dei due assi: vincoli dimensionali, barra ridimensionabile, tastiera, responsive e persistenza delegata a MyDataApp."
+    },
+    "MyTree": {
+      "group": "layout",
+      "path": "resources/js/UI/MyTree.vue",
+      "title": "MyTree",
+      "example": "components.my-tree.basic",
+      "description": "Albero di nodi piatti con selezione, espansione controllata, ricerca, tastiera e trascinamento. Le identità rappresentano posizioni distinte, anche quando il contenuto è condiviso."
+    },
+    "MyContextMenu": {
+      "group": "layout",
+      "path": "resources/js/UI/MyContextMenu.vue",
+      "title": "MyContextMenu",
+      "example": "components.my-context-menu.basic",
+      "description": "Azioni contestuali con focus, frecce, Escape e chiusura esterna; usa lo stesso catalogo di toolbar e microguida."
+    },
+    "MyQuickHelp": {
+      "group": "layout",
+      "path": "resources/js/UI/MyQuickHelp.vue",
+      "title": "MyQuickHelp",
+      "example": "components.my-quick-help.basic",
+      "description": "Suggerimenti operativi contestuali dal catalogo azioni, adattati allo spazio disponibile e con preferenza personale opzionale."
+    },
+    "ApplicationLogo": {
+      "group": "layout",
+      "path": "resources/js/Layout/ApplicationLogo.vue",
+      "title": "ApplicationLogo",
+      "example": "components.application-logo.basic"
+    },
+    "Dropdown": {
+      "group": "layout",
+      "path": "resources/js/Layout/Dropdown.vue",
+      "title": "Dropdown",
+      "example": "components.dropdown.basic"
+    },
+    "DropdownLink": {
+      "group": "layout",
+      "path": "resources/js/Layout/DropdownLink.vue",
+      "title": "DropdownLink",
+      "example": "components.dropdown-link.basic"
+    },
+    "NavLink": {
+      "group": "layout",
+      "path": "resources/js/Layout/NavLink.vue",
+      "title": "NavLink",
+      "example": "components.nav-link.basic"
+    },
+    "ResponsiveNavLink": {
+      "group": "layout",
+      "path": "resources/js/Layout/ResponsiveNavLink.vue",
+      "title": "ResponsiveNavLink",
+      "example": "components.responsive-nav-link.basic"
+    },
+    "MyPages": {
+      "group": "layout",
+      "path": "resources/js/Navigation/MyPages.vue",
+      "title": "MyPages",
+      "example": "components.my-pages.basic"
+    },
+    "MyMenu": {
+      "group": "layout",
+      "path": "resources/js/Navigation/MyMenu.vue",
+      "title": "MyMenu",
+      "example": "components.my-menu.basic"
+    },
+    "MyLogin": {
+      "group": "security",
+      "path": "resources/js/Auth/MyLogin.vue",
+      "title": "MyLogin",
+      "example": "components.my-login.basic"
+    },
+    "MyAuthPage": {
+      "group": "security",
+      "path": "resources/js/Auth/MyAuthPage.vue",
+      "title": "MyAuthPage"
+    },
+    "MyAdministration": {
+      "group": "administration",
+      "path": "resources/js/Administration/MyAdministration.vue",
+      "title": "MyAdministration"
+    },
+    "MyGroups": {
+      "group": "administration",
+      "path": "resources/js/Groups/MyGroups.vue",
+      "title": "MyGroups",
+      "example": "components.my-groups.basic",
+      "description": "Gerarchia organizzativa e appartenenze esplicite; protezioni dell’ultimo DEVELOPER, autorizzazioni backend e nessuna eredità di membership."
+    },
+    "MyUsers": {
+      "group": "administration",
+      "path": "resources/js/Users/MyUsers.vue",
+      "title": "MyUsers",
+      "example": "components.my-users.basic",
+      "description": "Consulta un’identità fittizia e i suoi dati non sensibili con il componente originale. Le scritture sono rifiutate dal client documentale; nell’HOST le capacità sono determinate dal backend."
+    },
+    "MyMail": {
+      "group": "administration",
+      "path": "resources/js/Mail/MyMail.vue",
+      "title": "MyMail",
+      "example": "components.my-mail.basic"
+    },
+    "AdminPrivileges": {
+      "group": "administration",
+      "path": "resources/js/Administration/AdminPrivileges.vue",
+      "title": "AdminPrivileges"
+    },
+    "BootstrapSection": {
+      "group": "administration",
+      "path": "resources/js/Administration/BootstrapSection.vue",
+      "title": "BootstrapSection"
+    },
+    "SessionSection": {
+      "group": "administration",
+      "path": "resources/js/Administration/SessionSection.vue",
+      "title": "SessionSection"
+    },
+    "MyInertiaInspector": {
+      "group": "administration",
+      "path": "resources/js/Inertia/MyInertiaInspector.vue",
+      "title": "MyInertiaInspector"
+    },
+    "MyRoutes": {
+      "group": "administration",
+      "path": "resources/js/Routes/MyRoutes.vue",
+      "title": "MyRoutes"
+    },
+    "NavigationEditor": {
+      "group": "administration",
+      "path": "resources/js/Navigation/Administration/NavigationEditor.vue",
+      "title": "NavigationEditor"
+    },
+    "MyFileUploader": {
+      "group": "documents",
+      "path": "resources/js/File/MyFileUploader.vue",
+      "title": "MyFileUploader",
+      "example": "components.my-file-uploader.basic",
+      "description": "Acquisizione e invio a un endpoint HOST autorizzato con avanzamento ed errori. La guida non abilita upload reali."
+    },
+    "MyFilePicker": {
+      "group": "documents",
+      "path": "resources/js/File/MyFilePicker.vue",
+      "title": "MyFilePicker",
+      "example": "components.my-file-picker.basic"
+    },
+    "MyFileDropField": {
+      "group": "documents",
+      "path": "resources/js/File/MyFileDropField.vue",
+      "title": "MyFileDropField",
+      "example": "components.my-file-drop-field.basic"
+    },
+    "MyPdfViewer": {
+      "group": "documents",
+      "path": "resources/js/Pdf/MyPdfViewer.vue",
+      "title": "MyPdfViewer",
+      "example": "components.my-pdf-viewer.basic"
+    },
+    "MyPdfDropViewer": {
+      "group": "documents",
+      "path": "resources/js/Pdf/MyPdfDropViewer.vue",
+      "title": "MyPdfDropViewer"
+    },
+    "MyDocumentViewer": {
+      "group": "documents",
+      "path": "resources/js/DocumentViewer/MyDocumentViewer.vue",
+      "title": "MyDocumentViewer",
+      "example": "components.my-document-viewer.basic",
+      "description": "Visualizzatore condiviso per PDF e immagini autorizzate; apertura tramite servizio/composable, stato di caricamento e download esplicitamente consentito."
+    },
+    "MyWiki": {
+      "group": "wiki",
+      "path": "resources/js/Wiki/MyWiki.vue",
+      "title": "MyWiki",
+      "example": "components.my-wiki.basic",
+      "description": "Biblioteca di opere, posizioni, contenuti condivisi e revisioni. Lettura continua, editor strutturato, asset protetti e guida distribuita senza DB per la consultazione."
+    },
+    "MyWikiViewer": {
+      "group": "wiki",
+      "path": "resources/js/Wiki/Components/MyWikiViewer.vue",
+      "title": "MyWikiViewer"
+    },
+    "MyWikiVisualEditor": {
+      "group": "wiki",
+      "path": "resources/js/Wiki/Components/MyWikiVisualEditor.vue",
+      "title": "MyWikiVisualEditor"
+    },
+    "ApplicationDesign": {
+      "group": "design",
+      "path": "resources/js/ApplicationDesign/ApplicationDesign.vue",
+      "title": "ApplicationDesign",
+      "example": "components.application-design.basic",
+      "description": "Ambiente di progettazione Menu First: albero comune, pagine e destinazioni condivise, confronto dei sorgenti e piano applicabile dalla CLI protetta."
+    },
+    "MyConfig": {
+      "group": "core",
+      "path": "resources/js/Config/MyConfig.vue",
+      "title": "MyConfig",
+      "example": "components.my-config.basic",
+      "description": "Catalogo condiviso PHP/Vue, risoluzione dei valori e configurazione persistente con validazione e revisione. L’amministrazione richiede Gate e consenso HOST."
+    },
+    "MyModal": {
+      "group": "core",
+      "path": "resources/js/Modal/MyModal.vue",
+      "title": "MyModal",
+      "example": "components.my-modal.basic",
+      "description": "Dialoghi di conferma e comunicazione tramite componente o servizio condiviso; gestione di focus, tastiera e contesto MyTheme."
+    },
+    "MyAuth": {
+      "group": "security",
+      "title": "MyAuth",
+      "description": "Un solo protocollo di autenticazione per LOCAL/LDAP e flussi Laravel opzionali. Provider deterministico prima della password; nessun fallback da LOCAL fallito a LDAP.",
+      "example": "components.my-auth.basic"
+    },
+    "MySession": {
+      "group": "core",
+      "title": "MySession",
+      "description": "Osservazione della sessione Laravel, polling configurabile e logout coordinato. Non creare un secondo monitor quando MyLayout possiede già la sessione.",
+      "example": "components.my-session.basic"
+    },
+    "MyEvents": {
+      "group": "core",
+      "title": "MyEvents",
+      "example": "components.my-events.basic",
+      "description": "Bus condiviso con on, once, off ed emit; il consumer rimuove soltanto le proprie sottoscrizioni."
+    },
+    "MyDataApp": {
+      "group": "core",
+      "title": "MyDataApp",
+      "example": "components.my-data-app.basic",
+      "description": "Ref reattivi e preferenze per contesto applicativo/utente, con storage local, session o memory. Non è un archivio di contenuti documentali o credenziali."
+    },
+    "MyBusy": {
+      "group": "core",
+      "title": "MyBusy",
+      "example": "components.my-busy.basic",
+      "description": "Registro unico delle operazioni concorrenti, feedback globale e locale, annullamento ed esiti distinti; il polling può rimanere silenzioso."
+    },
+    "MyInertia": {
+      "group": "core",
+      "title": "MyInertia",
+      "example": "components.my-inertia.basic",
+      "description": "Proiezioni reattive delle props native Laravel/Inertia; provider, caricamento differito, partial reload e gestione del cambio identità senza un secondo store."
+    },
+    "MyTheme": {
+      "group": "theme",
+      "title": "MyTheme",
+      "example": "components.my-theme.basic",
+      "description": "Palette centralizzate, coppie semantiche background/foreground e profili ergonomici indipendenti; preferenze personali e anteprime non sostituiscono le policy HOST."
+    },
+    "MyGroupsBackend": {
+      "group": "security",
+      "title": "Autorizzazioni e gruppi Laravel"
+    },
+    "MyRoutesBackend": {
+      "group": "design",
+      "title": "Rotte Laravel native"
+    },
+    "MyPagesBackend": {
+      "group": "design",
+      "title": "Catalogo pagine"
+    },
+    "MyMenuBackend": {
+      "group": "design",
+      "title": "Catalogo menu"
+    },
+    "actionCatalog": {
+      "group": "layout",
+      "title": "actionCatalog"
+    },
+    "MyIcon": {
+      "title": "MyIcon",
+      "group": "components",
+      "path": "resources/js/Icon/MyIcon.vue",
+      "example": "components.my-icon.basic"
+    },
+    "CheckIcon": {
+      "title": "CheckIcon",
+      "group": "components",
+      "path": "resources/js/Icons/CheckIcon.vue",
+      "example": "components.checkicon.basic"
+    },
+    "CloseIcon": {
+      "title": "CloseIcon",
+      "group": "components",
+      "path": "resources/js/Icons/CloseIcon.vue",
+      "example": "components.closeicon.basic"
+    },
+    "DownloadIcon": {
+      "title": "DownloadIcon",
+      "group": "components",
+      "path": "resources/js/Icons/DownloadIcon.vue",
+      "example": "components.downloadicon.basic"
+    },
+    "EyeIcon": {
+      "title": "EyeIcon",
+      "group": "components",
+      "path": "resources/js/Icons/EyeIcon.vue",
+      "example": "components.eyeicon.basic"
+    },
+    "PencilIcon": {
+      "title": "PencilIcon",
+      "group": "components",
+      "path": "resources/js/Icons/PencilIcon.vue",
+      "example": "components.pencilicon.basic"
+    },
+    "TrashIcon": {
+      "title": "TrashIcon",
+      "group": "components",
+      "path": "resources/js/Icons/TrashIcon.vue",
+      "example": "components.trashicon.basic"
+    },
+    "UploadIcon": {
+      "title": "UploadIcon",
+      "group": "components",
+      "path": "resources/js/Icons/UploadIcon.vue",
+      "example": "components.uploadicon.basic"
+    },
+    "MyPdfConfigurator": {
+      "group": "documents",
+      "path": "resources/js/Pdf/MyPdfConfigurator.vue",
+      "title": "MyPdfConfigurator",
+      "description": "Configura profili editoriali, produce una sola anteprima PDF reale e riusa lo stesso artefatto autorizzato nel download.",
+      "example": "components.my-pdf-configurator.basic"
+    }
+  },
+  "file_units": {
+    "AUTH_MAIL_API.md": "MyAuth",
+    "GROUPS_API.md": "MyGroups",
+    "INERTIA_API.md": "MyInertia",
+    "THEME_API.md": "MyTheme",
+    "BUSY_API.md": "MyBusy",
+    "INPUT_API.md": "MySmartSelect",
+    "MODAL_API.md": "MyModal",
+    "QUICK_HELP_API.md": "MyQuickHelp",
+    "DOCUMENT_VIEWER_API.md": "MyDocumentViewer",
+    "APPLICATION_DESIGN_API.md": "ApplicationDesign",
+    "ROUTES_API.md": "MyRoutesBackend",
+    "PAGES_API.md": "MyPagesBackend",
+    "MENU_API.md": "MyMenuBackend",
+    "WIKI_API.md": "MyWiki",
+    "ADMINISTRATION_API.md": "MyAdministration",
+    "PDF_API.md": "MyPdfConfigurator"
+  },
+  "file_groups": {
+    "README.md": "introduction",
+    "SECURITY.md": "security",
+    "INSTALLATION.md": "installation",
+    "DEVELOPMENT_MODE.md": "development",
+    "UX_GUIDELINES.md": "architecture",
+    "THIRD_PARTY_NOTICES.md": "development",
+    "CHANGELOG.md": "history",
+    "LEGACY_INSTALLER_API.md": "installation",
+    "ICONS_API.md": "components",
+    "BASIC_COMPONENTS_API.md": "components",
+    "LAYOUT_COMPONENTS_API.md": "layout",
+    "SHARED_INTERACTIONS_API.md": "layout",
+    "CORE_API.md": "core",
+    "GUIDE.md": "operations",
+    "HISTORY.md": "history",
+    "PDF_DEPLOYMENT.md": "documents",
+    "RELEASE_NOTES.md": "introduction"
+  },
+  "split_files": [
+    "CORE_API.md",
+    "BASIC_COMPONENTS_API.md",
+    "LAYOUT_COMPONENTS_API.md",
+    "SHARED_INTERACTIONS_API.md"
+  ],
+  "parts": [
+    {
+      "id": "operations",
+      "title": "Manuale operativo",
+      "introduction": "Procedure per usare il framework e produrre documenti."
+    },
+    {
+      "id": "reference",
+      "title": "Riferimento API",
+      "introduction": "Contratti effettivi dei componenti e dei servizi; esempi e versioni derivano dai sorgenti."
+    },
+    {
+      "id": "examples",
+      "title": "Esempi",
+      "introduction": "Componenti originali e scenari documentali. Nel PDF sono rappresentazioni statiche, con codice e risultati."
+    }
+  ]
+}

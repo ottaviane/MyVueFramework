@@ -1,9 +1,59 @@
+<!-- Generato da documentation/Wiki/manual/INSTALLATION.md; modificare la fonte, poi build-guide.py. -->
 # Installazione, aggiornamento e distribuzione
 
-Aggiornamento: 2026-12-06. Prima beta **1.2.0-beta.1**, stabile **1.2.0**.
-La beta è in preparazione: i comandi Composer per il tag funzioneranno solo dopo
-pubblicazione e indicizzazione. Nessuno dei comandi modificanti sotto è stato
-eseguito durante la preparazione alla distribuzione.
+Aggiornamento:2026-12-11. Versione descritta **1.2.0-beta.2**, pre-release; stabile1.2.0.
+Il tag beta.1 rimane immutato. I comandi beta.2 richiedono pubblicazione del tag e
+indicizzazione Packagist; non attivano automaticamente moduli o migration.
+Usare Laravel/Illuminate con patch di sicurezza (Laravel>=13.46) e Guzzle>=7.17.4
+se presente. Verificare il proprio lock; nessun aggiornamento HOST viene eseguito
+da questa documentazione.
+
+## Riepilogo post-migration e update — correzione mirata beta.2
+
+IntegrationCommand **0.6.2**, InstallerService **0.8.3** e activation-worker
+**0.1.1** usano nel riepilogo le istruzioni del piano ricalcolato dal processo
+Laravel pulito dopo le migration. Le indicazioni iniziali su schema non pronto
+restano corrette nell’anteprima; non vengono ripetute come rimedio finale se il
+prerequisito è ora soddisfatto. Restano visibili i veri blocchi e i consensi HOST
+ancora necessari, inclusi Gate, console, backup e lifecycle. Non è una soppressione
+generale dei messaggi o una deduzione basata soltanto sulla parola configured.
+
+Verifica isolata: baseline configured senza MyConfig, poi `myvue:update` con nuove
+migration MyConfig/MyGroups/MyWiki. Dry-run senza scritture; senza consenso nessuna
+applicazione; consenso ordinario pubblica ma non esegue migration (partial).
+Con consenso migration distinto: tre file autorizzati eseguiti, rivalutazione,
+checkpoint, ripresa configured, Doctor e Status exit 0. Migration HOST cache/jobs
+rimaste Pending. Nessun database preesistente o applicativo reale modificato.
+
+## Qualificazione del candidato beta.2
+
+Installazione effettiva da ZIP locale in un Laravel temporaneo indipendente,
+non tramite symlink al workspace. NEW ed EXISTING: dry-run, stato partial prima
+dello schema, migration MyVue autorizzate nello stesso ciclo, rivalutazione e
+configured/Doctor exit 0. Ripetizioni install/update senza variazioni ai sorgenti
+monitorati; wrapper HOST personalizzato conservato. Errore SQLite controllato:
+checkpoint partial conservato e ripresa positiva dopo la rimozione del solo guasto
+sintetico. Migration e utenti di Tester/HOST pilota non coinvolti.
+Le dipendenze erano già disponibili nelle versioni installate: non viene
+certificato di nuovo il download automatico da Composer/NPM o un HOST arbitrario.
+
+HostIntegrator **0.5.1** rimuove un frammento MyBusy finito per errore nel tokenizer
+delle rotte PHP: il bootstrap NEW torna a pianificarsi con i controlli additivi
+originari. DependencyCatalog **0.15.1**, DependencyManager **0.1.2** e
+InstallerService **0.8.2** condividono la valutazione conservativa dei vincoli:
+un pin numerico identico al requisito è compatibile anche per patch non zero
+(esempio 3.35.1). I range complessi non dimostrati rimangono indeterminati;
+nessun allentamento generale dei requisiti. StatusCommand **0.5.1** distingue il
+backend Wiki JSON disponibile dal contratto storico dipendente dall’HOST.
+
+LEGACY: import UI compatibile applicato, ripreso e ripristinato soltanto in fixture;
+copia storica preservata, modifica funzionale non dimostrabile classificata UNKNOWN,
+doppio Core rilevato come CORE_DUPLICATION_RISK. Non attestata una migrazione reale
+né la compatibilità automatica del backend storico.
+
+Development Mode: la collisione Symfony è corretta con `--release-version`;
+aggiornare eventuali script della precedente sintassi. Leggere DEVELOPMENT_MODE
+per protocollo, consensi e limiti. Questo candidato locale non è una release approvata.
 
 ## Requisiti e confini
 
@@ -22,7 +72,7 @@ l’installer configura solo gli interventi del piano autorizzato.
 
 ```bash
 clear
-composer require myvue/framework:1.2.0-beta.1
+composer require myvue/framework:1.2.0-beta.2
 php artisan myvue:install --dry-run
 ```
 
@@ -162,78 +212,183 @@ Development Mode: `myvue:dev`, `myvue:release`, `myvue:snapshot`, con piano Arti
 runner PHP esterno separato, backup/CAS, journal e ripresa. Composer 2.9.x; cambi
 solo in local/development/testing. [Protocollo completo](DEVELOPMENT_MODE.md).
 
-## Preparazione e pubblicazione per il maintainer
+## Pubblicazione per il maintainer
 
-**Le operazioni modificanti di questa sezione richiedono autorizzazione esplicita.**
-Questa guida non la sostituisce. Pubblicare solo una baseline pulita selezionata dal
-Package corrente; non fare push del repository/cronologia privati del workspace.
-La copia candidata è un artefatto di revisione, non una seconda fonte di sviluppo.
+Il repository pubblico e Packagist esistono già. Preparare una distribuzione
+selezionata dal Package, revisionare diff/inventario/checksum rispetto alla beta.1
+ed eseguire le verifiche di installabilità. Usare il repository pubblico con la sua
+cronologia esistente: mai inizializzarlo di nuovo o importarvi quella privata.
 
-Prima del primo push: nome/permessi GitHub e Packagist confermati, LICENSE MIT e
-attribuzioni presenti, nessun segreto/DB/HOST/audit o sorgente storico privato,
-archivio confrontato con il manifesto dei file approvati. Conservare separatamente
-la cronologia privata, senza riscriverla o cancellarla. La prima esposizione
-pubblica avviene già con il push di main, non soltanto con la release.
+Commit, tag v1.2.0-beta.2, push e pubblicazione richiedono l’autorizzazione finale
+del maintainer. Non spostare la beta.1 o riscrivere la cronologia. Creare la release
+GitHub come pre-release; Packagist ricava la versione dal nuovo tag e va verificato
+il riferimento al commit approvato. Non aggiungere version fissa a composer.json.
+I comandi operativi e le note di rilascio devono riferirsi all’artefatto definitivo.
 
-Dalla **copia candidata pulita**, solo dopo autorizzazione, sostituendo i segnaposto:
+
+## Modulo MyGroups — Unreleased
+
+Modulo `groups` nel catalogo esistente, dipendente da MyConfig; Inertia si seleziona
+per l’interfaccia HOST. Nessuna attivazione prima di schema/UUID riservati/adapter
+compatibili. Pubblicazione separata `myvue-groups-migrations`, wrapper
+`myvue-groups-page`; nessuna prima assegnazione implicita o generazione sorgenti
+nell’installer. Status/doctor verificano gruppi e segnalano bootstrap/enum pendenti.
+Storage HOST custom esclude la migration Package e richiede predisposizione esplicita.
+[Procedura completa e consensi](GROUPS_API.md#predisposizione-e-collaudo-manuale).
+Non usare i nuovi comandi sul tag pubblico 1.2.0-beta.1, che rimane immutato.
+
+
+## Infrastruttura amministrativa — aggiornamento 2026-12-06
+
+MyUsers, bootstrap guidato e dashboard modulari MyAdmin/MyDeveloper sono implementati
+inizialmente in Unreleased, **Da collaudare**. Contratti, migration separata,
+configurazione HOST, procedure console, transizione LDAP e limiti in
+[ADMINISTRATION_API.md](ADMINISTRATION_API.md). Nessun cambiamento alla beta pubblica
+1.2.0-beta.1 o ad applicativi reali; target stabile 1.2.0. MyGroups rimane l’autorità
+per le prerogative, MyConfig l’unico motore delle configurazioni.
+
+
+### Coesistenza amministrativa LOCAL/LDAP — 2026-12-06
+
+Decisione definitiva implementata: in LDAP sono ammessi anche ADMIN/DEVELOPER
+LOCAL espliciti, compresi i bootstrap. Unico MyLogin con selezione backend trasparente e precedenza delle identità LOCAL,
+nessun fallback automatico o associazione per email. Origini immutabili, funzioni
+LOCAL per origine e revoca delle sessioni dopo perdita delle prerogative.
+Migration incrementale auth_origin da pubblicare/eseguire con consenso distinto;
+attivazione esplicita del nuovo catalogo MyConfig. API e procedura manuale in
+[AUTH_MAIL_API.md](AUTH_MAIL_API.md). Nessuna nuova pubblicazione; nuovi flussi
+Da collaudare su HOST reali. MyRoutes è implementato; restano i collaudi HOST dei flussi configurati.
+
+## Centro Admin nativo e aggiornamento — 2026-12-07
+
+Home.vue.stub 0.3.0 elimina i vecchi link manuali MyAdmin/MyDeveloper: MyLayout 1.8.0
+mostra Admin automaticamente quando administration/groups/inertia sono attivi e
+l’utente è autorizzato. showAdmin=true non viene forzato dal wrapper, quindi MyConfig
+e props HOST esplicite conservano la precedenza. Nessuna voce Menus.js generata.
+L’installer/update conserva il writer esistente: confronto hash, backup, CAS dei file
+e conservazione delle personalizzazioni. Un Home modificato dall’HOST rimane protetto.
+
+I nuovi parametri/deleghe richiedono attivazione del catalogo MyConfig aggiornato
+con la revisione corrente, non una nuova migration per le prerogative. Pubblicazione
+ed esecuzione delle migration MyGroups/ciclo account restano operazioni distinte
+con consenso. Dopo schema e attivazione usare l’installer esistente con bootstrap=no
+per un HOST già integrato; pubblicare il wrapper amministrativo se assente.
+Se myvue-modules.php è personalizzato, il blocco del writer è intenzionale:
+integrare esplicitamente solo i flag dei moduli con prerequisiti pronti, senza
+falsificare gli hash o sovrascrivere configurazioni. Nessuna installazione di Fortify
+è necessaria per l’autenticazione LOCAL semplice già operativa in Tester.
+
+Per la preparazione amministrativa e i comandi consultare ADMINISTRATION_API.md. Password soltanto nell’input protetto di
+myvue:setup accounts/credentials, mai negli script dell’installer.
+
+## Identificativo MyAuth — 2026-12-07
+
+Default auth.login_identifier=both; gli stub MyLogin non forzano più il placeholder
+Email. I wrapper generati si aggiornano con il writer hash/backup esistente; wrapper
+HOST personalizzati restano da integrare esplicitamente. LDAP/Fortify non vengono
+attivati per aggiungere il supporto username al login LOCAL semplice.
+
+La migration username si pubblica soltanto con myvue-users-username-migration e
+richiede users.username_migration=true, backup e consenso separato. Non è inclusa
+nelle migration automatiche dei moduli users; nessuna trasformazione delle tabelle
+utenti EXISTING/LEGACY. Doctor distingue campo disponibile/indice univoco e supporto
+email conservato in both su HOST senza username. API dettagliate in AUTH_MAIL_API.md.
+
+## MyBusy — modulo frontend opt-in
+
+Il catalogo riconosce busy (busy.enabled); nessuno schema o servizio backend
+aggiuntivo. Se selezionato e utilizzabile, il template dell’area dedicata inizializza
+MyBusy dopo createInertiaApp e gli concede esplicitamente il progress nativo.
+HostIntegrator 0.3.0/stub entry 0.2.0 mantengono hash, backup e protezione HOST.
+Non vengono riscritti bootstrap/client proprietari EXISTING o LEGACY. Il flag da
+solo non può alterare un’entry personalizzata: integrazione manuale controllata
+come in BUSY_API.md. Nessun comando installer eseguito per sviluppare il modulo.
+
+## Bootstrap MyBusy anticipato — 2026-12-07
+
+HostIntegrator 0.4.0 e stub host/app.js 0.3.0 registrano MyBusy con Axios/router
+all’inizio del setup Vue quando busy è selezionato e consentito; collegano il
+progress nativo soltanto dopo createInertiaApp. Nessuna attivazione implicita dei
+moduli HOST. Il nuovo token BUSY_EARLY_INIT è risolto dal planner esistente.
+Hash, backup, consenso all’aggiornamento e protezioni dei file personalizzati
+rimangono invariati: nessuno stub è stato applicato agli applicativi durante questo
+intervento. Ripetizione install/update e HOST personalizzati restano Da collaudare.
+
+## MyTheme circoscritto — 2026-12-07
+
+Le nuove configurazioni HOST generate impostano theme.target=document in NEW e
+scoped in EXISTING. @myvueTheme legge questo valore e comunica il target al bootstrap
+JS; nessun target forzato nei wrapper. Configurazioni preesistenti conservate: se la
+chiave manca resta document per retrocompatibilità. Per LEGACY raccomandare scoped
+con scelta esplicita HOST, senza riscrivere automaticamente il bootstrap. Hash, backup
+e protezione dei file personalizzati restano invariati. Nuove chiavi MyConfig
+theme.profile e theme.personal_enabled richiedono attivazione del catalogo mediante
+il comando ufficiale con revisione/consenso, non migration. Nessuna attivazione
+automatica effettuata. Contratti e procedura in THEME_API.md. Da collaudare installer.
+
+## Wiki JSON — attivazione opzionale Unreleased
+
+Il modulo `wiki` comprende il nuovo backend, distinto dal frontend storico
+`wiki_frontend`. Richiede MyConfig e MyGroups utilizzabili. Nessuna nuova gestione
+autenticazione imposta. Il Gate HOST `myvue.wiki.create` deve essere esplicito;
+ADMIN/DEVELOPER non ottengono implicitamente accesso alle opere private.
+
+Prima esaminare il piano dell’installer selezionando `wiki`, verificare backup,
+DB, disco privato e dipendenze opzionali. Per un HOST esistente preservare il
+bootstrap proprio; richiedere separatamente il wrapper dedicato se desiderato.
+La migration pubblicabile è **solo**
+`2026_12_07_000006_create_myvue_wiki_tables.php`, tag `myvue-wiki-migrations`.
+Pubblicazione ed esecuzione sono operazioni diverse: non eseguire un migrate
+generale per attivare Wiki. Esecuzione su DB esistente richiede consenso e backup.
+
+Dopo lo schema, abilitare Wiki tramite il ciclo installer e attivare il catalogo
+MyConfig aggiornato con il comando ufficiale: il catalogo opzionale entra soltanto
+quando `wiki.enabled` è true. Status/Doctor rilevano schema/catalogo/dipendenze.
+Il wrapper generato `MyVue/Wiki` usa il componente originale con
+`contract="library-json-v1"` e l’endpoint fornito dal backend. URL predefinita:
+`/myvue/wiki/manage`, autenticata. Home presenta il collegamento soltanto quando
+il modulo e la rotta sono disponibili. Update conserva hash/backup e personalizzazioni.
+
+Comandi non mutanti di consultazione, eseguibili nella radice HOST:
 
 ```bash
 clear
-cd /percorso/baseline-pubblica
-composer --no-plugins --no-scripts validate --strict
-git init -b main
-git add -- .
-git diff --cached --stat
-git diff --cached --check
-git status --short
+php artisan myvue:wiki --guide-check
+php artisan myvue:status
+php artisan myvue:doctor
 ```
 
-Controllare l’indice e i file rispetto al manifesto approvato. Poi, con nome/email
-Git già configurati dall’utente:
+La guida distribuita `documentation/Wiki/guide.json` è leggibile senza DB tramite
+un wrapper MyWiki con prop `guide`; non richiede migration/import. L’importazione
+in biblioteca crea una copia personale indipendente previa conferma. Non
+sovrascrive il bundle o le opere già presenti. API/limiti in WIKI_API.md.
 
-```bash
-clear
-git commit -m "Prepare MyVueFramework 1.2.0-beta.1 public baseline"
-git log -1 --oneline
-```
 
-Creare su GitHub un repository pubblico vuoto con owner/nome confermati, senza
-README/LICENSE aggiuntivi. Non collegare il remoto al repository privato:
+## Preparazione del candidato beta successivo
 
-```bash
-clear
-git remote add origin https://github.com/OWNER/REPOSITORY.git
-git push -u origin main
-```
+La beta pubblica v1.2.0-beta.2 rimane immutata; 1.2.0-beta.2 è la pre-release qui descritta,
+non una release già disponibile. Il catalogo comune resta l’unica autorità delle
+dipendenze e delle migration. `ext-zip` è necessaria alla portabilità archivi Wiki,
+non agli altri moduli; il relativo suggerimento Composer non installa estensioni.
 
-Abilitare le segnalazioni riservate in GitHub Security, come da SECURITY.md.
-Accedere a Packagist con l’account autorizzato al vendor e inviare l’URL HTTPS del
-repository nella pagina [Submit](https://packagist.org/packages/submit).
-Il nome `myvue/framework` non viene prenotato dalle verifiche preliminari.
-Configurare l’aggiornamento automatico attraverso l’integrazione GitHub proposta
-da Packagist, concedendo accesso soltanto al repository necessario; conservare
-credenziali/token fuori da sorgenti e guide. La disponibilità dipende dai permessi
-reali e va verificata al momento della registrazione.
+Le verifiche tecniche isolate del writer coprono pianificazione senza scritture,
+CREATE/UNCHANGED, aggiornamento gestito, backup privato verificato, file HOST
+personalizzati, hash concorrenti, traversal e symlink. Non sostituiscono il
+collaudo di un ciclo completo install/update o il recupero dopo un crash reale.
+I riscontri manuali NEW/EXISTING precedenti conservano il proprio perimetro;
+nuovi moduli, storage remoti, LEGACY reale e transizioni remote del Development
+Mode restano verifiche esplicite. Non eseguire migration implicite né usare gli
+ambienti applicativi esistenti come fixture.
 
-Dopo il controllo del commit approvato, creare il tag immutabile:
 
-```bash
-clear
-git tag -a v1.2.0-beta.1 -m "MyVueFramework 1.2.0-beta.1"
-git push origin refs/tags/v1.2.0-beta.1
-```
+## Generazione PDF opzionale
 
-Su GitHub creare una release da quel tag, marcarla **pre-release** e utilizzare le
-note candidate in CHANGELOG.md, senza promuoverla a stabile. Packagist ricava la
-versione dal tag: non aggiungere `version` fisso a composer.json. Verificare che
-1.2.0-beta.1 sia indicizzata e collegata al commit del tag prima di usare il comando
-`composer require` sul primo applicativo reale autorizzato. Non è stato eseguito qui.
+Modulo pdf_render separato da pdf/FPDI. Configurazione e istruzioni in [PDF_API.md](PDF_API.md); runtime/font/sandbox richiedono predisposizione HOST esplicita, nessuna installazione di sistema o migration automatica. Doctor/Status sono statici; myvue:pdf check --render verifica una generazione sintetica effettiva.
 
-Aggiornamenti successivi: main e branch temporanei, revisione del diff, nuovo tag
-beta anziché spostare quello pubblicato. Mai force-push o riscrittura della cronologia
-privata. Documentare come riallineare il checkout di sviluppo ufficiale alla nuova
-baseline pubblica prima dei futuri push: l’artefatto candidato non va usato come
-seconda copia da modificare indipendentemente da Package.
 
-Fonti operative: [Composer schema](https://getcomposer.org/doc/04-schema.md),
-[Packagist](https://packagist.org/about), [creazione repository GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository).
+## PDF nella beta.2
+
+PdfService0.2.1 richiede il lanciatore fidato: nessun percorso diretto o fallback.
+Il modulo resta opzionale e disattivato per default; nessuna installazione di
+Python/Bubblewrap/font o modifica OS viene eseguita da install/update/doctor.
+Il deployment per-HOST è sperimentale e non applicato: [PDF_DEPLOYMENT](PDF_DEPLOYMENT.md).

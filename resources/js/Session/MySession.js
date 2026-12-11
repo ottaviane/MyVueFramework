@@ -1,7 +1,7 @@
 /*
  * File: resources/js/Session/MySession.js
- * Versione componente: 1.3.0
- * Aggiornamento: 2026-12-04
+ * Versione componente: 1.4.1
+ * Aggiornamento: 2026-12-07
  * Provenienza: Legacy/3/MyFramework/1.1.4/Session/MySession.js
  * Versione storica di riferimento: 1.0.1
  * Scopo: Gestione centralizzata della sessione lato frontend.
@@ -10,6 +10,7 @@
  * Correzione 1.1.1: errore logout registrato con il solo codice HTTP, senza oggetti Axios/header riservati.
  * Consolidamento 1.2.0: scadenza verificata/401, CSRF distinto, redirect singolo e logout concorrente deduplicato.
  * Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
+ * Consolidamento 1.4.1: dispose HMR ferma polling/listener e invalida le letture precedenti.
  */
 /*
 |--------------------------------------------------------------------------
@@ -24,9 +25,12 @@
 |--------------------------------------------------------------------------
 */
 
+import MyBusy from '../Busy/MyBusy.js'
 import axios from 'axios'
 import MyConfig from '../Config/MyConfig.js'
 import MyEvents from '../Events/MyEvents.js'
+
+MyBusy.registerAxios(axios)
 
 class MySessionCore {
     constructor() {
@@ -140,7 +144,7 @@ class MySessionCore {
         } finally {
             this.refreshing = false
             this.state.loading = false
-            this.notify()
+            if (generation === this.generation) this.notify()
         }
     }
     redirectToLogin() {
@@ -171,6 +175,12 @@ class MySessionCore {
     stop() {
         if (this.timer !== null) { window.clearInterval(this.timer); this.timer = null }
         return this
+    }
+    resetContext({ authenticated = false } = {}) {
+        const running = this.isRunning(); if (!authenticated) this.resumeOnIdentity = running; this.generation++; this.stop();
+        Object.assign(this.state, { authenticated: false, expired: false, expiresIn: null, lifetime: null, userId: null, lastUpdate: null, error: null, loading: false });
+        this.notify();
+        if (authenticated && (running || this.resumeOnIdentity)) { this.resumeOnIdentity = false; this.start() }; return this;
     }
     isRunning() { return this.timer !== null }
     logout() {
@@ -226,4 +236,9 @@ class MySessionCore {
 export const MySession = new MySessionCore()
 export default MySession
 
-if (import.meta.hot) import.meta.hot.dispose(() => MySession.configListeners.forEach(stop => stop()))
+if (import.meta.hot) import.meta.hot.dispose(() => {
+    MySession.generation++
+    MySession.stop()
+    MySession.configListeners.forEach(stop => stop())
+    MySession.listeners.clear()
+})

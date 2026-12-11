@@ -1,7 +1,7 @@
 <!--
 File: resources/js/UI/MyCard.vue
-Versione componente: 0.3.2
-Aggiornamento: 2026-12-05
+Versione componente: 0.3.3
+Aggiornamento: 2026-12-07
 MyConfig: default generali reattivi; props esplicite e API originali preservati.
 Provenienza: Legacy/3/MyFramework/1.1.4/UI/MyCard.vue
 Versione storica di riferimento: assente (inizializzazione a 0.1.0)
@@ -92,7 +92,7 @@ const classes = computed(() => [
 
 <template>
 
-<div
+<div data-myvue-root
     :class="classes"
     :role="props.clickable ? 'button' : undefined"
     :tabindex="props.clickable ? (props.disabled ? -1 : 0) : undefined"

@@ -1,6 +1,7 @@
+<!-- Generato da documentation/Wiki/manual/BASIC_COMPONENTS_API.md; modificare la fonte, poi build-guide.py. -->
 # Componenti grafici di base — API e integrazione HOST
 
-Aggiornamento: 2026-12-06. Target MyVueFramework **1.2.0**.
+Aggiornamento: 2026-12-08. Target MyVueFramework **1.2.0**.
 Documentazione indipendente da Tester; sei componenti originali, senza nuove
 librerie. Stato operativo/collaudo: registro interno separato, non incluso nella distribuzione.
 Collaudo manuale positivo confermato dall’utente per i sei componenti nelle versioni
@@ -28,16 +29,50 @@ non si promette contrasto per CSS arbitrario. I componenti non espongono metodi
 con defineExpose: non invocare funzioni interne né usare emit artificiali nei demo.
 Slots/props non vengono uniformati quando hanno finalità differenti.
 
-Le palette correnti hanno 20 temi e 57 token. I testi di badge attenuati sono ≥7:1;
+Le palette correnti hanno 20 temi e 63 token. I testi di badge attenuati sono ≥7:1;
 le coppie normali rispettano almeno 4.5:1 e focus/controlli almeno 3:1 nel perimetro
 analizzato. Font, tastiera, contenuti arbitrari e responsive richiedono verifica
 reale: [THEME_API.md](THEME_API.md).
 
 ## MyButton
 
-Versione **1.2.2**, sorgente [resources/js/UI/MyButton.vue](resources/js/UI/MyButton.vue).
 
 Pulsante HTML nativo per azioni, submit e reset del form HOST.
+
+### Rendering e playground interattivo
+
+Prima prova il componente originale. Il playground permette di modificare varianti,
+dimensioni, icone iniziali/finali, loading, disabled, block e title; puoi cambiare
+il testo dello slot oppure ometterlo. Il codice si aggiorna subito e può essere copiato.
+Il confronto delle varianti e il registro degli eventi sono disponibili nello stesso esempio.
+
+<!-- mywiki-example: components.my-button.basic -->
+
+Il click è l’evento nativo realmente emesso da MyButton. Loading e disabled impediscono
+l’attivazione; lo slot vuoto mantiene un nome accessibile dimostrativo. Nessuna
+operazione accede alle API, alla sessione o ai dati dell’applicazione HOST.
+Ripristina esempio azzera soltanto i controlli e il registro locale.
+La copia usa MyLabel e la Clipboard API: richiede un contesto sicuro (HTTPS o
+localhost) e il consenso del browser; in HTTP rimane disponibile la selezione del
+codice per la copia manuale. Il modello funzionale è stato approvato dall’utente; le rifiniture e l’estensione della guida restano da collaudare.
+
+[Consulta le props](#props) oppure [leggi l’integrazione MyConfig e MyTheme](#myconfig-e-mytheme).
+
+### Codice di utilizzo
+
+```vue
+<script setup>
+import MyButton from '@MyVueFramework/UI/MyButton.vue'
+import CheckIcon from '@MyVueFramework/Icons/CheckIcon.vue'
+function conferma(event) { /* evento originale; niente log DOM/credenziali */ }
+</script>
+<template>
+  <MyButton @click="conferma">Default generali</MyButton>
+  <MyButton variant="success" size="lg" :icon="CheckIcon" @click="conferma">Conferma</MyButton>
+  <MyButton :icon="CheckIcon" aria-label="Conferma" @click="conferma" />
+</template>
+```
+
 
 ### Props
 
@@ -52,6 +87,19 @@ Pulsante HTML nativo per azioni, submit e reset del form HOST.
 | `disabled` | Boolean | `false` | true / false |
 | `block` | Boolean | `false` | true / false |
 | `title` | String | `null` | Testo (vedi limitazioni) |
+
+
+Le props MyBusy introdotte dopo la beta pubblicata sono disponibili nel sorgente
+locale 1.4.0, non nel riferimento pubblico iniziale 1.2.2:
+
+| Nome | Tipo | Default Package | Significato |
+|---|---|---|---|
+| `busyScope` | String | `null` | Osserva le operazioni MyBusy del perimetro scelto |
+| `busyAction` | String | `null` | Limita l’osservazione a un’azione del perimetro |
+| `busyText` | String | `null` | Testo sostitutivo durante loading, se esiste lo slot default |
+
+Queste opzioni non avviano né duplicano servizi; il caricamento manuale e quello
+delle operazioni osservate confluiscono nello stato già implementato.
 
 ### Eventi, slot e metodi
 
@@ -68,6 +116,7 @@ di testo fornire aria-label tramite attributi HOST. Nessun caricamento di HeroIc
 è imposto da questo componente. Il target xs ha altezza minima 28 px; controllare
 anche spaziatura e dimensioni effettive nell’HOST.
 
+
 ### MyConfig e MyTheme
 
 - `size` → `components.button.size`.
@@ -75,28 +124,29 @@ anche spaziatura e dimensioni effettive nell’HOST.
 
 Token rilevati nel sorgente: `border-strong`, `disabled`, `text-disabled`, `primary`, `on-primary`, `primary-hover`, `primary-active`, `focus`, `secondary`, `on-secondary`, `secondary-hover`, `success`, `on-success`, `danger`, `on-danger`, `warning`, `on-warning`, `text`, `surface-alt`, `background`.
 
-### Esempio HOST
 
-```vue
-<script setup>
-import MyButton from '@MyVueFramework/UI/MyButton.vue'
-import CheckIcon from '@MyVueFramework/Icons/CheckIcon.vue'
-function conferma(event) { /* evento originale; niente log DOM/credenziali */ }
-</script>
-<template>
-  <MyButton @click="conferma">Default generali</MyButton>
-  <MyButton variant="success" size="lg" :icon="CheckIcon" @click="conferma">Conferma</MyButton>
-  <MyButton :icon="CheckIcon" aria-label="Conferma" @click="conferma" />
-</template>
-```
+### Esempi applicativi e limitazioni
 
-### Collaudo dedicato
+Usalo per confermare un’azione locale, inviare un form Laravel o indicare uno stato
+di caricamento. L’esempio compilato non invia form HOST: gli eventi submit/reset
+rimangono confinati al form dimostrativo e non producono richieste HTTP.
 
-Pagina Tester: `/componenti/my-button`. Provare props, omissione/forzatura, slot e varianti; procedura completa sotto.
+Non esistono props href/as o una modalità link. Le icone stringa sono testo, non
+nomi Font Awesome: il playground usa CheckIcon compilata o un simbolo testuale.
+MyButton non espone metodi pubblici. Per il bottone senza slot, fornisci aria-label;
+per gli stati asincroni reali usa l’infrastruttura MyBusy già disponibile.
+
+La variante e la dimensione esplicite dell’esempio prevalgono sulla configurazione
+nei limiti dei lock HOST. Il controllo “Eredita MyConfig” omette entrambe le props:
+non simula l’omissione passando undefined. La demo legge MyConfig e segue MyTheme,
+ma non modifica configurazione generale o preferenze personali.
+
+La guida descrive il sorgente in sviluppo 1.4.0. Il riferimento locale della beta
+pubblicata riporta MyButton 1.2.2: non attribuire le evoluzioni successive a quel tag.
+Il collaudo definitivo delle nuove integrazioni rimane distinto dalla build.
 
 ## MyBadge
 
-Versione **1.2.1**, sorgente [resources/js/UI/MyBadge.vue](resources/js/UI/MyBadge.vue).
 
 Etichetta informativa, non un controllo interattivo.
 
@@ -146,7 +196,6 @@ Pagina Tester: `/componenti/my-badge`. Provare props, omissione/forzatura, slot 
 
 ## MyLabel
 
-Versione **1.2.2**, sorgente [resources/js/Label/MyLabel.vue](resources/js/Label/MyLabel.vue).
 
 Testo su span, con copia opzionale nella Clipboard e notifiche originali MyAlert.
 
@@ -230,7 +279,6 @@ Non registrare errori grezzi o testi riservati nelle demo. Nessuna modifica MyLa
 
 ## MyCard
 
-Versione **0.3.2**, sorgente [resources/js/UI/MyCard.vue](resources/js/UI/MyCard.vue).
 
 Contenitore con padding, selezione controllata dall’HOST e attivazione cliccabile opzionale.
 
@@ -290,7 +338,6 @@ Pagina Tester: `/componenti/my-card`. Provare props, omissione/forzatura, slot e
 
 ## MyPanel
 
-Versione **1.2.1**, sorgente [resources/js/UI/MyPanel.vue](resources/js/UI/MyPanel.vue).
 
 Contenitore con intestazione, corpo scrollabile e footer opzionali.
 
@@ -344,7 +391,6 @@ Pagina Tester: `/componenti/my-panel`. Provare props, omissione/forzatura, slot 
 
 ## MyToolbar
 
-Versione **1.1.1**, sorgente [resources/js/UI/MyToolbar.vue](resources/js/UI/MyToolbar.vue).
 
 Contenitore flex di gruppi di azioni; wrapping dei gruppi opzionale.
 
@@ -461,3 +507,42 @@ Solo verifiche statiche/sintattiche svolte dall’agente; nessuna attestazione d
 collaudo funzionale delle sei demo. Nessuna build, installazione, migration,
 seeder, suite automatica, commit o tag. Le differenze di padding, slot ed eventi
 sono intenzionali, non sono state uniformate artificialmente.
+
+## Allineamento condiviso delle icone — 2026-12-07
+
+MyButton **1.2.3**, MyBadge **1.2.2**, MyToolbar **1.1.2**: API, props e slot preservati.
+MyButton usa un contenuto inline-flex centrato, eliminando lo spazio di baseline del
+precedente wrapper inline attorno alle icone. Badge e toolbar condividono lo standard
+senza margin-top, traslazioni o compensazioni per glifo. Le classi radice my-button,
+my-badge e my-toolbar consentono alle icone Font Awesome interne di ricevere display
+flex, line-height:1 e centratura condivisi, indipendentemente dall’ordine dei CSS.
+
+Gli elementi Font Awesome sono glifi ::before: non usare lo stesso elemento come
+line box inline non centrata dentro un rettangolo più alto. Le classi my-icon (icona
+nuda), my-action-icon (azione nuda con tono) e my-semantic-icon (chip identificativo)
+sono stili condivisi in mytheme.css **0.3.1**, non componenti o palette paralleli.
+I chip rimangono per intestazioni/categorie/prerogative/stati, non per ogni azione.
+
+## Feedback MyBusy — 2026-12-07
+
+MyButton 1.3.0 aggiunge busyScope/busyAction/busyText. Lo stato effettivo è loading
+esplicito oppure un’operazione associata nel registro: spinner, aria-busy e blocco
+del click, senza eseguire automaticamente handler o dedurre il pulsante dal DOM.
+MyForm 1.1.0 usa busyScope/busyAction oltre a saving. Esempi e attivazione in BUSY_API.md.
+Nessun cambiamento alle API degli altri componenti base.
+
+## MyToolbar 1.1.3 — gruppi responsive, 2026-12-07
+
+wrap (default true) governa anche i gruppi left/center/right: min-width:0,
+max-width:100% e ritorno a capo impediscono che ricerca/selettori vengano tagliati
+in pannelli stretti. wrap=false conserva i gruppi senza ritorno a capo. Nessuna
+nuova API, dipendenza o colore. Patch di supporto alla revisione amministrativa;
+verificata nel browser in viewport 390px, conferma ergonomica utente residua.
+
+## Profili ergonomici MyTheme — 2026-12-07
+
+MyButton 1.4.0, MyInput 1.3.0 e MyToolbar 1.2.0 consumano i token approvati.
+MyBadge 1.2.3, MyLabel 1.2.3, MyCard 0.3.3 e MyPanel 1.2.2 delimitano la propria
+root anche fuori da MyLayout. Normale preserva gli stili correnti; size esplicita,
+preferenze e configurazione del componente prevalgono sulla geometria del profilo.
+Nessun cambio alle API precedenti. Vedere THEME_API.md; nuove integrazioni Da collaudare.

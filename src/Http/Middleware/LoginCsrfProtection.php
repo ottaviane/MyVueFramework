@@ -1,8 +1,8 @@
 <?php
 /**
  * File: src/Http/Middleware/LoginCsrfProtection.php
- * Versione componente: 0.1.0
- * Aggiornamento: 2026-12-04
+ * Versione componente: 0.2.0
+ * Aggiornamento: 2026-12-06
  * Scopo: Mantiene la protezione Laravel e identifica solo il rifiuto CSRF pre-controller del login Package.
  * Nessuna esclusione CSRF, policy di origine indebolita o modifica alla durata della sessione.
  * Un 419 applicativo/downstream non riceve il marcatore e non autorizza replay.
@@ -26,6 +26,8 @@ class LoginCsrfProtection extends PreventRequestForgery
         } catch (TokenMismatchException $exception) {
             $action = ltrim($request->route()?->getActionName() ?? '', '\\');
             $loginAction = in_array($action, [AuthenticatedSessionController::class.'@store', AuthenticatedSessionController::class.'@local_store'], true);
+            $loginAction = $loginAction || (config('myvue-framework.auth.managed.enabled', false)
+                && $action === 'Laravel\\Fortify\\Http\\Controllers\\AuthenticatedSessionController@store' && $request->routeIs('login.store'));
             if ($passed || !$loginAction || !$request->isMethod('POST') || !$request->expectsJson()
                 || !config('myvue-framework.auth.enabled') || !config('myvue-framework.auth.csrf.enabled', true)) {
                 throw $exception;

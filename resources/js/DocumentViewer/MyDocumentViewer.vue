@@ -1,7 +1,7 @@
 <!--
 File: resources/js/DocumentViewer/MyDocumentViewer.vue
-Versione componente: 1.0.0
-Aggiornamento: 2026-12-02
+Versione componente: 1.0.1
+Aggiornamento: 2026-12-07
 Provenienza: Legacy/3/MyFramework/1.1.4/DocumentViewer/MyDocumentViewer.vue
 Versione storica di riferimento: 1.0.0
 Scopo: Risorsa di supporto MyDocumentViewer.
@@ -23,6 +23,9 @@ Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
 -->
 
 <script setup>
+import { themePortal } from '../Theme/catalog.js'
+const portalTarget = themePortal()
+
 import { computed, watch } from 'vue'
 import MyIcon from '../Icon/MyIcon.vue'
 import { useMyAlert } from '../Alert/useMyAlert.js'
@@ -78,22 +81,22 @@ watch(
 </script>
 
 <template>
-    <Teleport to="body">
-        <div
+    <Teleport :to="portalTarget">
+        <div data-myvue-root
             v-if="viewer.visible"
-            class="fixed inset-0 z-[9998] flex items-center justify-center bg-black/60 p-4"
+            class="fixed inset-0 z-[9998] flex items-center justify-center bg-my-overlay p-4"
             @click.self="close"
         >
-            <div class="flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl">
-                <header class="flex items-center justify-between gap-4 border-b border-gray-200 px-5 py-3">
+            <div class="flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl bg-my-surface text-my-text shadow-2xl">
+                <header class="flex items-center justify-between gap-4 border-b border-my-border px-5 py-3">
                     <div class="min-w-0">
-                        <h3 class="truncate text-sm font-semibold text-gray-900">
+                        <h3 class="truncate text-sm font-semibold text-my-text">
                             {{ viewer.title }}
                         </h3>
 
                         <p
                             v-if="viewer.filename"
-                            class="mt-0.5 truncate text-xs text-gray-500"
+                            class="mt-0.5 truncate text-xs text-my-muted"
                         >
                             {{ viewer.filename }}
                         </p>
@@ -101,7 +104,7 @@ watch(
 
                     <button
                         type="button"
-                        class="rounded-md p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-800"
+                        class="rounded-md p-2 text-my-muted hover:bg-my-surface-hover hover:text-my-text"
                         title="Chiudi"
                         @click="close"
                     >
@@ -109,12 +112,12 @@ watch(
                     </button>
                 </header>
 
-                <main class="relative min-h-[60vh] flex-1 overflow-auto bg-gray-100 p-4">
+                <main class="relative min-h-[60vh] flex-1 overflow-auto bg-my-surface-alt p-4">
                     <div
                         v-if="viewer.loading"
-                        class="absolute inset-0 z-10 flex items-center justify-center bg-white/70"
+                        class="absolute inset-0 z-10 flex items-center justify-center bg-my-overlay"
                     >
-                        <div class="flex items-center gap-2 rounded-lg bg-white px-4 py-3 text-sm text-gray-700 shadow">
+                        <div class="flex items-center gap-2 rounded-lg bg-my-surface text-my-text px-4 py-3 text-sm text-my-text shadow">
                             <MyIcon name="loader" class="h-4 w-4 animate-spin" />
                             Caricamento documento...
                         </div>
@@ -123,7 +126,7 @@ watch(
                     <iframe
                         v-if="isPdf && viewer.url"
                         :src="viewer.url"
-                        class="h-[72vh] w-full rounded-lg border border-gray-300 bg-white"
+                        class="h-[72vh] w-full rounded-lg border border-my-border-strong bg-white"
                         title="Anteprima PDF"
                         @load="handleLoaded"
                         @error="handleError"
@@ -136,7 +139,7 @@ watch(
                         <img
                             :src="viewer.url"
                             :alt="viewer.filename || viewer.title"
-                            class="max-h-[72vh] max-w-full rounded-lg border border-gray-300 bg-white object-contain"
+                            class="max-h-[72vh] max-w-full rounded-lg border border-my-border-strong bg-white object-contain"
                             @load="handleLoaded"
                             @error="handleError"
                         >
@@ -144,25 +147,25 @@ watch(
 
                     <div
                         v-else
-                        class="flex min-h-[60vh] flex-col items-center justify-center text-center text-gray-500"
+                        class="flex min-h-[60vh] flex-col items-center justify-center text-center text-my-muted"
                     >
                         <MyIcon name="file" class="mb-3 h-10 w-10" />
 
-                        <p class="text-sm font-semibold text-gray-700">
+                        <p class="text-sm font-semibold text-my-text">
                             Anteprima non disponibile.
                         </p>
 
-                        <p class="mt-1 max-w-md text-xs text-gray-500">
+                        <p class="mt-1 max-w-md text-xs text-my-muted">
                             Il formato del file non è visualizzabile direttamente. Puoi scaricarlo se il download è abilitato.
                         </p>
                     </div>
                 </main>
 
-                <footer class="flex items-center justify-end gap-2 border-t border-gray-200 bg-white px-5 py-3">
+                <footer class="flex items-center justify-end gap-2 border-t border-my-border bg-my-surface text-my-text px-5 py-3">
                     <a
                         v-if="viewer.allowDownload && viewer.downloadUrl"
                         :href="viewer.downloadUrl"
-                        class="inline-flex items-center gap-2 rounded-md bg-gray-800 px-3 py-2 text-xs font-semibold text-white hover:bg-gray-700"
+                        class="inline-flex items-center gap-2 rounded-md bg-my-secondary px-3 py-2 text-xs font-semibold text-my-on-secondary hover:bg-my-secondary-hover"
                     >
                         <MyIcon name="download" class="h-4 w-4" />
                         Download
@@ -170,7 +173,7 @@ watch(
 
                     <button
                         type="button"
-                        class="rounded-md border border-gray-300 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                        class="rounded-md border border-my-border-strong px-3 py-2 text-xs font-semibold text-my-text hover:bg-my-surface-hover"
                         @click="close"
                     >
                         Chiudi

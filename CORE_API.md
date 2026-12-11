@@ -1,11 +1,17 @@
+<!-- Generato da documentation/Wiki/manual/CORE_API.md; modificare la fonte, poi build-guide.py. -->
 # API dei servizi Core — target 1.2.0
 
-Versioni autonome: MyConfig **0.1.0**, MyAuth/useMyAuth **1.4.0**, createMyAuth **0.3.0**, login **0.1.0**,
-MySession **1.3.0**, MyEvents **1.0.1**, MyDataApp **1.3.0**.
-useMySession/useMyDataApp **1.1.0**, useMyEvents **1.0.0**; MyLayout **1.4.0**.
-Queste API non certificano un collaudo funzionale: l’intervento è verificato staticamente.
+Versioni effettive nei contratti generati dai sorgenti. I riferimenti API correnti
+sono organizzati per servizio; gli esiti tecnici non sostituiscono il collaudo HOST.
 
 ## MyAuth
+
+Aggiunte Unreleased: `capabilities`, `completeTwoFactor(credentials, options?)`,
+`onLoginChallenge`/`EVENT_LOGIN_CHALLENGE`; risposta `{esito: CHALLENGE, redirect}`
+senza login-success fino al completamento del secondo fattore. Stesso lock del
+login e nessun retry CSRF per il challenge. MyLogin **1.2.0** e MyAuthPage **0.1.0**
+usano i controller nativi Fortify soltanto con opt-in HOST. [API complete LOCAL/LDAP,
+provisioning approvato e MyMail](AUTH_MAIL_API.md). Logout e API pregresse preservati; true indica solo l’avvio, non il successo.
 
 Entrambi gli entry point esportano la funzione nominata `useMyAuth(options={})`.
 La logica risiede in createMyAuth; non è stato creato un altro singleton auth.
@@ -16,8 +22,8 @@ null nel composable. Non viene introdotta una copia dello stato di autenticazion
 
 | Entry point | Chiamata e ritorno | Legacy before/after |
 | --- | --- | --- |
-| Auth/MyAuth.js | logout(url?); undefined, non un Promise | before prima del POST; after su onFinish anche dopo errore, detail null |
-| Auth/useMyAuth.js | logout(options?); undefined, non un Promise | before prima del POST; after su onSuccess, detail con userKey |
+| Auth/MyAuth.js | logout(url?); booleano di avvio, non una Promise di esito | before prima del POST; after su onFinish anche dopo errore, detail null |
+| Auth/useMyAuth.js | logout(options?); booleano di avvio, non una Promise di esito | before prima del POST; after su onSuccess, detail con userKey |
 
 Il composable conserva url/data/preserveScroll/preserveState/onSuccess/onError/
 onFinish; aggiunge callback opzionali onCancel/onHttpException/onNetworkError
@@ -49,10 +55,10 @@ I payload legacy rimangono differenti, compreso user nel before: chi li osserva
 deve selezionare i soli campi consentiti. Le emissioni manuali dei vecchi eventi
 non eseguono POST e non producono artificialmente eventi canonici.
 
-Consumatori analizzati: MyLayout, Dashboard di Tester, MyAuthDemo e registro HOST.
-MyLayout 1.4.0 conserva il proprio router.post/eventi MyEvents `my-layout:*`:
-non entra nel motore MyAuth e non produce questi nuovi eventi DOM. Il suo accesso
-opzionale beforeLogout?.() rimane il no-op già documentato. MyConfig non cambia questo flusso di logout.
+Il logout di MyLayout utilizza il coordinatore canonico condiviso, senza un secondo
+POST o un flusso concorrente. Gli eventi legacy restano distinti dagli esiti
+canonici. Vedere [MyLayout](LAYOUT_COMPONENTS_API.md#mylayout) e il contratto
+corrente del coordinatore nella sezione Logout canonico condiviso di AUTH_MAIL_API.
 MyLogin rimane UI con evento submit; il trasporto e i nuovi eventi di login appartengono a MyAuth.
 
 ## Login e rinnovo CSRF (2026-12-04)
@@ -172,7 +178,7 @@ Tutti i nuovi listener restituiscono unsubscribe.
 
 ### Collaudo manuale rapido
 
-- Aprire login su `http://myvueframework.test`. In DevTools → Application → Cookies
+- Aprire la pagina di login dell’HOST di sviluppo. In DevTools → Application → Cookies
   eliminare **solo il cookie di sessione Laravel** della configurazione HOST,
   lasciando XSRF-TOKEN e la pagina aperta. Non copiare né registrare i valori.
   Si simula immediatamente una sessione anonima non più presente lato server.
@@ -421,25 +427,14 @@ ConfigContext::duringInstaller(callback) delimita il richiamo del configuratore
 comune dal processo installer: audit con channel=installer, ripristino del contesto
 in finally e nessun consenso console implicito.
 
-## MyTheme — tema generale e anteprime amministrative
+## MyTheme — Design System 0.2.0
 
-MyTheme/useMyTheme/MyThemeSelector 0.1.0 applicano i token globali del catalogo
-unico JSON, senza preferenze personali o persistenza parallela. theme.active
-è un’enumerazione MyConfig derivata dagli ID disponibili, default classic,
-user_overridable/instance_overridable/temporary_overridable false.
-
-MyConfig.js 0.2.0 riallinea lo snapshot pubblico (soli valori/sorgenti/revisione/status/
-catalogo pubblici) anche dopo loadAdmin, con le protezioni di configure contro
-revisioni obsolete; nessun GET aggiuntivo per conoscere il tema salvato verificato.
-MyConfig.vue 0.2.1 conserva il valore interno delle categorie anche con etichette
-tradotte (Theme → Tema); la versione 0.2.0 introduce la prop editors {key: componente}; theme.active usa un
-editor grafico che modifica il draft originale. Il salvataggio resta un unico batch
-con preview/conferma/CAS e include gli altri parametri pendenti.
-
-API complete, eventi effettivi e contratti degli editor: [THEME_API.md](THEME_API.md).
-Le letture pubbliche esistenti sincronizzano le sessioni al focus/visibilità o
-tramite props Inertia, senza polling dedicato. Le anteprime richiedono loadAdmin
-e capacità manage e vengono rimosse a smontaggio o revoca osservata dei permessi.
+API autorevole in THEME_API.md: document/scoped, 20 temi e 63 token invariati,
+3 profili indipendenti/7 token ergonomici approvati, preferenze per utente/app
+MyDataApp subordinate a MyConfig e anteprime con cleanup del contesto.
+MyConfig 0.3.1 emette l’evento additivo my-config:context-reset; useMyConfig 0.2.0
+espone hasMyConfigPropOverride per leggere la provenienza della stessa risoluzione
+props, senza duplicare la precedenza. Le API precedenti rimangono compatibili.
 
 ## MyConfig e MySplit 0.3.0
 
@@ -451,3 +446,146 @@ per i fallback Legacy; breakpoint moderno usa la medesima chiave. Vincoli locali
 restano props, nessuna persistenza automatica. Motore/Gate/revisioni/CLI/installer
 MyConfig invariati; attivare il catalogo aggiornato secondo
 [LAYOUT_COMPONENTS_API.md](LAYOUT_COMPONENTS_API.md#mysplit). Non è una migration.
+
+
+## MyGroups — 0.1.0, Unreleased
+
+Gruppi espliciti e prerogative ADMIN/DEVELOPER sono distinti; il default MyConfig
+`groups.developer_inherits_admin=true` non altera le appartenenze. Namespace PHP
+MyVueFramework\Groups; trait HOST facoltativo HasMyGroups, servizio GroupsService,
+Gate e middleware Laravel. `useMyGroups` legge il solo contesto Inertia
+myvueGroups (uuids/isAdmin/isDeveloper), senza store o richieste aggiuntive.
+API complete, adapter, invarianti, enum e collaudo in [GROUPS_API](GROUPS_API.md).
+MyConfigService/ConfigContext 0.2.0 aggiungono soltanto i controlli contestuali e
+transazionali sulle chiavi riservate; gli altri parametri continuano a usare i Gate HOST.
+
+
+## Infrastruttura amministrativa — aggiornamento 2026-12-06
+
+MyUsers, bootstrap guidato e dashboard modulari MyAdmin/MyDeveloper sono implementati
+inizialmente in Unreleased, **Da collaudare**. Contratti, migration separata,
+configurazione HOST, procedure console, transizione LDAP e limiti in
+[ADMINISTRATION_API.md](ADMINISTRATION_API.md). Nessun cambiamento alla beta pubblica
+1.2.0-beta.1 o ad applicativi reali; target stabile 1.2.0. MyGroups rimane l’autorità
+per le prerogative, MyConfig l’unico motore delle configurazioni.
+
+
+### Coesistenza amministrativa LOCAL/LDAP — 2026-12-06
+
+Decisione definitiva implementata: in LDAP sono ammessi anche ADMIN/DEVELOPER
+LOCAL espliciti, compresi i bootstrap. Unico MyLogin con selezione backend trasparente e precedenza delle identità LOCAL,
+nessun fallback automatico o associazione per email. Origini immutabili, funzioni
+LOCAL per origine e revoca delle sessioni dopo perdita delle prerogative.
+Migration incrementale auth_origin da pubblicare/eseguire con consenso distinto;
+attivazione esplicita del nuovo catalogo MyConfig. API e procedura manuale in
+[AUTH_MAIL_API.md](AUTH_MAIL_API.md). Nessuna nuova pubblicazione; nuovi flussi
+Da collaudare su HOST reali. MyRoutes resta il prossimo macro-obiettivo.
+
+## MyInertia — 2026-12-07
+
+[API autonome](INERTIA_API.md): contesto logico computed sulle props native già
+presenti. MyAuth/MyGroups/MyPages leggono questa fonte; MySession, MyConfig e
+MyTheme conservano lo stato operativo nei rispettivi singleton. Nessun nuovo
+polling, storage o bus globale. Un observer condiviso sostituisce le precedenti
+configurazioni duplicate di MyConfig in MyAuth/MyLayout. Nuovi flussi Da collaudare.
+
+## MyAuth/MyLogin — identificativo unico 2026-12-07
+
+MyLogin 1.3.0: un campo, etichetta/placeholder/tipo da auth.login_identifier MyConfig
+(email/username/both, default both); email e both non rimuovono domini. Props/model/eventi
+precedenti conservati. MyAuth continua a inviare il contratto u/p o i campi Fortify
+configurati; createMyAuth.username preferisce username reale/email, mai name.
+Risoluzione, collisioni, origine LOCAL/LDAP e schema opt-in in AUTH_MAIL_API.md.
+
+## MyBusy — nuova integrazione Core
+
+Servizio/composable 0.1.0, API complete in [BUSY_API.md](BUSY_API.md).
+MySession 1.4.0, createMyAuth 0.6.0/login 0.3.0 e MyConfig JS 0.3.0 aggiungono
+coordinamento senza cambiare gli esiti pubblici o i singleton. MyLayout 1.9.0 ospita
+feedback e blocking esplicito; useMyInertia/bridge 0.2.0 preservano coalescenza/history.
+Nessun parametro persistente aggiunto al catalogo MyConfig: tempi iniziali tramite
+init MyBusy. Nessun payload, credenziale o dato operativo nello storage.
+
+## Responsabilità operative condivise — 2026-12-07
+
+MySplit 0.4.0 delega la persistenza esclusivamente a MyDataApp e usa contesti HOST
+esistenti (LAYOUT_COMPONENTS_API.md). Nessun secondo store personale nei consumer.
+MyLayout 1.10.0 usa il protocollo canonico createMyAuth 0.7.0 per logout; il callback
+opzionale onComplete e il risultato booleano di avvio sono descritti in
+AUTH_MAIL_API.md. MyBusy 0.2.0 registra Axios/Inertia prima del mount, poi collega
+il solo renderer nativo pronto (BUSY_API.md). Nessun nuovo singleton o backend.
+
+## Interfacce amministrative — 2026-12-07
+
+MyConfig.vue 0.4.0: ricerca, categorie tradotte, riepilogo prima/dopo e MyQuickHelp; stessi draft, revisioni, capabilities e validazioni. SessionSection 0.2.0 osserva useMySession senza avvio di polling; il comando manuale usa il registro MyBusy esistente.
+
+Dettagli, versioni, verifiche e collaudi residui in ADMINISTRATION_API.md. Nuove interfacce Da collaudare.
+
+## Lifecycle delle preferenze e dei servizi — Unreleased 2026-12-07
+
+**MyDataApp 1.3.1**: firme init/use/get/set/reset/remove/resetOnLogin/resetOnLogout/
+clearUser/key/keys/getContext invariate. Ogni ref condiviso ha un solo watcher
+sincrono in uno scope distaccato posseduto dal singleton, indipendente dai consumer.
+Smontare una pagina non interrompe la persistenza di MySplit/MyQuickHelp. Cambiare
+app/utente riallinea gli stessi ref sotto soppressione delle scritture; nessuna
+scrittura di riallineamento finisce nel namespace precedente. `reset` scrive una
+sola volta anche se il valore è già quello predefinito; `remove` non ricrea la chiave.
+HMR ferma lo scope vecchio e ricrea un watcher per ref preservando schema, contesto
+e riferimenti. Nessun nuovo metodo dispose pubblico, nessun accesso diretto allo
+storage richiesto ai consumer e nessuna modifica alle chiavi già salvate.
+
+**MyConfig catalog 0.4.1**: JavaScript usa il glob eager Vite sullo stesso insieme
+`Config/Definitions/*.json` letto da PHP; Pages e Inertia sono inclusi automaticamente.
+I JSON rimangono l’unica fonte dei parametri: nessun nuovo catalogo, default o token.
+Le definizioni e il fingerprint backend non sono cambiati: nessuna attivazione del
+catalogo o migration aggiuntiva dovuta a questa correzione. Il codice sorgente usa
+la trasformazione Vite già richiesta dalle applicazioni documentate; un browser
+senza bundler non esegue direttamente import.meta.glob.
+
+**MySession 1.4.1 / useMySession 1.1.1**: polling, eventi, errori, refresh e logout
+storici invariati. HMR ferma timer/listener e invalida letture precedenti; lo
+smontaggio di un semplice osservatore non ferma il singleton. Configurare un solo
+owner: MyLayout con manageSession=true oppure MySessionProvider standalone; dentro
+MyLayout usare observeOnly e autoStart=false. Il provider non diventa un secondo
+singleton: start conserva la sostituzione del timer esistente. Composizioni con
+più owner configuranti restano sconsigliate; l’unificazione del logout Axios
+storico con il protocollo Inertia/MyAuth richiede una decisione dedicata.
+
+**MyAlert JS 1.1.1** (`Alert/MyAlert.js`, default export): show(payload), close(id),
+clear(), alert/good/error/info/warning(payload) conservano firme e ID restituiti.
+Payload: stringa oppure {title,message,timeout,closable}; default timeout/closable
+da MyConfig. Montare MyAlertContainer, già incluso da MyLayout. Close e clear
+cancellano i timer associati; HMR conserva ID e scadenze residue senza timer doppi.
+Nessun dato viene persistito. Il feedback di operazione resta compito di MyBusy.
+
+**MyLog 1.1.0** (`Log/MyLog.js`, default export), approfondimento completato senza
+modifica funzionale: configure(level='off') restituisce il servizio; level() legge
+la soglia; isEnabled(level) è booleano. Metodi debug/message/info/notice/warning/
+error/critical/alert/emergency inoltrano alla console solo sopra soglia. Livelli
+non validi disabilitano; message e info condividono soglia 20. Non offre storage,
+trasporto remoto, sanitizzazione o cattura automatica degli errori. Il chiamante
+deve omettere segreti; non usare un logger come registro MyBusy o audit backend.
+Nessun consumer statico osservato non significa API inutilizzata negli HOST.
+
+## MyConfig — client HTTP amministrativo, 2026-12-08
+
+`resources/js/Config/MyConfig.js` **0.3.2** e `MyConfig.vue` **0.4.1** correggono
+il caricamento delle sezioni amministrative in HOST che importano Axios come
+modulo senza assegnarlo a window.axios. Il client è risolto, nell’ordine, da:
+
+1. `configure({httpClient})` esplicito dell’HOST;
+2. `globalThis.axios` per le integrazioni preesistenti;
+3. modulo Axios importato dal Package, già dipendenza opzionale dichiarata di config.
+
+Il client scelto deve esporre `create`. Un client HOST fornito ma incompatibile
+produce `http-client-required`: non viene ignorato per sostituirne implicitamente
+le protezioni. L’assenza del globale non è più un errore in un’applicazione ESM.
+Gli errori client incompatibile e risposta HTTP non conforme hanno messaggi distinti.
+
+La correzione riguarda tutte le sezioni MyConfig, comprese configurazione generale,
+autenticazione/LDAP e Tema. Non modifica filtri categorie (`Theme` resta
+l’identificativo tecnico; `Tema` l’etichetta), catalogo/attivazione, Gate,
+If-Match/revisioni, transazioni, CSRF, timeout, serializzazione o retry.
+Le letture pubbliche continuano a usare fetch; il valore generale e la preferenza
+personale restano distinti. Non richiede reset, migration o riattivazione del
+catalogo quando quest’ultimo risulta già ready.

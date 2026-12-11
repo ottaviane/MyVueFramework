@@ -1,3 +1,4 @@
+<!-- Generato da documentation/Wiki/manual/LEGACY_INSTALLER_API.md; modificare la fonte, poi build-guide.py. -->
 # LEGACY — analisi e migrazione operativa
 
 Aggiornamento: 2026-12-06. Prima beta **1.2.0-beta.1**, stabile **1.2.0**.

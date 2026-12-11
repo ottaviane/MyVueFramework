@@ -1,0 +1,4063 @@
+{
+  "schema_version": 1,
+  "authority": "generated-from-vue-source",
+  "components": {
+    "resources/js/MyTest.vue": {
+      "path": "resources/js/MyTest.vue",
+      "name": "MyTest",
+      "version": "0.1.0",
+      "props": [],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Administration/AdminPrivileges.vue": {
+      "path": "resources/js/Administration/AdminPrivileges.vue",
+      "name": "AdminPrivileges",
+      "version": "0.2.0",
+      "props": [
+        {
+          "name": "endpoints",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Administration/BootstrapSection.vue": {
+      "path": "resources/js/Administration/BootstrapSection.vue",
+      "name": "BootstrapSection",
+      "version": "0.3.0",
+      "props": [
+        {
+          "name": "endpoints",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Administration/MyAdministration.vue": {
+      "path": "resources/js/Administration/MyAdministration.vue",
+      "name": "MyAdministration",
+      "version": "0.7.0",
+      "props": [
+        {
+          "name": "context",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "sectionLoaders",
+          "type": "Object",
+          "default": "() => ({})",
+          "required": false
+        },
+        {
+          "name": "withLayout",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Administration/SessionSection.vue": {
+      "path": "resources/js/Administration/SessionSection.vue",
+      "name": "SessionSection",
+      "version": "0.2.0",
+      "props": [],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Alert/MyAlert.vue": {
+      "path": "resources/js/Alert/MyAlert.vue",
+      "name": "MyAlert",
+      "version": "1.2.2",
+      "props": [
+        {
+          "name": "type",
+          "type": "String",
+          "default": "'alert'",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "message",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "closable",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        }
+      ],
+      "events": [
+        "close"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Alert/MyAlertContainer.vue": {
+      "path": "resources/js/Alert/MyAlertContainer.vue",
+      "name": "MyAlertContainer",
+      "version": "1.0.1",
+      "props": [],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/ApplicationDesign/ApplicationDesign.vue": {
+      "path": "resources/js/ApplicationDesign/ApplicationDesign.vue",
+      "name": "ApplicationDesign",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "endpoints",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "httpClient",
+          "type": "[Object,Function]",
+          "default": "null",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Auth/MyAuthPage.vue": {
+      "path": "resources/js/Auth/MyAuthPage.vue",
+      "name": "MyAuthPage",
+      "version": "0.3.0",
+      "props": [
+        {
+          "name": "httpClient",
+          "type": "[Object, Function]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "authScreen",
+          "type": "String",
+          "default": "'login'",
+          "required": false
+        },
+        {
+          "name": "myvueAuth",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "passwordResetToken",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "email",
+          "type": "String",
+          "default": "''",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Auth/MyLogin.vue": {
+      "path": "resources/js/Auth/MyLogin.vue",
+      "name": "MyLogin",
+      "version": "1.4.1",
+      "props": [
+        {
+          "name": "capabilities",
+          "type": "Object",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "appName",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "appSubName",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "logging",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "usernamePlaceholder",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "passwordPlaceholder",
+          "type": "String",
+          "default": "'*******'",
+          "required": false
+        },
+        {
+          "name": "cleanUsernameDomain",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        }
+      ],
+      "events": [
+        "submit"
+      ],
+      "models": [
+        "username",
+        "remember",
+        "password"
+      ],
+      "methods": [],
+      "slots": [
+        "logo",
+        "footer"
+      ]
+    },
+    "resources/js/Config/MyConfig.vue": {
+      "path": "resources/js/Config/MyConfig.vue",
+      "name": "MyConfig",
+      "version": "0.4.1",
+      "props": [
+        {
+          "name": "mailEndpoints",
+          "type": "Object",
+          "default": "() => ({})",
+          "required": false
+        },
+        {
+          "name": "editors",
+          "type": "Object",
+          "default": "() => ({})",
+          "required": false
+        },
+        {
+          "name": "endpoints",
+          "type": "Object",
+          "default": "() => ({})",
+          "required": false
+        },
+        {
+          "name": "httpClient",
+          "type": "[Object, Function]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "categories",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "initialCategory",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "readonly",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        }
+      ],
+      "events": [
+        "loaded",
+        "saved",
+        "reset",
+        "error",
+        "conflict"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "header",
+        "footer"
+      ]
+    },
+    "resources/js/Demo/DemoPlayground.vue": {
+      "path": "resources/js/Demo/DemoPlayground.vue",
+      "name": "DemoPlayground",
+      "version": "0.3.1",
+      "props": [
+        {
+          "name": "mobileLayout",
+          "type": "String",
+          "default": "'tabs'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "controls",
+        "default",
+        "recent-events",
+        "variants"
+      ]
+    },
+    "resources/js/DocumentViewer/MyDocumentViewer.vue": {
+      "path": "resources/js/DocumentViewer/MyDocumentViewer.vue",
+      "name": "MyDocumentViewer",
+      "version": "1.0.1",
+      "props": [],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/DocumentViewer/MyDocumentViewerContainer.vue": {
+      "path": "resources/js/DocumentViewer/MyDocumentViewerContainer.vue",
+      "name": "MyDocumentViewerContainer",
+      "version": "1.0.0",
+      "props": [],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/DragDrop/MyDnD.vue": {
+      "path": "resources/js/DragDrop/MyDnD.vue",
+      "name": "MyDnD",
+      "version": "2.4.0",
+      "props": [
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "accept",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "multiple",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "dropMode",
+          "type": "String",
+          "default": "'files'",
+          "required": false
+        },
+        {
+          "name": "acceptDragTypes",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "validateDragData",
+          "type": "Function",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "maxSizeMb",
+          "type": "[Number, null]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "preventDefault",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "stopPropagation",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "dropEffect",
+          "type": "String",
+          "default": "'copy'",
+          "required": false
+        },
+        {
+          "name": "draggable",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "dragData",
+          "type": "[String, Number, Object, Array, Boolean, null]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "dragType",
+          "type": "String",
+          "default": "'text/plain'",
+          "required": false
+        },
+        {
+          "name": "effectAllowed",
+          "type": "String",
+          "default": "'copyMove'",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "success",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "useDefaultClasses",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        }
+      ],
+      "events": [
+        "drag-enter",
+        "drag-over",
+        "dragged",
+        "drag-leave",
+        "dropped",
+        "rejected",
+        "drag-start",
+        "drag-end"
+      ],
+      "models": [],
+      "methods": [
+        "selectFiles"
+      ],
+      "slots": [
+        "default"
+      ]
+    },
+    "resources/js/File/MyFileDropField.vue": {
+      "path": "resources/js/File/MyFileDropField.vue",
+      "name": "MyFileDropField",
+      "version": "1.1.0",
+      "props": [
+        {
+          "name": "title",
+          "type": "String",
+          "default": "'Carica file'",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "default": "'Trascina qui il file oppure selezionalo.'",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "String",
+          "default": "'Nessun file selezionato'",
+          "required": false
+        },
+        {
+          "name": "existingLabel",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "accept",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "multiple",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "maxSizeMb",
+          "type": "[Number, null]",
+          "default": "20",
+          "required": false
+        },
+        {
+          "name": "editable",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "success",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        }
+      ],
+      "events": [
+        "dropped",
+        "rejected",
+        "error"
+      ],
+      "models": [
+        "modelValue"
+      ],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/File/MyFilePicker.vue": {
+      "path": "resources/js/File/MyFilePicker.vue",
+      "name": "MyFilePicker",
+      "version": "1.0.0",
+      "props": [
+        {
+          "name": "enabled",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "visible",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "icon_visible",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "caption",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "'Seleziona file'",
+          "required": false
+        },
+        {
+          "name": "mime",
+          "type": "[String, Array]",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "multiple",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "error_message",
+          "type": "String",
+          "default": "'File non valido.'",
+          "required": false
+        },
+        {
+          "name": "success_message",
+          "type": "String",
+          "default": "'File selezionato correttamente.'",
+          "required": false
+        },
+        {
+          "name": "disabled_message",
+          "type": "String",
+          "default": "'Selezione file disabilitata.'",
+          "required": false
+        }
+      ],
+      "events": [
+        "file_selected",
+        "success",
+        "error"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/File/MyFileUploader.vue": {
+      "path": "resources/js/File/MyFileUploader.vue",
+      "name": "MyFileUploader",
+      "version": "1.2.0",
+      "props": [
+        {
+          "name": "url",
+          "type": "String",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "field_name",
+          "type": "String",
+          "default": "'file'",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "visible",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "icon_visible",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "caption",
+          "type": "String",
+          "default": "'Carica file'",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "'Carica file'",
+          "required": false
+        },
+        {
+          "name": "mime",
+          "type": "[String, Array]",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "multiple",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "extra_data",
+          "type": "Object",
+          "default": "() => ({})",
+          "required": false
+        },
+        {
+          "name": "headers",
+          "type": "Object",
+          "default": "() => ({})",
+          "required": false
+        },
+        {
+          "name": "error_message",
+          "type": "String",
+          "default": "'Errore durante il caricamento del file.'",
+          "required": false
+        },
+        {
+          "name": "success_message",
+          "type": "String",
+          "default": "'File caricato correttamente.'",
+          "required": false
+        },
+        {
+          "name": "show_progress",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        }
+      ],
+      "events": [
+        "file_selected",
+        "uploading",
+        "uploaded",
+        "success",
+        "error"
+      ],
+      "models": [],
+      "methods": [
+        "uploadFiles",
+        "loading",
+        "progress"
+      ],
+      "slots": []
+    },
+    "resources/js/Form/MyForm.vue": {
+      "path": "resources/js/Form/MyForm.vue",
+      "name": "MyForm",
+      "version": "1.1.0",
+      "props": [
+        {
+          "name": "busyScope",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "busyAction",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "subtitle",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "saving",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "saveText",
+          "type": "String",
+          "default": "'Salva'",
+          "required": false
+        },
+        {
+          "name": "cancelText",
+          "type": "String",
+          "default": "'Annulla'",
+          "required": false
+        },
+        {
+          "name": "showFooter",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "showCancel",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "showSave",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        }
+      ],
+      "events": [
+        "save",
+        "cancel",
+        "submit"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "header",
+        "default",
+        "footer"
+      ]
+    },
+    "resources/js/Form/MyModalForm.vue": {
+      "path": "resources/js/Form/MyModalForm.vue",
+      "name": "MyModalForm",
+      "version": "1.0.0",
+      "props": [
+        {
+          "name": "title",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "subtitle",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "saving",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "saveText",
+          "type": "String",
+          "default": "'Salva'",
+          "required": false
+        },
+        {
+          "name": "cancelText",
+          "type": "String",
+          "default": "'Annulla'",
+          "required": false
+        },
+        {
+          "name": "persistent",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "maxWidth",
+          "type": "String",
+          "default": "'max-w-2xl'",
+          "required": false
+        }
+      ],
+      "events": [
+        "save",
+        "cancel",
+        "close",
+        "submit"
+      ],
+      "models": [
+        "modelValue"
+      ],
+      "methods": [],
+      "slots": [
+        "header",
+        "default",
+        "footer"
+      ]
+    },
+    "resources/js/Groups/MyGroups.vue": {
+      "path": "resources/js/Groups/MyGroups.vue",
+      "name": "MyGroups",
+      "version": "0.7.1",
+      "props": [
+        {
+          "name": "endpoints",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "httpClient",
+          "type": "[Object,Function]",
+          "default": "null",
+          "required": false
+        }
+      ],
+      "events": [
+        "loaded",
+        "changed",
+        "error"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/HeroIcons/HeroIcon.vue": {
+      "path": "resources/js/HeroIcons/HeroIcon.vue",
+      "name": "HeroIcon",
+      "version": "1.0.0",
+      "props": [
+        {
+          "name": "name",
+          "type": "String",
+          "default": "—",
+          "required": true
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Icon/MyIcon.vue": {
+      "path": "resources/js/Icon/MyIcon.vue",
+      "name": "MyIcon",
+      "version": "1.0.0",
+      "props": [
+        {
+          "name": "name",
+          "type": "String",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "[String, Number]",
+          "default": "16",
+          "required": false
+        },
+        {
+          "name": "strokeWidth",
+          "type": "[String, Number]",
+          "default": "2",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Icons/CheckIcon.vue": {
+      "path": "resources/js/Icons/CheckIcon.vue",
+      "name": "CheckIcon",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "class",
+          "type": "String",
+          "default": "'h-5 w-5'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Icons/CloseIcon.vue": {
+      "path": "resources/js/Icons/CloseIcon.vue",
+      "name": "CloseIcon",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "class",
+          "type": "String",
+          "default": "'h-5 w-5'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Icons/DownloadIcon.vue": {
+      "path": "resources/js/Icons/DownloadIcon.vue",
+      "name": "DownloadIcon",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "class",
+          "type": "String",
+          "default": "'h-5 w-5'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Icons/EyeIcon.vue": {
+      "path": "resources/js/Icons/EyeIcon.vue",
+      "name": "EyeIcon",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "class",
+          "type": "String",
+          "default": "'h-5 w-5'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Icons/PencilIcon.vue": {
+      "path": "resources/js/Icons/PencilIcon.vue",
+      "name": "PencilIcon",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "class",
+          "type": "String",
+          "default": "'h-5 w-5'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Icons/TrashIcon.vue": {
+      "path": "resources/js/Icons/TrashIcon.vue",
+      "name": "TrashIcon",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "class",
+          "type": "String",
+          "default": "'h-5 w-5'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Icons/UploadIcon.vue": {
+      "path": "resources/js/Icons/UploadIcon.vue",
+      "name": "UploadIcon",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "class",
+          "type": "String",
+          "default": "'h-5 w-5'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Inertia/MyInertiaInspector.vue": {
+      "path": "resources/js/Inertia/MyInertiaInspector.vue",
+      "name": "MyInertiaInspector",
+      "version": "0.2.0",
+      "props": [
+        {
+          "name": "endpoints",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Input/MySmartSelect.vue": {
+      "path": "resources/js/Input/MySmartSelect.vue",
+      "name": "MySmartSelect",
+      "version": "1.3.0",
+      "props": [
+        {
+          "name": "options",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "valueKey",
+          "type": "String",
+          "default": "'id'",
+          "required": false
+        },
+        {
+          "name": "labelKey",
+          "type": "String",
+          "default": "'label'",
+          "required": false
+        },
+        {
+          "name": "searchKeys",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "String",
+          "default": "'Seleziona...'",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "readonly",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "clearable",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "maxResults",
+          "type": "Number",
+          "default": "30",
+          "required": false
+        },
+        {
+          "name": "minSearchLength",
+          "type": "Number",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "searchMode",
+          "type": "String",
+          "default": "'smart'",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "[String, Array]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "creatable",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "createTransform",
+          "type": "Function",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "createLabel",
+          "type": "[String, Function]",
+          "default": "'Usa \"{value}\" come nuovo valore'",
+          "required": false
+        },
+        {
+          "name": "showSelectedInfo",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "flat",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "autofocus",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        }
+      ],
+      "events": [
+        "selected",
+        "created",
+        "cleared",
+        "opened",
+        "closed",
+        "search"
+      ],
+      "models": [
+        "modelValue"
+      ],
+      "methods": [
+        "focus",
+        "open",
+        "close"
+      ],
+      "slots": [
+        "default",
+        "create",
+        "empty",
+        "footer",
+        "selected"
+      ]
+    },
+    "resources/js/Label/MyLabel.vue": {
+      "path": "resources/js/Label/MyLabel.vue",
+      "name": "MyLabel",
+      "version": "1.2.3",
+      "props": [
+        {
+          "name": "copyable",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "copy_able",
+          "type": "Boolean",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "copyText",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "successMessage",
+          "type": "String",
+          "default": "'Copied'",
+          "required": false
+        },
+        {
+          "name": "errorMessage",
+          "type": "String",
+          "default": "'Error: not copied'",
+          "required": false
+        }
+      ],
+      "events": [
+        "copied",
+        "copy-error"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "default"
+      ]
+    },
+    "resources/js/Layout/ApplicationLogo.vue": {
+      "path": "resources/js/Layout/ApplicationLogo.vue",
+      "name": "ApplicationLogo",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "src",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "alt",
+          "type": "String",
+          "default": "'MyVueFramework'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "default"
+      ]
+    },
+    "resources/js/Layout/Dropdown.vue": {
+      "path": "resources/js/Layout/Dropdown.vue",
+      "name": "Dropdown",
+      "version": "0.3.0",
+      "props": [
+        {
+          "name": "align",
+          "type": "String",
+          "default": "'right'",
+          "required": false
+        },
+        {
+          "name": "width",
+          "type": "String",
+          "default": "'48'",
+          "required": false
+        },
+        {
+          "name": "contentClasses",
+          "type": "[String, Array, Object]",
+          "default": "'py-1 bg-my-surface text-my-text'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "trigger",
+        "content"
+      ]
+    },
+    "resources/js/Layout/DropdownLink.vue": {
+      "path": "resources/js/Layout/DropdownLink.vue",
+      "name": "DropdownLink",
+      "version": "0.2.1",
+      "props": [
+        {
+          "name": "as",
+          "type": "String",
+          "default": "'a'",
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "String",
+          "default": "null",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "default"
+      ]
+    },
+    "resources/js/Layout/MyLayout.vue": {
+      "path": "resources/js/Layout/MyLayout.vue",
+      "name": "MyLayout",
+      "version": "1.10.1",
+      "props": [
+        {
+          "name": "appName",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "homeRoute",
+          "type": "String",
+          "default": "'home'",
+          "required": false
+        },
+        {
+          "name": "loginRoute",
+          "type": "String",
+          "default": "'login'",
+          "required": false
+        },
+        {
+          "name": "logoutRoute",
+          "type": "String",
+          "default": "'logout'",
+          "required": false
+        },
+        {
+          "name": "profileRoute",
+          "type": "String",
+          "default": "'profile.edit'",
+          "required": false
+        },
+        {
+          "name": "sessionRoute",
+          "type": "String",
+          "default": "'api.user-activity.show'",
+          "required": false
+        },
+        {
+          "name": "manageSession",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "sessionInterval",
+          "type": "Number",
+          "default": "10000",
+          "required": false
+        },
+        {
+          "name": "debug",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "fixedLayout",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "showAdmin",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "showSessionTimeout",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "resetDataOnLogout",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "AppLogo",
+          "type": "Object",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "dropdownComponent",
+          "type": "[Object, Function]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "dropdownLinkComponent",
+          "type": "[Object, Function]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "routeResolver",
+          "type": "Function",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "appLogo",
+          "type": "Object",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "backgroundImage",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "backgroundOverlay",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "menu",
+          "type": "[String, Array]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "sidebarMenu",
+          "type": "[String, Array]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "userMenu",
+          "type": "[String, Array]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "vociDiMenu",
+          "type": "Array",
+          "default": "() => [ { route_name: 'home', active_when: ['dashboard', 'home'], label: 'Home', visible: true, }, { route_href: '/help', active_when: ['help'], label: 'Guida', visible: true, }, { route_name: 'about', active_when: ['about'], label: 'About', visible: true, }, ]",
+          "required": false
+        }
+      ],
+      "events": [
+        "before-login",
+        "login-success",
+        "login-error",
+        "before-logout",
+        "logout-success",
+        "logout-error",
+        "logout",
+        "session-expired",
+        "session-checked",
+        "change"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "logo",
+        "topbar-right",
+        "user-menu-before",
+        "user-menu-after",
+        "mobile-user-menu-before",
+        "mobile-user-menu-after",
+        "header",
+        "default"
+      ]
+    },
+    "resources/js/Layout/NavLink.vue": {
+      "path": "resources/js/Layout/NavLink.vue",
+      "name": "NavLink",
+      "version": "0.2.2",
+      "props": [
+        {
+          "name": "href",
+          "type": "String",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "active",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "badge",
+          "type": "Number",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "badgeColor",
+          "type": "String",
+          "default": "'bg-my-danger'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "default"
+      ]
+    },
+    "resources/js/Layout/ResponsiveNavLink.vue": {
+      "path": "resources/js/Layout/ResponsiveNavLink.vue",
+      "name": "ResponsiveNavLink",
+      "version": "0.3.0",
+      "props": [
+        {
+          "name": "as",
+          "type": "String",
+          "default": "'a'",
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "active",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "badge",
+          "type": "Number",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "badgeColor",
+          "type": "String",
+          "default": "'bg-my-danger'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "default"
+      ]
+    },
+    "resources/js/Mail/MyMail.vue": {
+      "path": "resources/js/Mail/MyMail.vue",
+      "name": "MyMail",
+      "version": "0.2.0",
+      "props": [
+        {
+          "name": "endpoints",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "httpClient",
+          "type": "[Object, Function]",
+          "default": "null",
+          "required": false
+        }
+      ],
+      "events": [
+        "checked",
+        "sent",
+        "error"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Modal/MyModal.vue": {
+      "path": "resources/js/Modal/MyModal.vue",
+      "name": "MyModal",
+      "version": "1.3.4",
+      "props": [
+        {
+          "name": "type",
+          "type": "String",
+          "default": "'default'",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "message",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "links",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "confirmText",
+          "type": "String",
+          "default": "'Conferma'",
+          "required": false
+        },
+        {
+          "name": "cancelText",
+          "type": "String",
+          "default": "'Annulla'",
+          "required": false
+        },
+        {
+          "name": "showCancel",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "showConfirm",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "closable",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "persistent",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "viewFull",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        }
+      ],
+      "events": [
+        "confirm",
+        "cancel",
+        "close",
+        "select"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "default",
+        "body"
+      ]
+    },
+    "resources/js/Modal/MyModalContainer.vue": {
+      "path": "resources/js/Modal/MyModalContainer.vue",
+      "name": "MyModalContainer",
+      "version": "1.2.2",
+      "props": [],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Navigation/MenuBranch.vue": {
+      "path": "resources/js/Navigation/MenuBranch.vue",
+      "name": "MenuBranch",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "item",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "dismiss",
+          "type": "Number",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "depth",
+          "type": "Number",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "orientation",
+          "type": "String",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "navigate"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Navigation/MyMenu.vue": {
+      "path": "resources/js/Navigation/MyMenu.vue",
+      "name": "MyMenu",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "menu",
+          "type": "[String, Array]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "Array",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "resolvedItems",
+          "type": "Array",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "context",
+          "type": "Object",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "orientation",
+          "type": "String",
+          "default": "'vertical'",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "String",
+          "default": "'Navigazione'",
+          "required": false
+        }
+      ],
+      "events": [
+        "navigate"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Navigation/MyPages.vue": {
+      "path": "resources/js/Navigation/MyPages.vue",
+      "name": "MyPages",
+      "version": "2.1.1",
+      "props": [
+        {
+          "name": "pages",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "active",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "String",
+          "default": "'Navigazione tra pagine'",
+          "required": false
+        },
+        {
+          "name": "scrollActiveIntoView",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        }
+      ],
+      "events": [
+        "navigate"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Pdf/MyPdfConfigurator.vue": {
+      "path": "resources/js/Pdf/MyPdfConfigurator.vue",
+      "name": "MyPdfConfigurator",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "catalog",
+          "type": "Object",
+          "default": "()=>defaults",
+          "required": false
+        },
+        {
+          "name": "profiles",
+          "type": "Array",
+          "default": "()=>[]",
+          "required": false
+        },
+        {
+          "name": "initialProfile",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "initialOverrides",
+          "type": "Object",
+          "default": "()=>({})",
+          "required": false
+        },
+        {
+          "name": "generatePreview",
+          "type": "Function",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "downloadArtifact",
+          "type": "Function",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "profileAdapter",
+          "type": "Object",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "saveAsDefault",
+          "type": "Function",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "logos",
+          "type": "Array",
+          "default": "()=>[]",
+          "required": false
+        },
+        {
+          "name": "preferencesKey",
+          "type": "String",
+          "default": "'pdf.configurator'",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "'Configura il PDF'",
+          "required": false
+        }
+      ],
+      "events": [
+        "generated",
+        "error",
+        "profile-saved",
+        "change"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "preview-notes"
+      ]
+    },
+    "resources/js/Pdf/MyPdfDropViewer.vue": {
+      "path": "resources/js/Pdf/MyPdfDropViewer.vue",
+      "name": "MyPdfDropViewer",
+      "version": "1.1.0",
+      "props": [
+        {
+          "name": "src",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "'Documento PDF'",
+          "required": false
+        },
+        {
+          "name": "subtitle",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "String",
+          "default": "'620px'",
+          "required": false
+        },
+        {
+          "name": "emptyText",
+          "type": "String",
+          "default": "'Nessun PDF caricato.'",
+          "required": false
+        },
+        {
+          "name": "dropTitle",
+          "type": "String",
+          "default": "'Trascina qui il PDF'",
+          "required": false
+        },
+        {
+          "name": "dropDescription",
+          "type": "String",
+          "default": "'Ammesso solo PDF.'",
+          "required": false
+        },
+        {
+          "name": "replaceText",
+          "type": "String",
+          "default": "'Sostituisci PDF'",
+          "required": false
+        },
+        {
+          "name": "cancelReplaceText",
+          "type": "String",
+          "default": "'Annulla sostituzione'",
+          "required": false
+        },
+        {
+          "name": "accept",
+          "type": "Array",
+          "default": "() => ['application/pdf', '.pdf']",
+          "required": false
+        },
+        {
+          "name": "maxSizeMb",
+          "type": "[Number, null]",
+          "default": "20",
+          "required": false
+        },
+        {
+          "name": "editable",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "success",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        }
+      ],
+      "events": [
+        "dropped",
+        "rejected",
+        "error",
+        "replace-start",
+        "replace-cancel"
+      ],
+      "models": [
+        "modelValue"
+      ],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Pdf/MyPdfViewer.vue": {
+      "path": "resources/js/Pdf/MyPdfViewer.vue",
+      "name": "MyPdfViewer",
+      "version": "1.1.0",
+      "props": [
+        {
+          "name": "src",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "'Documento PDF'",
+          "required": false
+        },
+        {
+          "name": "subtitle",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "String",
+          "default": "'420px'",
+          "required": false
+        },
+        {
+          "name": "emptyText",
+          "type": "String",
+          "default": "'PDF non disponibile'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Routes/MyRoutes.vue": {
+      "path": "resources/js/Routes/MyRoutes.vue",
+      "name": "MyRoutes",
+      "version": "0.3.0",
+      "props": [
+        {
+          "name": "endpoints",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Routes/RouteTree.vue": {
+      "path": "resources/js/Routes/RouteTree.vue",
+      "name": "RouteTree",
+      "version": "0.2.1",
+      "props": [
+        {
+          "name": "nodes",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "selected",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "nodeTitle",
+          "type": "Function",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "collapsible",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "select",
+        "drop",
+        "context"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Session/MySessionIndicator.vue": {
+      "path": "resources/js/Session/MySessionIndicator.vue",
+      "name": "MySessionIndicator",
+      "version": "1.2.1",
+      "props": [
+        {
+          "name": "interval",
+          "type": "Number",
+          "default": "30000",
+          "required": false
+        },
+        {
+          "name": "warningBelow",
+          "type": "Number",
+          "default": "300",
+          "required": false
+        },
+        {
+          "name": "statusUrl",
+          "type": "String",
+          "default": "'/my-session/status'",
+          "required": false
+        },
+        {
+          "name": "logoutUrl",
+          "type": "String",
+          "default": "'/logout'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Session/MySessionProvider.vue": {
+      "path": "resources/js/Session/MySessionProvider.vue",
+      "name": "MySessionProvider",
+      "version": "1.1.0",
+      "props": [
+        {
+          "name": "statusUrl",
+          "type": "String",
+          "default": "'/api/user-activity'",
+          "required": false
+        },
+        {
+          "name": "logoutUrl",
+          "type": "String",
+          "default": "'/logout'",
+          "required": false
+        },
+        {
+          "name": "interval",
+          "type": "Number",
+          "default": "30000",
+          "required": false
+        },
+        {
+          "name": "warningBelow",
+          "type": "Number",
+          "default": "300",
+          "required": false
+        },
+        {
+          "name": "autoStart",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "stopOnUnmount",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "redirectOnExpired",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "expiredRedirectUrl",
+          "type": "String",
+          "default": "'/'",
+          "required": false
+        }
+      ],
+      "events": [
+        "updated",
+        "warning",
+        "expired",
+        "beforeLogout"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "default"
+      ]
+    },
+    "resources/js/Table/MyTable.vue": {
+      "path": "resources/js/Table/MyTable.vue",
+      "name": "MyTable",
+      "version": "1.3.0",
+      "props": [
+        {
+          "name": "rows",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "columns",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "search",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "rowKey",
+          "type": "[String, Function]",
+          "default": "'id'",
+          "required": false
+        },
+        {
+          "name": "emptyText",
+          "type": "String",
+          "default": "'Nessun dato disponibile.'",
+          "required": false
+        },
+        {
+          "name": "headerFixed",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "maxHeight",
+          "type": "[String, Number]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "filterFn",
+          "type": "Function",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "rowClass",
+          "type": "Function",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "excelLike",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        }
+      ],
+      "events": [
+        "row-click",
+        "row-dblclick",
+        "filtered-count",
+        "processed-rows"
+      ],
+      "models": [
+        "sortKey",
+        "sortDirection",
+        "filters"
+      ],
+      "methods": [],
+      "slots": [
+        "default",
+        "append-row"
+      ]
+    },
+    "resources/js/Theme/MyThemeSelector.vue": {
+      "path": "resources/js/Theme/MyThemeSelector.vue",
+      "name": "MyThemeSelector",
+      "version": "0.2.0",
+      "props": [
+        {
+          "name": "definition",
+          "type": "Object",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "modelValue",
+          "type": "String",
+          "default": "'classic'",
+          "required": false
+        },
+        {
+          "name": "savedValue",
+          "type": "String",
+          "default": "'classic'",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "String",
+          "default": "'classic'",
+          "required": false
+        },
+        {
+          "name": "readonly",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "busy",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "String",
+          "default": "'standalone'",
+          "required": false
+        },
+        {
+          "name": "purpose",
+          "type": "String",
+          "default": "'general'",
+          "required": false
+        },
+        {
+          "name": "endpoints",
+          "type": "Object",
+          "default": "() => ({})",
+          "required": false
+        },
+        {
+          "name": "httpClient",
+          "type": "[Object, Function]",
+          "default": "null",
+          "required": false
+        }
+      ],
+      "events": [
+        "update:modelValue",
+        "reset",
+        "apply",
+        "cancel",
+        "saved",
+        "error",
+        "conflict"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/UI/MyBadge.vue": {
+      "path": "resources/js/UI/MyBadge.vue",
+      "name": "MyBadge",
+      "version": "1.2.3",
+      "props": [
+        {
+          "name": "color",
+          "type": "String",
+          "default": "'secondary'",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "String",
+          "default": "'md'",
+          "required": false
+        },
+        {
+          "name": "rounded",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "default"
+      ]
+    },
+    "resources/js/UI/MyButton.vue": {
+      "path": "resources/js/UI/MyButton.vue",
+      "name": "MyButton",
+      "version": "1.4.0",
+      "props": [
+        {
+          "name": "type",
+          "type": "String",
+          "default": "'button'",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "String",
+          "default": "'secondary'",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "String",
+          "default": "'md'",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "[String, Object, Function]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "iconRight",
+          "type": "[String, Object, Function]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "busyScope",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "busyAction",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "busyText",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "block",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "null",
+          "required": false
+        }
+      ],
+      "events": [
+        "click"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "default"
+      ]
+    },
+    "resources/js/UI/MyCard.vue": {
+      "path": "resources/js/UI/MyCard.vue",
+      "name": "MyCard",
+      "version": "0.3.3",
+      "props": [
+        {
+          "name": "clickable",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "selected",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "padding",
+          "type": "String",
+          "default": "'md'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "default"
+      ]
+    },
+    "resources/js/UI/MyContextMenu.vue": {
+      "path": "resources/js/UI/MyContextMenu.vue",
+      "name": "MyContextMenu",
+      "version": "0.2.2",
+      "props": [
+        {
+          "name": "open",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "position",
+          "type": "Object",
+          "default": "() => ({ x: 0, y: 0 })",
+          "required": false
+        },
+        {
+          "name": "actions",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "String",
+          "default": "'Azioni disponibili'",
+          "required": false
+        }
+      ],
+      "events": [
+        "action",
+        "close"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/UI/MyInput.vue": {
+      "path": "resources/js/UI/MyInput.vue",
+      "name": "MyInput",
+      "version": "1.3.0",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "[String, Number]",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "default": "'text'",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "autocomplete",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "readonly",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "autofocus",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "help",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "String",
+          "default": "'md'",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "[Object, Function]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "iconRight",
+          "type": "[Object, Function]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "clearable",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        }
+      ],
+      "events": [
+        "update:modelValue",
+        "input",
+        "change",
+        "focus",
+        "blur",
+        "clear"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/UI/MyInputAutocomplete.vue": {
+      "path": "resources/js/UI/MyInputAutocomplete.vue",
+      "name": "MyInputAutocomplete",
+      "version": "1.0.0",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "strict",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "clearable",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "autofocus",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "emptyText",
+          "type": "String",
+          "default": "'Nessun elemento trovato'",
+          "required": false
+        }
+      ],
+      "events": [
+        "update:modelValue",
+        "select",
+        "change",
+        "focus",
+        "blur"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/UI/MyPanel.vue": {
+      "path": "resources/js/UI/MyPanel.vue",
+      "name": "MyPanel",
+      "version": "1.2.2",
+      "props": [
+        {
+          "name": "title",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "subtitle",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "padding",
+          "type": "String",
+          "default": "'md'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "header",
+        "default",
+        "footer"
+      ]
+    },
+    "resources/js/UI/MyQuickHelp.vue": {
+      "path": "resources/js/UI/MyQuickHelp.vue",
+      "name": "MyQuickHelp",
+      "version": "0.3.0",
+      "props": [
+        {
+          "name": "instanceId",
+          "type": "String",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "actions",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "context",
+          "type": "Object",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "'Comandi rapidi'",
+          "required": false
+        },
+        {
+          "name": "visible",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "persistent",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "maxSuggestions",
+          "type": "Number",
+          "default": "5",
+          "required": false
+        }
+      ],
+      "events": [
+        "toggled",
+        "persistence-error"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/UI/MySplit.vue": {
+      "path": "resources/js/UI/MySplit.vue",
+      "name": "MySplit",
+      "version": "0.4.1",
+      "props": [
+        {
+          "name": "persistenceKey",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "persistent",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "leftWidth",
+          "type": "String",
+          "default": "'320px'",
+          "required": false
+        },
+        {
+          "name": "collapseBreakpoint",
+          "type": "Number",
+          "default": "1024",
+          "required": false
+        },
+        {
+          "name": "reverse",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "gap",
+          "type": "[String,Number]",
+          "default": "'4'",
+          "required": false
+        },
+        {
+          "name": "orientation",
+          "type": "String",
+          "default": "'auto'",
+          "required": false
+        },
+        {
+          "name": "resizable",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "firstSize",
+          "type": "[Number,String]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "minFirstSize",
+          "type": "[Number,String]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "maxFirstSize",
+          "type": "[Number,String]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "minSecondSize",
+          "type": "[Number,String]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "maxSecondSize",
+          "type": "[Number,String]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "preserveFirstSize",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "preserveSecondSize",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "resizerSize",
+          "type": "Number",
+          "default": "6",
+          "required": false
+        },
+        {
+          "name": "breakpoint",
+          "type": "Number",
+          "default": "null",
+          "required": false
+        }
+      ],
+      "events": [
+        "resize-start",
+        "resize",
+        "resize-end",
+        "update:firstSize",
+        "persistence-error"
+      ],
+      "models": [],
+      "methods": [
+        "resetSizes"
+      ],
+      "slots": [
+        "first",
+        "left",
+        "second",
+        "right"
+      ]
+    },
+    "resources/js/UI/MyToolbar.vue": {
+      "path": "resources/js/UI/MyToolbar.vue",
+      "name": "MyToolbar",
+      "version": "1.2.0",
+      "props": [
+        {
+          "name": "wrap",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    "resources/js/UI/MyTree.vue": {
+      "path": "resources/js/UI/MyTree.vue",
+      "name": "MyTree",
+      "version": "0.5.1",
+      "props": [
+        {
+          "name": "nodes",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "expanded",
+          "type": "Object",
+          "default": "() => new Set()",
+          "required": false
+        },
+        {
+          "name": "selected",
+          "type": "String",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "search",
+          "type": "String",
+          "default": "''",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "String",
+          "default": "'Struttura'",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "placementResolver",
+          "type": "Function",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "dragType",
+          "type": "String",
+          "default": "'application/x-myvue-tree'",
+          "required": false
+        }
+      ],
+      "events": [
+        "select",
+        "toggle",
+        "activate",
+        "context",
+        "drop",
+        "dragover",
+        "dragstart",
+        "dragend"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Users/MyUsers.vue": {
+      "path": "resources/js/Users/MyUsers.vue",
+      "name": "MyUsers",
+      "version": "0.4.0",
+      "props": [
+        {
+          "name": "endpoints",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "httpClient",
+          "type": "[Object, Function]",
+          "default": "null",
+          "required": false
+        }
+      ],
+      "events": [
+        "changed",
+        "error"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/MyWiki.vue": {
+      "path": "resources/js/Wiki/MyWiki.vue",
+      "name": "MyWiki",
+      "version": "1.2.0",
+      "props": [
+        {
+          "name": "contract",
+          "type": "String",
+          "default": "'legacy'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/MyWikiExtractedBooks.vue": {
+      "path": "resources/js/Wiki/MyWikiExtractedBooks.vue",
+      "name": "MyWikiExtractedBooks",
+      "version": "1.1.0",
+      "props": [
+        {
+          "name": "books",
+          "type": "Array",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "showSidebar",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "emptyMessage",
+          "type": "String",
+          "default": "'Nessuno dei libri richiesti è disponibile nella Wiki pubblicata.'",
+          "required": false
+        },
+        {
+          "name": "treeSource",
+          "type": "String",
+          "default": "'wiki'",
+          "required": false
+        }
+      ],
+      "events": [
+        "loaded",
+        "missing",
+        "error"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/MyWikiLegacy.vue": {
+      "path": "resources/js/Wiki/MyWikiLegacy.vue",
+      "name": "MyWikiLegacy",
+      "version": "1.1.0",
+      "props": [
+        {
+          "name": "editor",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "preferencesKey",
+          "type": "String",
+          "default": "'wiki_preferences'",
+          "required": false
+        },
+        {
+          "name": "layoutKey",
+          "type": "String",
+          "default": "'wiki_layout'",
+          "required": false
+        },
+        {
+          "name": "versionId",
+          "type": "[Number, String]",
+          "default": "null",
+          "required": false
+        },
+        {
+          "name": "onlyVisible",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "showRoleSimulator",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        }
+      ],
+      "events": [
+        "node-action",
+        "node-drop",
+        "loaded",
+        "error"
+      ],
+      "models": [
+        "search"
+      ],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Navigation/Administration/NavigationEditor.vue": {
+      "path": "resources/js/Navigation/Administration/NavigationEditor.vue",
+      "name": "NavigationEditor",
+      "version": "0.2.0",
+      "props": [
+        {
+          "name": "endpoints",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiBreadcrumb.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiBreadcrumb.vue",
+      "name": "MyWikiBreadcrumb",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "items",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        }
+      ],
+      "events": [
+        "select"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiDocument.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiDocument.vue",
+      "name": "MyWikiDocument",
+      "version": "0.3.0",
+      "props": [
+        {
+          "name": "content",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "assetUrl",
+          "type": "Function",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "anchorPrefix",
+          "type": "String",
+          "default": "'wiki'",
+          "required": false
+        },
+        {
+          "name": "typography",
+          "type": "Object",
+          "default": "()=>({})",
+          "required": false
+        }
+      ],
+      "events": [
+        "navigate"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiEmptyState.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiEmptyState.vue",
+      "name": "MyWikiEmptyState",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "editor",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "version",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "saving",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "create"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiExtractedBooksContent.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiExtractedBooksContent.vue",
+      "name": "MyWikiExtractedBooksContent",
+      "version": "1.0.0",
+      "props": [
+        {
+          "name": "books",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiHtmlEditor.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiHtmlEditor.vue",
+      "name": "MyWikiHtmlEditor",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "node",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "update:modelValue"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiInspector.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiInspector.vue",
+      "name": "MyWikiInspector",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "node",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "version",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "versions",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "dirty",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "editor",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "saving",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "canPublish",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "publishBlockedReason",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "sections",
+          "type": "Object",
+          "default": "() => ({})",
+          "required": false
+        }
+      ],
+      "events": [
+        "collapse",
+        "select-version",
+        "version-action",
+        "update:sections"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiLegacyViewer.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiLegacyViewer.vue",
+      "name": "MyWikiLegacyViewer",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "node",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "documents",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "activate"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiLegacyVisualEditor.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiLegacyVisualEditor.vue",
+      "name": "MyWikiLegacyVisualEditor",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "node",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "update:modelValue"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiLibrary.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiLibrary.vue",
+      "name": "MyWikiLibrary",
+      "version": "0.5.0",
+      "props": [
+        {
+          "name": "endpoint",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "http",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "guide",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "pdfEndpoint",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "preferencesKey",
+          "type": "String",
+          "default": "'wiki.library'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiNodeContextMenu.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiNodeContextMenu.vue",
+      "name": "MyWikiNodeContextMenu",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "node",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "position",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "action",
+        "close"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiNodeFormModal.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiNodeFormModal.vue",
+      "name": "MyWikiNodeFormModal",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "open",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "operation",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "node",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "siblings",
+          "type": "Array",
+          "default": "() => []",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "close",
+        "submit"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiSidebar.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiSidebar.vue",
+      "name": "MyWikiSidebar",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "nodes",
+          "type": "Array",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "selectedId",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "editor",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "search",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "expandedIds",
+          "type": "Array",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "select",
+        "update:expandedIds",
+        "node-action",
+        "node-drop",
+        "collapse"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiStructuredEditor.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiStructuredEditor.vue",
+      "name": "MyWikiStructuredEditor",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "Object",
+          "default": "—",
+          "required": true
+        },
+        {
+          "name": "editable",
+          "type": "Boolean",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "assetUrl",
+          "type": "Function",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "previews",
+          "type": "Object",
+          "default": "() => ({})",
+          "required": false
+        }
+      ],
+      "events": [
+        "update:modelValue",
+        "upload-files"
+      ],
+      "models": [],
+      "methods": [
+        "insertAsset"
+      ],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiToolbar.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiToolbar.vue",
+      "name": "MyWikiToolbar",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "editor",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "wikiEditor",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "canPublish",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "publishBlockedReason",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "version",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "dirty",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "saving",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "maintenance",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "search",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "showRoleSimulator",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "simulatedRole",
+          "type": "String",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "update:mode",
+        "update:search",
+        "update:simulatedRole",
+        "refresh",
+        "save",
+        "publish",
+        "backup",
+        "restore"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiTreeNode.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiTreeNode.vue",
+      "name": "MyWikiTreeNode",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "node",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "selectedId",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "expanded",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "editor",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "search",
+          "type": "String",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "select",
+        "toggle",
+        "context",
+        "drop"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiVersionCloneModal.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiVersionCloneModal.vue",
+      "name": "MyWikiVersionCloneModal",
+      "version": "0.1.1",
+      "props": [
+        {
+          "name": "open",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "version",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "close",
+        "submit"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiVersionContextMenu.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiVersionContextMenu.vue",
+      "name": "MyWikiVersionContextMenu",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "version",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "position",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "action",
+        "close"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiViewer.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiViewer.vue",
+      "name": "MyWikiViewer",
+      "version": "0.2.0",
+      "props": [
+        {
+          "name": "contract",
+          "type": "String",
+          "default": "'legacy'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiVisualEditor.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiVisualEditor.vue",
+      "name": "MyWikiVisualEditor",
+      "version": "0.2.0",
+      "props": [
+        {
+          "name": "contract",
+          "type": "String",
+          "default": "'legacy'",
+          "required": false
+        }
+      ],
+      "events": [],
+      "models": [],
+      "methods": [
+        "insertAsset"
+      ],
+      "slots": []
+    },
+    "resources/js/Wiki/Components/MyWikiWorkspace.vue": {
+      "path": "resources/js/Wiki/Components/MyWikiWorkspace.vue",
+      "name": "MyWikiWorkspace",
+      "version": "0.1.0",
+      "props": [
+        {
+          "name": "node",
+          "type": "Object",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "documents",
+          "type": "Array",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "html",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "String",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "breadcrumbs",
+          "type": "Array",
+          "default": "—",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "Boolean",
+          "default": "—",
+          "required": false
+        }
+      ],
+      "events": [
+        "update:html",
+        "select",
+        "activate"
+      ],
+      "models": [],
+      "methods": [],
+      "slots": []
+    }
+  }
+}

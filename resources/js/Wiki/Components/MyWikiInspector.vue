@@ -1,7 +1,7 @@
 <!--
 File: resources/js/Wiki/Components/MyWikiInspector.vue
-Versione componente: 0.1.0
-Aggiornamento: 2026-12-02
+Versione componente: 0.1.1
+Aggiornamento: 2026-12-07
 Provenienza: Legacy/3/MyFramework/1.1.4/Wiki/Components/MyWikiInspector.vue
 Versione storica di riferimento: assente (inizializzazione a 0.1.0)
 Scopo: Risorsa di supporto MyWikiInspector.
@@ -132,6 +132,7 @@ const openVersionContext = (version, event) => {
 </template>
 
 <style scoped>
+@reference "tailwindcss";
 .wiki-section-header { @apply flex w-full items-center justify-between px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 transition hover:bg-slate-50 hover:text-slate-700; }
 .wiki-inspector-row { @apply grid grid-cols-[90px_1fr] gap-3 border-b border-slate-50 pb-2; }
 .wiki-inspector-row dt { @apply text-slate-400; }

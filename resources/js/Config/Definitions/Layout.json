@@ -1,7 +1,7 @@
 {
   "component": "MyConfig definitions Layout",
   "version": "0.2.0",
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "definitions": [
     {
       "key": "layout.fixed",
@@ -226,6 +226,28 @@
       "security": false,
       "depends_on": [],
       "rules": {}
+    },
+    {
+      "key": "layout.show_admin",
+      "category": "Layout",
+      "default": true,
+      "type": "boolean",
+      "unit": "—",
+      "user_overridable": false,
+      "apply_mode": "immediato nel layout reattivo",
+      "description": "Mostra la voce Admin nativa quando infrastruttura e prerogative lo consentono.",
+      "origin": "resources/js/Layout/MyLayout.vue",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": true,
+      "temporary_overridable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {},
+      "title": "Mostra accesso Admin",
+      "tooltip": "Nasconde soltanto il collegamento: le autorizzazioni restano controllate dal backend."
     }
   ]
 }

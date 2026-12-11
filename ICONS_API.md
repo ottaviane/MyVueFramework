@@ -1,3 +1,4 @@
+<!-- Generato da documentation/Wiki/manual/ICONS_API.md; modificare la fonte, poi build-guide.py. -->
 # Icone — API, provenienza e dipendenze
 
 Documento originale 0.1.0 — 2026-12-05; target stabile 1.2.0. Nessun testo o immagine
@@ -63,3 +64,13 @@ dipendenza agli HOST che usano soltanto i sette wrapper inline o MyIcon.
 I componenti che usano classi Font Awesome mantengono quel proprio contratto:
 non sono convertiti automaticamente a Heroicons. Questa guida documenta i tre
 percorsi distinti senza introdurre un nuovo registro o una nuova API.
+
+
+## Esempi nella guida
+
+Le unità MyIcon e CheckIcon/CloseIcon/DownloadIcon/EyeIcon/PencilIcon/TrashIcon/
+UploadIcon mostrano gli SVG originali nel playground comune. MyIcon consente di
+cambiare nome e dimensione; i wrapper ereditano `currentColor` dalla superficie.
+Il titolo descrive l’icona dimostrata; nell’applicativo un’icona che costituisce
+l’unica etichetta di un comando richiede un nome accessibile sul pulsante HOST.
+Non vengono generati tracciati alternativi o copiate implementazioni.

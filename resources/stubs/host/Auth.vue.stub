@@ -1,0 +1,6 @@
+<!-- MyVueFramework HOST — 0.1.0 — 2026-12-06. Pubblicazione opt-in per MyAuth gestito. -->
+<script setup>
+import MyAuthPage from '@MyVueFramework/Auth/MyAuthPage.vue'
+defineProps({ authScreen: String, myvueAuth: Object, passwordResetToken: String, email: String })
+</script>
+<template><MyAuthPage :auth-screen="authScreen" :myvue-auth="myvueAuth" :password-reset-token="passwordResetToken" :email="email" /></template>

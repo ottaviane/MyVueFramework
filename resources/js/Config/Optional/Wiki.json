@@ -1,0 +1,127 @@
+{
+  "component": "MyConfig Wiki optional definitions",
+  "version": "0.1.0",
+  "updated": "2026-12-07",
+  "definitions": [
+    {
+      "key": "wiki.autosave_delay_ms",
+      "category": "Wiki",
+      "title": "Pausa prima dell’autosalvataggio",
+      "description": "Pausa prima dell’autosalvataggio. Si applica alla prossima operazione; non modifica contenuti già salvati.",
+      "default": 1500,
+      "type": "integer",
+      "unit": "ms",
+      "nullable": false,
+      "user_overridable": false,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "admin_writable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "apply_mode": "prossima richiesta",
+      "depends_on": [],
+      "origin": "src/Wiki/WikiSettings.php",
+      "rules": {
+        "min": 500,
+        "max": 10000
+      },
+      "administration": {
+        "write": "admin",
+        "modules": [
+          "wiki"
+        ]
+      }
+    },
+    {
+      "key": "wiki.max_document_kib",
+      "category": "Wiki",
+      "title": "Dimensione massima del documento",
+      "description": "Dimensione massima del documento. Si applica alla prossima operazione; non modifica contenuti già salvati.",
+      "default": 1024,
+      "type": "integer",
+      "unit": "KiB",
+      "nullable": false,
+      "user_overridable": false,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "admin_writable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": true,
+      "apply_mode": "prossima richiesta",
+      "depends_on": [],
+      "origin": "src/Wiki/WikiSettings.php",
+      "rules": {
+        "min": 64,
+        "max": 10240
+      },
+      "administration": {
+        "write": "developer",
+        "modules": [
+          "wiki"
+        ]
+      }
+    },
+    {
+      "key": "wiki.max_asset_mib",
+      "category": "Wiki",
+      "title": "Dimensione massima di un allegato",
+      "description": "Dimensione massima di un allegato. Si applica alla prossima operazione; non modifica contenuti già salvati.",
+      "default": 20,
+      "type": "integer",
+      "unit": "MiB",
+      "nullable": false,
+      "user_overridable": false,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "admin_writable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": true,
+      "apply_mode": "prossima richiesta",
+      "depends_on": [],
+      "origin": "src/Wiki/WikiSettings.php",
+      "rules": {
+        "min": 1,
+        "max": 100
+      },
+      "administration": {
+        "write": "developer",
+        "modules": [
+          "wiki"
+        ]
+      }
+    },
+    {
+      "key": "wiki.max_archive_mib",
+      "category": "Wiki",
+      "title": "Dimensione massima di un archivio",
+      "description": "Dimensione massima di un archivio. Si applica alla prossima operazione; non modifica contenuti già salvati.",
+      "default": 64,
+      "type": "integer",
+      "unit": "MiB",
+      "nullable": false,
+      "user_overridable": false,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "admin_writable": true,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": true,
+      "apply_mode": "prossima richiesta",
+      "depends_on": [],
+      "origin": "src/Wiki/WikiSettings.php",
+      "rules": {
+        "min": 1,
+        "max": 256
+      },
+      "administration": {
+        "write": "developer",
+        "modules": [
+          "wiki"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "component": "MyInertia diagnostics",
+  "version": "0.1.0",
+  "updated": "2026-12-07",
+  "definitions": [
+    {
+      "key": "inertia.diagnostics.enabled",
+      "category": "Inertia",
+      "default": false,
+      "type": "boolean",
+      "unit": null,
+      "user_overridable": false,
+      "apply_mode": "prossima richiesta diagnostica",
+      "description": "Consente solo a DEVELOPER in sviluppo di avviare finestre diagnostiche temporanee; non valuta provider aggiuntivi.",
+      "title": "Misure MyInertia abilitate",
+      "tooltip": "Consente solo a DEVELOPER in sviluppo di avviare finestre diagnostiche temporanee; non valuta provider aggiuntivi.",
+      "examples": [
+        "False"
+      ],
+      "origin": "src/Inertia/ContextRegistry.php",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {},
+      "administration": {
+        "read": "public",
+        "write": "developer",
+        "dashboard": "developer",
+        "responsibility": "structural",
+        "sensitive": false,
+        "modules": [
+          "inertia"
+        ],
+        "effective": "prossima richiesta"
+      }
+    },
+    {
+      "key": "inertia.diagnostics.sampling",
+      "category": "Inertia",
+      "default": 100,
+      "type": "integer",
+      "unit": null,
+      "user_overridable": false,
+      "apply_mode": "prossima richiesta diagnostica",
+      "description": "Percentuale delle richieste della sessione diagnostica temporanea. Zero disattiva le misure.",
+      "title": "Richieste campionate (%)",
+      "tooltip": "Percentuale delle richieste della sessione diagnostica temporanea. Zero disattiva le misure.",
+      "examples": [
+        "100"
+      ],
+      "origin": "src/Inertia/ContextRegistry.php",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "min": 0,
+        "max": 100
+      },
+      "administration": {
+        "read": "public",
+        "write": "developer",
+        "dashboard": "developer",
+        "responsibility": "structural",
+        "sensitive": false,
+        "modules": [
+          "inertia"
+        ],
+        "effective": "prossima richiesta"
+      }
+    },
+    {
+      "key": "inertia.diagnostics.max_duration",
+      "category": "Inertia",
+      "default": 120,
+      "type": "integer",
+      "unit": null,
+      "user_overridable": false,
+      "apply_mode": "prossima richiesta diagnostica",
+      "description": "Scadenza automatica delle misure; non interrompe le callback applicative.",
+      "title": "Durata massima finestra (secondi)",
+      "tooltip": "Scadenza automatica delle misure; non interrompe le callback applicative.",
+      "examples": [
+        "120"
+      ],
+      "origin": "src/Inertia/ContextRegistry.php",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "min": 10,
+        "max": 600
+      },
+      "administration": {
+        "read": "public",
+        "write": "developer",
+        "dashboard": "developer",
+        "responsibility": "structural",
+        "sensitive": false,
+        "modules": [
+          "inertia"
+        ],
+        "effective": "prossima richiesta"
+      }
+    },
+    {
+      "key": "inertia.diagnostics.payload_warning_threshold",
+      "category": "Inertia",
+      "default": 16384,
+      "type": "integer",
+      "unit": null,
+      "user_overridable": false,
+      "apply_mode": "prossima richiesta diagnostica",
+      "description": "Segnala provider naturalmente valutati che superano questa dimensione serializzata.",
+      "title": "Soglia di avviso payload (byte)",
+      "tooltip": "Segnala provider naturalmente valutati che superano questa dimensione serializzata.",
+      "examples": [
+        "16384"
+      ],
+      "origin": "src/Inertia/ContextRegistry.php",
+      "nullable": false,
+      "admin_writable": true,
+      "instance_overridable": false,
+      "temporary_overridable": false,
+      "frontend_visibility": "public",
+      "sensitive": false,
+      "security": false,
+      "depends_on": [],
+      "rules": {
+        "min": 1024,
+        "max": 1048576
+      },
+      "administration": {
+        "read": "public",
+        "write": "developer",
+        "dashboard": "developer",
+        "responsibility": "structural",
+        "sensitive": false,
+        "modules": [
+          "inertia"
+        ],
+        "effective": "prossima richiesta"
+      }
+    }
+  ]
+}

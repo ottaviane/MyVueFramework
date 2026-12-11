@@ -1,0 +1,47 @@
+{
+  "component": "MyTheme ergonomic profiles",
+  "version": "0.1.0",
+  "updated": "2026-12-07",
+  "default": "normal",
+  "profiles": [
+    {
+      "id": "compact",
+      "name": "Compatto",
+      "tokens": {
+        "control-height": "28px",
+        "control-padding-x": "8px",
+        "control-padding-y": "4px",
+        "ui-font-size": "14px",
+        "ui-gap": "4px",
+        "row-height": "28px",
+        "icon-size": "14px"
+      }
+    },
+    {
+      "id": "normal",
+      "name": "Normale",
+      "tokens": {
+        "control-height": "36px",
+        "control-padding-x": "12px",
+        "control-padding-y": "8px",
+        "ui-font-size": "14px",
+        "ui-gap": "8px",
+        "row-height": "36px",
+        "icon-size": "16px"
+      }
+    },
+    {
+      "id": "comfortable",
+      "name": "Confortevole",
+      "tokens": {
+        "control-height": "44px",
+        "control-padding-x": "16px",
+        "control-padding-y": "10px",
+        "ui-font-size": "16px",
+        "ui-gap": "12px",
+        "row-height": "44px",
+        "icon-size": "18px"
+      }
+    }
+  ]
+}

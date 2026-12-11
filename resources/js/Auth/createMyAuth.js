@@ -1,16 +1,20 @@
 /*
  * File: resources/js/Auth/createMyAuth.js
- * Versione componente: 0.3.0 — Aggiornamento: 2026-12-04
+ * Versione componente: 0.7.0 — Aggiornamento: 2026-12-07
  * Scopo: Implementazione condivisa dei due entry point MyAuth; eventi di esito correlati e privi di segreti.
  * Conserva firme, fallback e timing legacy after-logout distinti. Nessun nuovo singleton di autenticazione.
  * Successo canonico: risposta Inertia con identità esplicitamente guest; senza prova, completamento unverified.
+ * Logout: guard condiviso, risultato booleano di avvio, callback opzionale onComplete(detail) una sola volta.
  */
+import MyBusy from '../Busy/MyBusy.js'
+import { contextValue } from '../Inertia/useMyInertia.js'
+import { useMyInertiaBridge } from '../Inertia/useMyInertiaBridge.js'
 import MyConfig from '../Config/MyConfig.js'
 import { computed } from 'vue'
 import { performLogin, loginEvents } from './login.js'
 import { router, usePage } from '@inertiajs/vue3'
 
-let sequence = 0
+let sequence = 0, logoutInFlight = false
 const events = {
     ...loginEvents,
     EVENT_BEFORE_LOGOUT: 'my-auth:before-logout', EVENT_AFTER_LOGOUT: 'my-auth:after-logout',
@@ -21,12 +25,12 @@ const events = {
 export function createMyAuth(options = {}, entryPoint = 'composable') {
     const helper = entryPoint === 'helper'
     const page = usePage()
-    if (page.props?.myvueConfig) MyConfig.configure({ ...page.props.myvueConfig, personalEnabled: !!(page.props?.auth?.user ?? page.props?.user) })
+    const inertia = useMyInertiaBridge()
     const logoutUrl = () => options.logoutUrl ?? (options.routeResolver ?? globalThis.route)(options.logoutRoute ?? 'logout')
-    const user = computed(() => page.props?.auth?.user ?? page.props?.user ?? null)
+    const user = computed(() => inertia.user.value ?? null)
     const isAuthenticated = computed(() => !!user.value)
     const userId = computed(() => user.value?.id ?? null)
-    const username = computed(() => user.value?.email ?? user.value?.username ?? user.value?.name ?? (helper ? 'guest' : null))
+    const username = computed(() => user.value?.username ?? user.value?.email ?? (helper ? 'guest' : null))
     const userKey = computed(() => isAuthenticated.value ? String(userId.value ?? username.value ?? 'unknown') : 'guest')
     const emit = (name, detail) => window.dispatchEvent(new CustomEvent(name, detail === undefined ? {} : { detail }))
     const listen = (name, callback) => {
@@ -41,6 +45,10 @@ export function createMyAuth(options = {}, entryPoint = 'composable') {
         emit(events.EVENT_AFTER_LOGOUT, helper ? undefined : { userKey: userKey.value })
     }
     function performLogout(settings) {
+        if(logoutInFlight)return false
+        const busy=MyBusy.begin({scope:'auth',action:'logout',message:'Uscita in corso…'})
+        if(!busy)return false
+        logoutInFlight=true
         const operationId = `logout-${++sequence}`
         let outcome = null, reason = null, httpStatus = null, completed = false
         let pendingVisit = null, beforeEvent = null, stopBefore = null
@@ -54,8 +62,11 @@ export function createMyAuth(options = {}, entryPoint = 'composable') {
         const finish = () => {
             if (completed) return
             completed = true
+            logoutInFlight=false
             if (outcome === null) settle('unverified', 'no-confirmed-outcome')
+            busy.finish(outcome==='success'?'completed':outcome==='unverified'?'uncertain':reason==='cancelled'?'cancelled':['validation','still-authenticated'].includes(reason)||httpStatus!==null&&httpStatus<500?'failed':'uncertain')
             emit(events.EVENT_LOGOUT_COMPLETE, detail())
+            settings.onComplete?.(detail())
         }
         emit(events.EVENT_LOGOUT_START, detail())
         try {
@@ -65,13 +76,13 @@ export function createMyAuth(options = {}, entryPoint = 'composable') {
             stopBefore = router.on('before', event => { if (event.detail.visit === pendingVisit) beforeEvent = event })
             router.post(url, data, {
                 preserveScroll,
-                onBefore: visit => { pendingVisit = visit },
+                onBefore: visit => { pendingVisit = visit;MyBusy.bindVisit(visit,busy) },
                 ...(helper ? {} : { preserveState }),
                 onSuccess: response => {
                     const props = response?.props ?? {}
                     const primary = Object.prototype.hasOwnProperty.call(props.auth ?? {}, 'user')
                     const fallback = Object.prototype.hasOwnProperty.call(props, 'user')
-                    const identity = props.auth?.user ?? props.user // stesso fallback dei computed legacy
+                    const identity = contextValue(props, 'user') // stesso fallback dei computed legacy
                     if (identity) settle('failure', 'still-authenticated')
                     else if ((primary && props.auth.user === null) || (fallback && props.user === null)) settle('success', 'guest-confirmed')
                     else settle('unverified', 'identity-not-shared')
@@ -91,6 +102,7 @@ export function createMyAuth(options = {}, entryPoint = 'composable') {
                 },
             })
             if (beforeEvent?.defaultPrevented) { settle('failure', 'cancelled'); finish() }
+            return true
         } catch (error) {
             settle('failure', 'exception')
             finish()
@@ -100,17 +112,27 @@ export function createMyAuth(options = {}, entryPoint = 'composable') {
     function login(credentials, settings = {}) {
         return performLogin(credentials, () => ({
             httpClient: settings.httpClient ?? options.httpClient,
-            loginUrl: settings.loginUrl ?? options.loginUrl ?? page.props?.myvueAuth?.loginUrl
+            loginUrl: settings.loginUrl ?? options.loginUrl ?? inertia.auth.value?.loginUrl
                 ?? (options.routeResolver ?? globalThis.route)(options.loginRoute ?? 'login'),
-            csrfRefreshUrl: settings.csrfRefreshUrl ?? options.csrfRefreshUrl ?? page.props?.myvueAuth?.csrfRefreshUrl,
-            timeoutMs: settings.timeoutMs ?? options.timeoutMs ?? MyConfig.resolve('auth.login_timeout_ms', { fallback: page.props?.myvueAuth?.timeoutMs }),
+            challengeUrl: settings.challengeUrl ?? options.challengeUrl ?? inertia.auth.value?.endpoints?.['two-factor.login'],
+            csrfRefreshUrl: settings.csrfRefreshUrl ?? options.csrfRefreshUrl ?? inertia.auth.value?.csrfRefreshUrl,
+            timeoutMs: settings.timeoutMs ?? options.timeoutMs ?? MyConfig.resolve('auth.login_timeout_ms', { fallback: inertia.auth.value?.timeoutMs }),
+        }), entryPoint)
+    }
+    function completeTwoFactor(credentials, settings = {}) {
+        return performLogin(credentials, () => ({
+            httpClient: settings.httpClient ?? options.httpClient,
+            loginUrl: settings.challengeUrl ?? inertia.auth.value?.endpoints?.['two-factor.login.store'],
+            timeoutMs: settings.timeoutMs ?? options.timeoutMs ?? 15000,
+            allowCsrfRefresh: false,
         }), entryPoint)
     }
     function logout(argument) {
-        performLogout(helper ? { url: argument } : (argument ?? {}))
+        return performLogout(helper ? { url: argument } : (argument ?? {}))
     }
     return {
-        user, userId, username, userKey, isAuthenticated, login, logout, emitBeforeLogout, emitAfterLogout,
+        capabilities: computed(() => inertia.auth.value ?? null),
+        user, userId, username, userKey, isAuthenticated, login, completeTwoFactor, logout, emitBeforeLogout, emitAfterLogout,
         onBeforeLogout: callback => listen(events.EVENT_BEFORE_LOGOUT, callback),
         onAfterLogout: callback => listen(events.EVENT_AFTER_LOGOUT, callback),
         onLogoutStart: callback => listen(events.EVENT_LOGOUT_START, callback),
@@ -121,6 +143,7 @@ export function createMyAuth(options = {}, entryPoint = 'composable') {
         onLoginSuccess: callback => listen(events.EVENT_LOGIN_SUCCESS, callback),
         onLoginFailure: callback => listen(events.EVENT_LOGIN_FAILURE, callback),
         onLoginComplete: callback => listen(events.EVENT_LOGIN_COMPLETE, callback),
+        onLoginChallenge: callback => listen(events.EVENT_LOGIN_CHALLENGE, callback),
         onLoginCsrfRefresh: callback => listen(events.EVENT_LOGIN_CSRF_REFRESH, callback),
         ...events,
     }

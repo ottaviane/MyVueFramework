@@ -1,7 +1,7 @@
 <!--
 File: resources/js/UI/MyPanel.vue
-Versione componente: 1.2.1
-Aggiornamento: 2026-12-05
+Versione componente: 1.2.2
+Aggiornamento: 2026-12-07
 MyConfig: default generali reattivi; props esplicite e API originali preservati.
 Provenienza: Legacy/3/MyFramework/1.1.4/UI/MyPanel.vue
 Versione storica di riferimento: 1.0.0
@@ -73,7 +73,7 @@ const bodyClass = computed(() => ({
 
 <template>
 
-    <div
+    <div data-myvue-root
         class="flex flex-col h-full rounded-xl border border-my-border bg-my-surface text-my-text overflow-hidden"
     >
 

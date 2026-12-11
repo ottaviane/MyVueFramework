@@ -1,135 +1,122 @@
+<!-- Generato da documentation/Wiki/manual/README.md; modificare la fonte, poi build-guide.py. -->
 # MyVueFramework
 
 **Non sostituire Laravel. Potenziarlo.**
 
-Automatizzare ciò che è ripetitivo, semplificare ciò che è complesso e lasciare allo
-sviluppatore la massima libertà su ciò che conta.
+Infrastruttura modulare per Laravel, Vue e Inertia: configurazione, autenticazione,
+interfacce, amministrazione, progettazione visuale e documentazione condividono
+servizi riutilizzabili. L’HOST conserva utenti, database, autorizzazioni, rotte e
+codice nativo. Nessun servizio viene attivato automaticamente all’installazione.
 
-Offrire un’infrastruttura applicativa modulare, leggera, intuitiva e immediatamente
-utilizzabile, senza compromettere la potenza e la flessibilità di Laravel.
+**Versione descritta: 1.2.0-beta.2, pre-release sperimentale. Target stabile: 1.2.0.**
+Il tag beta.1 rimane immutato. I comandi Composer relativi alla beta.2 richiedono
+che il maintainer abbia pubblicato il tag e che Packagist lo abbia indicizzato.
+Questa documentazione non certifica la compatibilità di ogni applicativo HOST.
 
-MyVueFramework integra Laravel, Vue e Inertia con servizi e componenti opt-in.
-L’applicazione HOST conserva utenti, database, autorizzazioni, rotte e logica
-applicativa; può personalizzare il framework attraverso le API pubbliche.
+[Note della release](RELEASE_NOTES.md).
 
-**Prima beta in preparazione: 1.2.0-beta.1. Target stabile: 1.2.0.** Il codice corrente
-è `dev-main`: la beta non è disponibile finché non viene pubblicato il relativo tag.
-Implementazione, verifica tecnica e collaudo funzionale sono stati distinti.
+## Cosa include la beta.2
 
-## Disponibile nel perimetro beta
+| Area | Capacità e confini |
+| --- | --- |
+| Core | MyConfig, MyDataApp, MyEvents, MyBusy, MySession e MyInertia: singleton e contesto condivisi, operazioni silenziose/bloccanti distinte |
+| Interfaccia | MyLayout, componenti grafici, MyTheme con 20 temi e tre profili ergonomici; props HOST esplicite prioritarie |
+| Autenticazione | MyAuth LOCAL/LDAP, username/email/entrambi, unico MyLogin, integrazione Fortify opzionale, MyMail nativo Laravel |
+| Identità e amministrazione | MyGroups/MyUsers, separazione ADMIN/DEVELOPER, bootstrap esplicito, MyAdmin/MyDeveloper, protezioni dell’ultima identità utilizzabile |
+| Applicazione nativa | MyRoutes, MyPages/MyMenu e ApplicationDesign: analisi e generazione di codice Laravel/Vue, preview/diff/hash/backup; nessun interprete proprietario obbligatorio |
+| Documentazione | MyWiki JSON con opere/posizioni, revisioni, Policy, pubblicazioni e asset; guida ufficiale compilata e dimostrazioni riutilizzabili |
+| PDF opzionale | PdfService, MyPdfConfigurator e consumer MyWiki; renderer WeasyPrint esterno, lanciatore fidato obbligatorio; deployment non ancora qualificato sotto FPM/worker |
+| Installer | NEW/EXISTING additivi; LEGACY A/B limitato agli import dimostrati compatibili, mai conversioni backend automatiche |
+| Sviluppo | RELEASE/DEVELOPMENT/SNAPSHOT, runner esterno, manifest locali, backup/checkpoint/ripresa; RELEASE usa --release-version |
 
-- Installer NEW ed EXISTING con integrazione additiva, piano/dry-run, gestione
-  autorizzata delle dipendenze, backup, hash e ripresa. I percorsi principali hanno
-  riscontri manuali; non è promessa compatibilità universale con ogni HOST.
-- LEGACY A/B: analisi delle copie storiche e migrazione progressiva dei soli import
-  dimostrati compatibili. Personalizzazioni e conversioni backend restano manuali.
-  Verifiche tecniche su raccolte storiche; collaudo su applicativo storico reale aperto.
-- Development Mode: RELEASE, DEVELOPMENT e SNAPSHOT tramite runner esterno in due
-  passi, manifest locali e journal. Implementato e verificato tecnicamente con
-  simulazioni; ciclo remoto reale, HMR e Windows ancora da collaudare.
-- MyAuth/MyLogin e MySession integrati con guard e servizi Laravel HOST; recupero
-  CSRF del login, sessioni configurabili e nessun modello User imposto.
-- MyLayout, componenti grafici, MyConfig amministrativo CLI/web e MyTheme con 20 temi.
-  Le props esplicite mantengono la precedenza prevista sulle configurazioni.
-- Servizi opzionali Audit, LDAP, DigitalSign, storage e PDF; maturità e dipendenze
-  variano per modulo. Non sono richiesti agli HOST che non li usano.
-
-Tutti i moduli sono disattivati per default. L’installer propone i servizi da
-attivare; migrazioni e operazioni ulteriori richiedono consensi distinti.
+Le verifiche tecniche isolate non equivalgono al collaudo funzionale di un HOST.
+I cicli principali NEW/EXISTING e diversi flussi Tester sono stati confermati
+manualmente; restano da collaudare LDAP reale, SMTP/2FA, tutte le mutazioni
+amministrative, Windows/HMR e gli ulteriori casi descritti nelle API.
 
 ## Requisiti
 
-| Ambito | Compatibilità dichiarata |
+| Ambito | Contratto |
 | --- | --- |
-| PHP / Laravel | PHP `^8.3`, Laravel/Illuminate `^13.0`; nessun supporto promesso per Laravel precedenti |
-| Frontend generato | Vue `^3.4`, Inertia Vue `^3`, Tailwind `^4`, Vite `^8`, plugin Vue `^6`, plugin Laravel `^3` |
-| Node | `^20.19.0 || >=22.12.0` per il tooling dichiarato |
-| Capacità frontend | Font Awesome Free `^6 || ^7`; Axios `^1` e Heroicons `^2` secondo il profilo |
-| Development Mode | Composer `2.9.x`, Git, processi PHP nativi e symlink; transizioni solo in local/development/testing |
+| PHP / Laravel | PHP ^8.3, Illuminate/Laravel ^13.0 come compatibilità API; usare versioni con patch di sicurezza, almeno Laravel13.46 per gli avvisi del 9 dicembre2026 |
+| Frontend | Vue ^3.4, Inertia Vue ^3, Tailwind ^4, Vite ^8, plugin Vue ^6 e Laravel ^3 |
+| Node | ^20.19.0 oppure >=22.12.0, secondo il tooling dichiarato |
+| Moduli | Dipendenze Composer/NPM soltanto per le capacità selezionate; catalogo config/myvue-dependencies.php |
+| Development Mode | Composer2.9, Git, processi PHP e symlink; transizioni consentite solo in local/development/testing |
 
-Le dipendenze opzionali sono nel catalogo `config/myvue-dependencies.php` e nei
-suggerimenti Composer. Pinia può essere usato dall’HOST, ma non è importato dal
-framework. Le menzioni di altre librerie negli esempi non sono dipendenze runtime.
-Il pacchetto è distribuito con Composer: include sorgenti Vue/CSS, non un bundle NPM
-precompilato. La compilazione frontend appartiene all’HOST.
+Non sono distribuiti vendor, node_modules o bundle frontend: l’HOST compila i
+sorgenti Vue/CSS. Composer deriva la versione dal tag, non da una proprietà fissa.
+Per Guzzle7 usare almeno7.17.4 se presente nell’HOST. Nessun aggiornamento implicito
+viene effettuato da queste indicazioni; verificare il proprio lock prima dell’uso.
 
 ## Installazione e aggiornamento
 
-Dopo la pubblicazione effettiva della beta, dalla directory di un HOST compatibile:
+Dalla directory di un HOST compatibile, dopo l’indicizzazione del tag:
 
 ```bash
 clear
-composer require myvue/framework:1.2.0-beta.1
+composer require myvue/framework:1.2.0-beta.2
 php artisan myvue:install --dry-run
-php artisan myvue:install
-php artisan myvue:status
-php artisan myvue:doctor
 ```
 
-L’installer non crea automaticamente utenti o Gate amministrativi. Configurazioni,
-policy, storage e database restano responsabilità HOST. Prima di applicare un piano
-su un progetto esistente, effettuare un backup e revisionare le operazioni proposte.
-Per versioni successive: aggiornamento Composer mirato, poi `myvue:update --dry-run`
-e `myvue:update`, in un nuovo processo PHP. [Procedura completa](INSTALLATION.md).
+Revisionare il piano e i consensi prima di applicarlo; autenticazione, Gate,
+backup e migration restano responsabilità HOST. [Procedura completa](INSTALLATION.md).
+Per aggiornare un’installazione esistente:
 
-Alias frontend `@MyVueFramework` sulla directory del pacchetto
-`vendor/myvue/framework/resources/js` (adeguare un eventuale vendor custom), con
-scansione Tailwind dei sorgenti e dipendenze del profilo scelto:
+```bash
+clear
+composer require myvue/framework:1.2.0-beta.2 --with-dependencies
+php artisan myvue:update --dry-run
+```
+
+Dopo approvazione del piano eseguire myvue:update, poi status e doctor in un nuovo
+processo PHP. Nessuna migration è autorizzata implicitamente da un aggiornamento
+Composer. Conservare il backup dell’applicativo prima del passaggio.
+
+## Primo componente
 
 ```vue
 <script setup>
 import MyButton from '@MyVueFramework/UI/MyButton.vue'
 </script>
-
-<template>
-    <MyButton>Salva</MyButton>
-</template>
+<template><MyButton>Salva</MyButton></template>
 ```
 
-Per MyTheme importare il CSS del pacchetto, inizializzare MyTheme ed eseguire
-`@myvueTheme` prima di `@vite`, come descritto nelle [API tema](THEME_API.md).
+Configurare l’alias @MyVueFramework verso resources/js del pacchetto. Il tema usa
+il CSS del pacchetto, MyTheme.init e @myvueTheme prima di @vite: [API](THEME_API.md).
+La guida MyWiki contiene esempi reali; non esegue codice arbitrario dai documenti.
 
-## Limiti sperimentali
+## PDF: opzionale e non pronto per un deployment generico
 
-Build di produzione, scadenza effettiva delle sessioni, matrice completa degli
-endpoint amministrativi, temi e guasti non sono certificati globalmente.
-Development Mode conserva i manifest e il checkout; non garantisce rollback atomico
-di vendor né ripristina database. LEGACY non include sorgenti storici privati.
+L’uso dei componenti o della guida non richiede Python, WeasyPrint, Bubblewrap,
+font server o worker. pdf_render è false per default. PdfService0.2.1 rifiuta la
+configurazione senza lanciatore fidato; non esegue un renderer diretto alternativo.
+Nessun runtime o binario viene distribuito/installato automaticamente.
 
-Il backend MyWiki non è disponibile: non usare il frontend Wiki con HTML non
-fidato senza backend, sanitizzazione e policy HOST. Documentazione resta opzionale
-ed esclusa dal profilo beta raccomandato: l’aggiornamento di un allegato presenta
-un rischio noto di perdita del precedente file in caso di guasto. DigitalSign
-riconosce strutture PDF, **non verifica crittograficamente** firme o certificati.
-LDAP richiede verifica HOST di connessione/TLS; lo storage non è un’API pubblica
-per percorsi arbitrari. Isolamento grafico MyTheme rispetto all’HOST rinviato.
+WeasyPrint70.0 è stato qualificato in ambiente isolato. L’infrastruttura per-HOST
+richiede identità/policy/staging privati e Bubblewrap corretto e qualificato.
+Il riferimento indipendente0.13.1 ha sorgenti autenticati; la build è sospesa per
+Meson/libcap development mancanti. Generazione sotto le nuove policy FPM/worker,
+separazione e rollback amministrativo rimangono da verificare. I tool deployment
+sono modelli sperimentali da revisionare e qualificare prima dell’applicazione,
+non configuratori di sistema invocati dall’installer. [PDF Deployment](PDF_DEPLOYMENT.md).
 
-## Principi e obiettivi evolutivi
+## Sicurezza e limiti
 
-**Native First: configurazione visuale → generazione di codice nativo → esecuzione
-nativa.** Valorizzare gli strumenti Laravel, generare codice leggibile e versionabile,
-usare JSON per interscambio e database per dati realmente dinamici. L’editor visuale
-non deve essere necessario durante l’esecuzione ordinaria.
+- Backend sempre autorità: nessun privilegio viene attribuito mostrando una voce di menu.
+- LDAP mantiene origini esplicite, precedenza LOCAL deterministica e provisioning HOST opt-in; niente password LDAP persistite o fusioni implicite.
+- HTML storico richiede contenuti fidati o sanificati dall’HOST. MyWiki JSON non rende sicuro un renderer HTML esterno arbitrario.
+- Nessuna ACTION, collaborazione simultanea, Garbage Collection automatica o nuovo renderer PDF alternativo.
+- DigitalSign riconosce strutture PDF: non verifica crittograficamente firme/certificati.
+- Development Mode non promette atomicità dell’intero vendor e non ripristina database.
+- Le personalizzazioni dell’HOST richiedono collaudo sul proprio ambiente; la beta non è una certificazione di produzione.
 
-Lo standard UX richiede funzioni comprensibili anche dopo due anni di inattività:
-default, valore/origine attuali, effetti e momento di applicazione, esempi, ripristino
-ed errori chiari, con assistenza contestuale.
+## Riferimenti
 
-LOCAL/LDAP unificati, MyMail, MyUsers/MyGroups, autorizzazioni centralizzate,
-ADMIN/DEVELOPER, account di bootstrap, MyAdmin/MyDeveloper e gestione visuale di
-rotte/pagine/menu sono **obiettivi futuri, non funzionalità della beta**. Richiedono
-progettazione dedicata; non sono automaticamente prerequisiti della stabile 1.2.0.
-MyWiki sarà l’infrastruttura documentale e contestuale, senza un secondo motore MyDocs.
-[Roadmap](ROADMAP.md) e [backlog](BACKLOG.md).
+[Core](CORE_API.md) · [Autenticazione e Mail](AUTH_MAIL_API.md) ·
+[Gruppi](GROUPS_API.md) · [Amministrazione](ADMINISTRATION_API.md) ·
+[MyTheme](THEME_API.md) · [ApplicationDesign](APPLICATION_DESIGN_API.md) ·
+[MyWiki](WIKI_API.md) · [PDF](PDF_API.md) · [Development Mode](DEVELOPMENT_MODE.md) ·
+[Changelog](CHANGELOG.md) · [Sicurezza](SECURITY.md) · [Attribuzioni](THIRD_PARTY_NOTICES.md).
 
-## Documentazione e licenza
-
-- [Installazione, aggiornamento e pubblicazione](INSTALLATION.md).
-- [Development Mode](DEVELOPMENT_MODE.md) e [LEGACY](LEGACY_INSTALLER_API.md).
-- [API Core](CORE_API.md), [componenti base](BASIC_COMPONENTS_API.md), [layout](LAYOUT_COMPONENTS_API.md), [tema](THEME_API.md).
-- [Modali](MODAL_API.md), [document viewer](DOCUMENT_VIEWER_API.md), [icone](ICONS_API.md).
-- [Changelog e note beta](CHANGELOG.md), [segnalazioni di sicurezza](SECURITY.md).
-
-[MIT](LICENSE), copyright 2026 ottaviane. I materiali di terzi mantengono le proprie
-licenze e attribuzioni: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-Nessuna disponibilità su GitHub/Packagist è implicita nella preparazione locale.
+Codice originale MIT. Le risorse terze mantengono le proprie licenze.

@@ -1,7 +1,7 @@
 <?php
 /**
  * File: src/Config/ConfigContext.php
- * Versione componente: 0.1.0 — Aggiornamento: 2026-12-04
+ * Versione componente: 0.4.0 — Aggiornamento: 2026-12-07
  * Attore verificato dagli adapter, mai dal body; Gate HOST e console opt-in. Nessuna FK User.
  */
 namespace MyVueFramework\Config;
@@ -37,11 +37,41 @@ final class ConfigContext
         try { return $operation(); } finally { self::$consoleChannel = $previous; }
     }
 
+    public function principal(): ?\Illuminate\Contracts\Auth\Authenticatable { return $this->user; }
+    public function authorizeChanges(array $changes): void
+    {
+        if(!config('myvue-framework.groups.enabled')){ $this->authorize('manage'); return; }
+        if ($this->channel === 'http' && config('myvue-framework.administration.enabled')) {
+            $this->authorize('manage');
+            $privileges = app(\MyVueFramework\Administration\AdministrativePrivileges::class);
+            foreach ($changes as $change) {
+                $definition = app(ConfigCatalog::class)->get($change['key'] ?? '');
+                if (!$privileges->configAllowed($this->user, $definition)) throw new ConfigException('forbidden', 403, [$definition['key']]);
+            }
+            return;
+        }
+        $onlyGroups = $changes && !array_filter($changes, fn($c)=>!in_array($c['key']??null,\MyVueFramework\Groups\GroupsService::developerKeys(),true));
+        if ($this->channel==='http' && $onlyGroups) {
+            app(\MyVueFramework\Groups\GroupsService::class)->authorize($this->user,'developer');
+            return;
+        }
+        $this->authorize('manage');
+    }
+
     public function authorize(string $action): void
     {
         if ($this->channel !== 'http') {
             if (config('myvue-framework.config.console_writes', false) === true) return;
         } else {
+            if(config('myvue-framework.administration.enabled')) {
+                $ability=config('myvue-framework.config.abilities.'.$action);
+                if (is_string($ability) && $ability!=='' && Gate::has($ability) && !Gate::forUser($this->user)->allows($ability)) throw new ConfigException('forbidden',403);
+                $groups=app(\MyVueFramework\Groups\GroupsService::class);
+                if($groups->isDeveloper($this->user)) return;
+                $privileges=app(\MyVueFramework\Administration\AdministrativePrivileges::class);
+                foreach(app(ConfigCatalog::class)->all() as $definition) if($privileges->configAllowed($this->user,$definition)) return;
+                throw new ConfigException('forbidden',403);
+            }
             $ability = config('myvue-framework.config.abilities.'.$action);
             if ($this->user && is_string($ability) && $ability !== '' && Gate::forUser($this->user)->allows($ability)) return;
         }

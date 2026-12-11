@@ -1,12 +1,13 @@
 /*
  * File: resources/js/Session/useMySession.js
- * Versione componente: 1.1.0
- * Aggiornamento: 2026-12-04
+ * Versione componente: 1.1.1
+ * Aggiornamento: 2026-12-07
  * Provenienza: Legacy/3/MyFramework/1.1.4/Session/useMySession.js
  * Versione storica di riferimento: 1.0.0
  * Scopo: Composable Vue per usare MySession nei componenti.
  * Dipendenze: vue, ./MySession.js
  * Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
+ * Consolidamento 1.1.1: cleanup della sottoscrizione globale al ricambio HMR.
  */
 /*
 |--------------------------------------------------------------------------
@@ -106,3 +107,4 @@ export function useMySession(options = {}) {
         configure: options => MySession.configure(options),
     }
 }
+if (import.meta.hot) import.meta.hot.dispose(() => { unsubscribe?.(); unsubscribe = null })

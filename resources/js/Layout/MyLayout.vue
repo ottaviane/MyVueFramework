@@ -1,15 +1,17 @@
 <!--
 File: resources/js/Layout/MyLayout.vue
-Versione componente: 1.6.0
-Aggiornamento: 2026-12-05
+Versione componente: 1.10.1
+Aggiornamento: 2026-12-07
 MyConfig: default generali reattivi; props esplicite e API originali preservati.
 Provenienza: Legacy/3/MyFramework/1.1.4/Layout/MyLayout.vue
 Versione storica di riferimento: 1.2.0
-Scopo: Layout generico del framework MyVueFramework.
+Scopo: Layout generico con accesso Admin nativo, showAdmin=true, da MyInertia/MyGroups.
+Logout: protocollo frontend MyAuth verso rotte HOST, guard e feedback immediato, nessun backend imposto.
 Dipendenze: vue, @inertiajs/vue3, ./ApplicationLogo.vue, ./Dropdown.vue, ./DropdownLink.vue, ./NavLink.vue, ./ResponsiveNavLink.vue, ../Session/MySession.js, ../Session/MySessionIndicator.vue, ../Alert/MyAlertContainer.vue, ../Modal/MyModalContainer.vue, ../DocumentViewer/MyDocumentViewer.vue, ../Events/useMyEvents.js, ../Auth/useMyAuth.js, ../Session/useMySession.js, ../Data/useMyDataApp.js
 Adattamento: Rimossi import dei dropdown dell’host; aggiunti componenti locali e punti di sostituzione tramite props.
 Adattamento: Conservati sottomenu desktop/mobile, transizioni, contenitori globali e alias AppLogo presente nelle versioni precedenti.
 Nuove props: routeResolver=null, dropdownComponent=null, dropdownLinkComponent=null, AppLogo=null (alias storico).
+Correzione 1.9.1: import useMyBusy nello script setup; montaggio browser e console verificati.
 Correzione 1.3.2: un solo sottomenu desktop; chiusura su uscita dall’area, esterno, Escape e selezione.
 Correzione 1.3.1: il timeout mobile legge expiresIn dal composable esistente, senza nuovo stato.
 Le props, gli eventi e gli slot preesistenti sono conservati nel codice recuperato.
@@ -19,7 +21,9 @@ Contrasto: foreground coerenti con le superfici; eredità intenzionale e stati s
 API: LAYOUT_COMPONENTS_API.md#mylayout. manageSession=true preserva il monitor; false osserva soltanto e non avvia/ferma polling.
 -->
 <script setup>
+import { useMyBusy } from '../Busy/useMyBusy.js'
 import '../Theme/bootstrap.js'
+import { useMyInertiaBridge } from '../Inertia/useMyInertiaBridge.js'
 import { useMyConfigProps } from '../Config/useMyConfig.js'
 
 /**
@@ -48,6 +52,10 @@ import Dropdown from './Dropdown.vue'
 import DropdownLink from './DropdownLink.vue'
 import NavLink from './NavLink.vue'
 import ResponsiveNavLink from './ResponsiveNavLink.vue'
+import MyMenu from '../Navigation/MyMenu.vue'
+import { useMyMenu } from '../Navigation/useNavigation.js'
+import { useMyGroups } from '../Groups/useMyGroups.js'
+import { adminDestination, containsAdminDestination } from './adminNavigation.js'
 import MyConfig from '../Config/MyConfig.js'
 import MySession from '../Session/MySession.js'
 import MySessionIndicator from '../Session/MySessionIndicator.vue'
@@ -63,9 +71,7 @@ import { useMyDataApp } from '../Data/useMyDataApp.js'
 /************************ PAGE **********************************/
 
 const page = usePage()
-watch(() => page.props?.myvueConfig, configuration => {
-    if (configuration) MyConfig.configure({ ...configuration, personalEnabled: !!(page.props?.auth?.user ?? page.props?.user) })
-}, { immediate: true })
+const inertia = useMyInertiaBridge()
 provideMySessionOwner()
 const route = (...args) => (props.routeResolver ?? globalThis.route)(...args)
 
@@ -120,6 +126,9 @@ const rawProps = defineProps({
         default: true,
     },
 
+    // Controllo presentazionale: non attribuisce mai autorizzazioni.
+    showAdmin: { type: Boolean, default: true },
+
     showSessionTimeout: {
         type: Boolean,
         default: false,
@@ -151,6 +160,9 @@ const rawProps = defineProps({
         default: false,
     },
 
+    menu: { type: [String, Array], default: null },
+    sidebarMenu: { type: [String, Array], default: null },
+    userMenu: { type: [String, Array], default: null },
     vociDiMenu: {
         type: Array,
         default: () => [
@@ -175,7 +187,7 @@ const rawProps = defineProps({
         ],
     },
 })
-const props = useMyConfigProps(rawProps, {"fixedLayout":"layout.fixed","showSessionTimeout":"layout.show_session_timeout","backgroundOverlay":"layout.background_overlay","sessionInterval":"layout.session_interval_ms"})
+const props = useMyConfigProps(rawProps, {"showAdmin":"layout.show_admin","fixedLayout":"layout.fixed","showSessionTimeout":"layout.show_session_timeout","backgroundOverlay":"layout.background_overlay","sessionInterval":"layout.session_interval_ms"})
 
 /************************ EMITS **********************************/
 
@@ -199,6 +211,9 @@ const emit = defineEmits([
 
 const myEvents = useMyEvents()
 const myAuth = useMyAuth()
+const logoutPending=ref(false)
+const busyArea=ref(null), busyFocus=ref(null)
+const operations=useMyBusy(null,null,{blockingScope:'application',areaRef:busyArea,focusRef:busyFocus})
 
 const warningBelow = computed(() => MyConfig.resolve('session.warning_below_seconds', { fallback: 300 }))
 bindMySessionConfig(() => props.manageSession ? { interval: props.sessionInterval, warningBelow: warningBelow.value } : {})
@@ -238,7 +253,7 @@ const appTitle = computed(() => {
 })
 
 const user = computed(() => {
-    return page.props?.auth?.user ?? null
+    return inertia.user.value ?? null
 })
 
 const isAuthenticated = computed(() => {
@@ -248,6 +263,17 @@ const isAuthenticated = computed(() => {
 const remainingSeconds = computed(() => {
     return mySession.expiresIn.value
 })
+
+const groups = useMyGroups()
+const mainMenu = useMyMenu(() => props.menu)
+const sideMenu = useMyMenu(() => props.sidebarMenu)
+const accountMenu = useMyMenu(() => props.userMenu)
+const adminHref = computed(() => adminDestination(inertia.administration.value, groups))
+const showNativeAdmin = computed(() => props.showAdmin && adminHref.value && !containsAdminDestination([
+    ...(props.menu === null ? visibleMenuItems.value : mainMenu.items.value),
+    ...sideMenu.items.value, ...accountMenu.items.value,
+], adminHref.value, route))
+const adminActive = computed(() => adminHref.value && page.url.split('?')[0].replace(/\/$/,'') === adminHref.value.replace(/\/$/,''))
 
 const visibleMenuItems = computed(() => {
     return props.vociDiMenu.filter(item => item.visible !== false)
@@ -371,48 +397,21 @@ function goToLogin() {
 }
 
 async function logout() {
-    emit('before-logout')
-    myEvents.emit?.('my-layout:before-logout')
-
-    try {
-        const keysToReset = Array.isArray(props.resetDataOnLogout)
-            ? props.resetDataOnLogout
-            : []
-
-        console.debug('[MyLayout]->logout() keysToReset', keysToReset)
-
-        for (const key of keysToReset) {
-            myDataApp.remove?.(key)
-        }
-
-        myAuth.beforeLogout?.()
-
-        router.post(route(props.logoutRoute || 'logout'), {}, {
-            preserveScroll: false,
-
-            onSuccess: () => {
-                emit('logout-success')
-                emit('logout')
-                myEvents.emit?.('my-layout:logout-success')
-            },
-
-            onError: (errors) => {
-                console.error('Errore logout Inertia', errors)
-
-                emit('logout-error', errors)
-                myEvents.emit?.('my-layout:logout-error', errors)
-            },
-
-            onFinish: () => {
-                console.log('Logout request completata')
+    if(logoutPending.value)return
+    logoutPending.value=true
+    emit('before-logout');myEvents.emit?.('my-layout:before-logout')
+    try{
+        for(const key of Array.isArray(props.resetDataOnLogout)?props.resetDataOnLogout:[])myDataApp.remove?.(key)
+        // Lo stesso protocollo usa le rotte HOST: non richiede MyAuth backend né Fortify.
+        const started=myAuth.logout({url:route(props.logoutRoute||'logout'),preserveScroll:false,
+            onComplete:result=>{
+                logoutPending.value=false
+                if(result.outcome==='success'){emit('logout-success');emit('logout');myEvents.emit?.('my-layout:logout-success')}
+                else{const error={reason:result.reason,outcome:result.outcome,httpStatus:result.httpStatus};emit('logout-error',error);myEvents.emit?.('my-layout:logout-error',error)}
             },
         })
-    } catch (error) {
-        console.error('Errore funzione logout', error)
-
-        emit('logout-error', error)
-        myEvents.emit?.('my-layout:logout-error', error)
-    }
+        if(started===false)logoutPending.value=false
+    }catch{logoutPending.value=false;const error={reason:'exception',outcome:'unverified'};emit('logout-error',error);myEvents.emit?.('my-layout:logout-error',error)}
 }
 
 function handleSessionExpired(payload = null) {
@@ -445,7 +444,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div
+    <div data-myvue-root
         class="relative text-my-text"
         :class="[
             props.fixedLayout
@@ -469,6 +468,8 @@ onUnmounted(() => {
         />
 
         <!-- GLOBAL CONTAINERS -->
+        <p v-if="operations.state.enabled" role="status" aria-live="polite" class="sr-only">{{ operations.message.value }}{{ operations.state.longRunning ? ' L’operazione richiede più tempo; attendi senza ripetere il comando.' : '' }}</p>
+        <p v-if="operations.state.longRunning" role="status" class="fixed right-3 top-3 z-[9997] max-w-sm rounded border border-my-border bg-my-surface px-3 py-2 text-sm text-my-text shadow">L’operazione richiede più tempo. Attendi senza ripetere il comando.</p>
         <MyAlertContainer />
         <MyModalContainer />
         <MyDocumentViewer />
@@ -512,8 +513,13 @@ onUnmounted(() => {
                                 </Link>
                             </div>
 
+                            <!-- MyMenu opt-in; configurazioni storiche vociDiMenu conservate. -->
+                            <MyMenu v-if="menu !== null" :menu="menu" :resolved-items="mainMenu.items.value" orientation="horizontal" label="Navigazione principale" class="hidden sm:block" />
+                            <div v-if="showNativeAdmin" class="hidden h-16 items-center sm:ms-6 sm:flex">
+                                <NavLink :href="adminHref" :active="!!adminActive">Admin</NavLink>
+                            </div>
                             <!-- DESKTOP NAV -->
-                            <div class="hidden h-16 space-x-8 sm:-my-px sm:ms-10 sm:flex sm:items-center">
+                            <div v-if="menu === null" class="hidden h-16 space-x-8 sm:-my-px sm:ms-10 sm:flex sm:items-center">
                                 <div
                                     v-for="item in visibleMenuItems"
                                     :key="item.label"
@@ -604,6 +610,7 @@ onUnmounted(() => {
                                     </template>
 
                                     <template #content>
+                                        <MyMenu v-if="userMenu !== null" :menu="userMenu" :resolved-items="accountMenu.items.value" label="Menu utente" />
                                         <slot name="user-menu-before" />
 
                                         <component :is="dropdownLinkComponent || DropdownLink" :href="route(profileRoute)">
@@ -612,9 +619,9 @@ onUnmounted(() => {
 
                                         <component :is="dropdownLinkComponent || DropdownLink"
                                             as="button"
-                                            @click="logout"
+                                            :disabled="logoutPending" :aria-busy="logoutPending || undefined" @click="logout"
                                         >
-                                            Logout
+                                            {{ logoutPending ? 'Uscita in corso…' : 'Logout' }}
                                         </component>
 
                                         <slot name="user-menu-after" />
@@ -677,7 +684,9 @@ onUnmounted(() => {
                     v-show="showingNavigationDropdown"
                     class="bg-my-surface text-my-text sm:hidden"
                 >
-                    <div class="space-y-1 pb-3 pt-2">
+                    <ResponsiveNavLink v-if="showNativeAdmin" :href="adminHref" :active="!!adminActive" @click="showingNavigationDropdown = false">Admin</ResponsiveNavLink>
+                    <MyMenu v-if="menu !== null" :menu="menu" :resolved-items="mainMenu.items.value" label="Navigazione mobile" @navigate="showingNavigationDropdown = false" />
+                    <div v-if="menu === null" class="space-y-1 pb-3 pt-2">
                         <ResponsiveNavLink
                             v-for="item in visibleMenuItems"
                             :key="item.label"
@@ -729,6 +738,7 @@ onUnmounted(() => {
                         </div>
 
                         <div class="mt-3 space-y-1">
+                            <MyMenu v-if="userMenu !== null" :menu="userMenu" :resolved-items="accountMenu.items.value" label="Menu utente mobile" />
                             <slot name="mobile-user-menu-before" />
 
                             <ResponsiveNavLink :href="route(profileRoute)">
@@ -737,9 +747,9 @@ onUnmounted(() => {
 
                             <ResponsiveNavLink
                                 as="button"
-                                @click="logout"
+                                :disabled="logoutPending" :aria-busy="logoutPending || undefined" @click="logout"
                             >
-                                Logout
+                                {{ logoutPending ? 'Uscita in corso…' : 'Logout' }}
                             </ResponsiveNavLink>
 
                             <slot name="mobile-user-menu-after" />
@@ -760,6 +770,7 @@ onUnmounted(() => {
 
             <!-- PAGE CONTENT -->
             <main
+                :aria-busy="operations.state.operations.some(o=>o.mode!=='silent') || undefined"
                 :class="[
                     props.fixedLayout
                         ? 'relative z-0 min-h-0 flex-1 overflow-y-auto'
@@ -767,7 +778,11 @@ onUnmounted(() => {
                     backgroundImage ? 'bg-transparent' : ''
                 ]"
             >
-                <slot />
+                <div v-if="operations.blocking.value" ref="busyFocus" tabindex="-1" role="status" aria-live="polite" class="absolute inset-0 z-40 grid place-items-center bg-my-overlay text-my-text"><span class="rounded bg-my-surface px-4 py-3">{{ operations.message.value || 'Operazione in corso…' }}</span></div>
+                <div ref="busyArea" class="contents" :inert="operations.blocking.value || undefined">
+                <div v-if="sidebarMenu !== null" class="flex min-h-full flex-col gap-3 md:flex-row"><aside class="shrink-0 md:w-64"><MyMenu :menu="sidebarMenu" :resolved-items="sideMenu.items.value" label="Navigazione laterale" /></aside><div class="min-w-0 flex-1"><slot /></div></div>
+                <slot v-else />
+                </div>
             </main>
 
             <!-- FOOTER DEBUG -->

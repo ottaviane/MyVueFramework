@@ -1,8 +1,8 @@
 <?php
 /**
  * File: src/Services/Installer/ConfigurationService.php
- * Versione componente: 0.1.0
- * Aggiornamento: 2026-12-02
+ * Versione componente: 0.2.0
+ * Aggiornamento: 2026-12-06
  * Scopo: Gestione additiva dei default e dei flag moduli, senza riscrivere il PHP personalizzato dell’host.
  * API e limiti documentati in INSTALLATION.md.
  * Destinazione framework: 1.2.0 in sviluppo; collaudo manuale da eseguire.
@@ -12,7 +12,7 @@ namespace MyVueFramework\Services\Installer;
 
 class ConfigurationService
 {
-    public function defaults(): array { return require dirname(__DIR__, 3).'/config/myvue-framework.php'; }
+    public function defaults(): array { $defaults=require dirname(__DIR__,3).'/config/myvue-framework.php'; $profile=config('myvue-administration.framework',[]); return is_array($profile)?array_replace_recursive($defaults,$profile):$defaults; }
 
     /** Aggiunge soltanto chiavi mancanti; liste e valori HOST sono preservati integralmente. */
     public static function fillMissing(array $current, array $defaults): array

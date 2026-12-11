@@ -1,7 +1,7 @@
 <?php
 /**
  * File: src/Services/Installer/HostIntegrator.php
- * Versione componente: 0.1.3 — Aggiornamento: 2026-12-05
+ * Versione componente: 0.5.1 — Aggiornamento: 2026-12-08
  * Scopo: Piano opt-in di un'area HOST Vue/Inertia autonoma per NEW/EXISTING.
  * Nessuna copia di componenti Package, account, model, DB o policy amministrativa imposti.
  * Riusa SafeFileWriter e stub; preserva entry/layout/rotte esistenti. API: INSTALLATION.md.
@@ -17,6 +17,9 @@ class HostIntegrator
     public const MIDDLEWARE = 'app/Http/Middleware/MyVueHandleInertiaRequests.php';
 
     private const TEMPLATES = [
+            'resources/js/Pages/MyVue/Wiki.vue' => 'Wiki.vue.stub',
+            'resources/js/Pages/MyVue/Administration.vue' => 'Administration.vue.stub',
+            'resources/js/Pages/MyVue/Auth.vue' => 'Auth.vue.stub',
             self::ENTRY => 'app.js.stub',
             'resources/views/myvue.blade.php' => 'app.blade.php.stub',
             self::MIDDLEWARE => 'Middleware.php.stub',
@@ -30,8 +33,13 @@ class HostIntegrator
 
     public function __construct(private SafeFileWriter $files, private FrontendIntegrator $frontend) {}
 
-    public function defaults(array $defaults): array
+    public function defaults(array $defaults, string $scenario = 'new'): array
     {
+        $defaults['wiki']['page']='MyVue/Wiki';
+        $defaults['wiki']['routes']['middleware'][]='App\\Http\\Middleware\\MyVueHandleInertiaRequests';
+        $defaults['theme']['target'] = $scenario === 'new' ? 'document' : 'scoped';
+        $defaults['administration']['middleware'][] = 'App\\Http\\Middleware\\MyVueHandleInertiaRequests';
+        $defaults['auth']['managed']['page'] = 'MyVue/Auth';
         $defaults['config']['routes']['prefix'] = self::CONFIG_API_PREFIX;
         $defaults['auth']['login_page'] = 'MyVue/Login';
         $defaults['auth']['success_redirect'] = '/myvue';
@@ -47,7 +55,11 @@ class HostIntegrator
         $manifest = json_decode(file_get_contents($this->files->path('composer.json')), true, 512, JSON_THROW_ON_ERROR);
         if (rtrim($manifest['autoload']['psr-4']['App\\'] ?? '', '/') !== 'app') return [$this->files->blocked('host:bootstrap', 'Namespace App non standard: predisporre manualmente il middleware HOST.')];
         $layout = in_array('layout', $selection, true);
+        $busy=in_array('busy',$selection,true)&&in_array('busy',$allowed,true);
         $tokens = [
+            '{{BUSY_PROGRESS}}'=>$busy?"{ delay:150, color:'var(--my-primary)', showSpinner:false }":'{}',
+            '{{BUSY_EARLY_INIT}}'=>$busy?'MyBusy.init({ axios, router })':'// Registro MyBusy non attivo.',
+            '{{BUSY_INIT}}'=>$busy?'MyBusy.init({ axios, router, progress, ownsInertiaProgress:true })':'// MyBusy non attivo: progress Inertia HOST preservato.',
             '{{CSS_ENTRY}}' => var_export($paths['css'], true),
             '{{LAYOUT_IMPORT}}' => $layout ? "import MyLayout from '@MyVueFramework/Layout/MyLayout.vue'" : '',
             '{{LAYOUT_COMPONENT}}' => $layout ? 'MyLayout' : "'main'",
@@ -57,6 +69,7 @@ class HostIntegrator
         if ($prefixOperation) $operations[] = $prefixOperation;
         $movingConfigApi = $prefixOperation && $prefixOperation['status'] === 'MODIFY';
         foreach (self::TEMPLATES as $path => $stub) {
+            if($stub==='Wiki.vue.stub'&&!in_array('wiki',$selection,true))continue;
             $op = $this->files->operation($path, $this->frontend->stub('host/'.$stub, $tokens), 'Area HOST dedicata: solo file assenti o generati non personalizzati.', true, $state);
             if ($op['status'] === 'BLOCKED' && isset($state['hashes'][$path]) && is_file($this->files->path($path))) {
                 $current = file_get_contents($this->files->path($path));

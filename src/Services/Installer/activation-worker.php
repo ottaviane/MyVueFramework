@@ -1,7 +1,7 @@
 <?php
 /**
  * File: src/Services/Installer/activation-worker.php
- * Versione componente: 0.1.0 — Aggiornamento: 2026-12-06
+ * Versione componente: 0.1.1 — Aggiornamento: 2026-12-08
  * Scopo: worker CLI interno, in sola lettura, per il piano flag dopo migration autorizzate.
  * Avvio esclusivo tramite InstallerService::freshActivation; nessun comando pubblico nuovo.
  * Bootstrap HOST reale, stesso pianificatore install/update; risposta limitata e non persistita.
@@ -30,7 +30,7 @@ try {
     $requirements = $app->make(\MyVueFramework\Services\Installer\DependencyManager::class)->inspect($input['selection'], $input['frontend']);
     $requirements = array_map(fn ($row) => array_intersect_key($row, array_flip(['manager', 'name', 'modules', 'status'])), $requirements);
     $result = ['operation' => $flags[0], 'blocked' => $plan['blocked'], 'modules' => $plan['modules'],
-        'selected' => $plan['selected'], 'requirements' => $requirements];
+        'selected' => $plan['selected'], 'requirements' => $requirements, 'manual' => $plan['manual']];
     ob_end_clean();
     echo json_encode($result, JSON_THROW_ON_ERROR);
 } catch (\Throwable) {

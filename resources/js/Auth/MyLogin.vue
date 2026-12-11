@@ -1,16 +1,19 @@
 <!--
 File: resources/js/Auth/MyLogin.vue
-Versione componente: 1.1.1
-Aggiornamento: 2026-12-04
+Versione componente: 1.4.1
+Aggiornamento: 2026-12-07
 Provenienza: Legacy/3/MyFramework/1.1.4/Auth/MyLogin.vue
 Versione storica di riferimento: 1.0.2
-Scopo: --------------------------------------------------------------------------
+Scopo: Form login riutilizzabile, tema semantico, capacità native LOCAL/LDAP opzionali.
 Dipendenze: vue
 Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
 MyTheme: colori semantici da token CSS; props/slot/classi HOST esplicite restano punti di personalizzazione.
 Contrasto: foreground coerenti con le superfici; eredità intenzionale e stati senza opacità del testo.
+Gestione opzionale: capabilities pubbliche LOCAL/LDAP, v-model:remember false; link account nativi.
+Identificativo unico da MyConfig/capabilities: email, username o both. Email mai troncate; cleanUsernameDomain solo esplicito in modalità username.
 -->
 <script setup>
+import { useMyBusy } from '../Busy/useMyBusy.js'
 import '../Theme/bootstrap.js'
 /*
 |--------------------------------------------------------------------------
@@ -43,7 +46,8 @@ import '../Theme/bootstrap.js'
 |--------------------------------------------------------------------------
 */
 
-import { ref } from 'vue'
+import { ref, computed, getCurrentInstance } from 'vue'
+import MyConfig from '../Config/MyConfig.js'
 
 
 /*
@@ -52,7 +56,10 @@ import { ref } from 'vue'
 |--------------------------------------------------------------------------
 */
 
+const authBusy=useMyBusy('auth')
+const instance = getCurrentInstance()
 const props = defineProps({
+    capabilities: { type: Object, default: null },
 
     appName: {
         type: String,
@@ -76,7 +83,7 @@ const props = defineProps({
 
     usernamePlaceholder: {
         type: String,
-        default: 'es: nome.cognome',
+        default: null,
     },
 
     passwordPlaceholder: {
@@ -91,7 +98,7 @@ const props = defineProps({
     |
     | Se true:
     |
-    |   mario.rossi@vigilfuoco.it
+    |   mario.rossi@example.test
     |
     | diventa al commit:
     |
@@ -124,6 +131,8 @@ const username = defineModel(
 )
 
 
+const remember = defineModel('remember', { type: Boolean, default: false })
+
 const password = defineModel(
     'password',
     {
@@ -152,6 +161,10 @@ const emit = defineEmits([
 
 const showPass = ref(false)
 
+const identifierId = `myvue-login-identifier-${instance.uid}`
+const identifierMode = computed(() => (MyConfig.state.status === 'ready' ? MyConfig.resolve('auth.login_identifier') : props.capabilities?.loginIdentifier) ?? MyConfig.resolve('auth.login_identifier') ?? 'both')
+const identifierLabel = computed(() => ({ email: 'Email', username: 'Username', both: 'Username o email' })[identifierMode.value] ?? 'Username o email')
+const identifierPlaceholder = computed(() => props.usernamePlaceholder ?? identifierLabel.value)
 const usernameInput = ref(null)
 
 
@@ -176,7 +189,8 @@ function prepareUsername() {
     let value = username.value?.trim() ?? ''
 
 
-    if (props.cleanUsernameDomain) {
+    const explicit = Object.hasOwn(instance.vnode.props ?? {}, 'cleanUsernameDomain') || Object.hasOwn(instance.vnode.props ?? {}, 'clean-username-domain')
+    if (identifierMode.value === 'username' && props.cleanUsernameDomain && explicit) {
 
         value = value
             .split('@')[0]
@@ -213,7 +227,7 @@ function prepareUsername() {
 
 function submit() {
 
-    if (props.logging) {
+    if ((props.logging || authBusy.busy.value)) {
         return
     }
 
@@ -224,9 +238,9 @@ function submit() {
 
 <template>
 
-    <div
+    <div data-myvue-root
         class="
-            relative
+            my-login relative
             flex
             min-h-[calc(100vh-4rem)]
             flex-col
@@ -244,7 +258,7 @@ function submit() {
         <transition name="my-login-fade">
 
             <div
-                v-if="logging"
+                v-if="logging || authBusy.busy.value"
                 class="
                     absolute
                     inset-0
@@ -390,6 +404,7 @@ function submit() {
                 <div class="mb-5">
 
                     <label
+                        :for="identifierId"
                         class="
                             mb-2
                             block
@@ -398,9 +413,11 @@ function submit() {
                             text-current
                         "
                     >
-                        Username
+                        {{ identifierLabel }}
                     </label>
 
+
+                    <p v-if="identifierMode === 'both' && capabilities?.usernameAvailable === false" class="mb-2 text-sm text-my-muted">Lo username non è ancora predisposto dall’applicativo: usa l’email.</p>
 
                     <div class="relative">
 
@@ -426,14 +443,18 @@ function submit() {
 
 
                         <input
+                            :id="identifierId"
                             ref="usernameInput"
                             v-model="username"
-                            type="text"
+                            :type="identifierMode === 'email' ? 'email' : 'text'"
+                            :aria-label="identifierLabel"
                             autocomplete="username"
+                            autocapitalize="none"
+                            :spellcheck="false"
                             required
                             autofocus
-                            :placeholder="usernamePlaceholder"
-                            :disabled="logging"
+                            :placeholder="identifierPlaceholder"
+                            :disabled="logging || authBusy.busy.value"
                             class="
                                 block
                                 w-full
@@ -508,7 +529,7 @@ function submit() {
                             autocomplete="current-password"
                             required
                             :placeholder="passwordPlaceholder"
-                            :disabled="logging"
+                            :disabled="logging || authBusy.busy.value"
                             class="
                                 block
                                 w-full
@@ -533,7 +554,7 @@ function submit() {
 
                         <button
                             type="button"
-                            :disabled="logging"
+                            :disabled="logging || authBusy.busy.value"
                             class="
                                 absolute
                                 inset-y-0
@@ -571,13 +592,22 @@ function submit() {
                 </div>
 
 
+                <p v-if="capabilities?.managed" class="mb-4 text-sm text-my-muted">{{ capabilities.message }}</p>
+                <label v-if="capabilities?.remember" class="mb-4 flex items-center gap-2 text-sm" title="Mantiene l’accesso tramite il cookie persistente Laravel. Evita questa opzione sui dispositivi condivisi.">
+                    <input v-model="remember" type="checkbox" :disabled="logging || authBusy.busy.value" /> Ricorda accesso
+                </label>
+                <nav v-if="capabilities?.managed" class="mb-4 flex flex-wrap gap-4 text-sm">
+                    <a v-if="capabilities.registration" :href="capabilities.endpoints?.register" class="underline">Crea un account</a>
+                    <a v-if="capabilities.resetPassword" :href="capabilities.endpoints?.['password.request']" class="underline">Password dimenticata?</a>
+                </nav>
+
                 <!-- ================================================= -->
                 <!-- SUBMIT -->
                 <!-- ================================================= -->
 
                 <button
                     type="submit"
-                    :disabled="logging"
+                    :disabled="logging || authBusy.busy.value"
                     @click="prepareUsername"
                     class="
                         inline-flex
@@ -602,7 +632,7 @@ function submit() {
                 >
 
                     <svg
-                        v-if="logging"
+                        v-if="logging || authBusy.busy.value"
                         class="h-5 w-5 animate-spin"
                         viewBox="0 0 24 24"
                         fill="none"
@@ -627,7 +657,7 @@ function submit() {
 
 
                     <span>
-                        {{ logging ? 'Attendere…' : 'Login' }}
+                        {{ (logging || authBusy.busy.value) ? 'Attendere…' : 'Login' }}
                     </span>
 
                 </button>

@@ -1,11 +1,11 @@
 <!--
 File: resources/js/Input/MySmartSelect.vue
-Versione componente: 1.2.0
-Aggiornamento: 2026-12-04
+Versione componente: 1.3.0
+Aggiornamento: 2026-12-07
 MyConfig: default generali reattivi; props esplicite e API originali preservati.
 Provenienza: Legacy/3/MyFramework/1.1.4/Input/MySmartSelect.vue
 Versione storica di riferimento: 1.1.2
-Scopo: --------------------------------------------------------------------------
+Scopo: Selezione ricercabile strict/smart/fuzzy con valori personalizzati opzionali; INPUT_API.md.
 Dipendenze: vue
 Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
 -->
@@ -39,7 +39,7 @@ Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
 import { useMyConfigProps } from '../Config/useMyConfig.js'
 
 
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 
 const model = defineModel({
@@ -687,7 +687,10 @@ function currentCommittedLabel() {
 }
 
 
+let blurTimer = null
+onBeforeUnmount(() => clearTimeout(blurTimer))
 function handleFocus() {
+    clearTimeout(blurTimer)
     search.value = currentCommittedLabel()
     open()
 }
@@ -705,7 +708,8 @@ function handleInput() {
 
 
 function handleBlur() {
-    window.setTimeout(() => {
+    clearTimeout(blurTimer)
+    blurTimer = window.setTimeout(() => {
         close()
 
         // Il testo non confermato viene scartato.
@@ -797,7 +801,7 @@ watch(search, () => {
 
 <template>
 
-    <div ref="rootRef" class="relative">
+    <div data-myvue-root ref="rootRef" class="relative">
 
         <!-- ========================================================= -->
         <!-- INPUT -->
@@ -808,14 +812,14 @@ watch(search, () => {
             :class="[
                 flat
                     ? 'bg-transparent'
-                    : 'rounded-md border bg-white shadow-sm',
+                    : 'rounded-md border bg-my-input-background shadow-sm',
                 !flat && normalizedError
-                    ? 'border-red-300 focus-within:border-red-600 focus-within:ring-1 focus-within:ring-red-600'
+                    ? 'border-my-danger focus-within:border-my-input-focus focus-within:ring-1 focus-within:ring-my-input-focus'
                     : '',
                 !flat && !normalizedError
-                    ? 'border-slate-300 focus-within:border-red-600 focus-within:ring-1 focus-within:ring-red-600'
+                    ? 'border-my-input-border focus-within:border-my-input-focus focus-within:ring-1 focus-within:ring-my-input-focus'
                     : '',
-                disabled ? 'opacity-60' : '',
+                disabled ? 'bg-my-input-disabled text-my-text-disabled' : '',
             ]"
         >
 
@@ -829,6 +833,7 @@ watch(search, () => {
 
             <input
                 ref="inputRef"
+                data-my-ergonomic
                 v-model="search"
                 type="text"
                 :placeholder="placeholder"
@@ -836,10 +841,10 @@ watch(search, () => {
                 :readonly="readonly"
                 autocomplete="off"
                 :class="[
-                    'min-w-0 flex-1 border-0 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-0',
+                    'min-w-0 flex-1 border-0 px-3 py-2 text-sm text-my-input-text placeholder:text-my-input-placeholder focus:ring-0',
                     flat
                         ? 'rounded-none bg-transparent disabled:bg-transparent'
-                        : 'rounded-l-md disabled:bg-slate-100',
+                        : 'rounded-l-md bg-my-input-background disabled:bg-my-input-disabled disabled:text-my-text-disabled',
                 ]"
                 @focus="handleFocus"
                 @input="handleInput"
@@ -852,10 +857,10 @@ watch(search, () => {
                 v-if="props.clearable && hasModelValue && !disabled && !readonly"
                 type="button"
                 :class="[
-                    'px-2 text-sm text-slate-400 hover:text-slate-700',
+                    'px-2 text-sm text-my-input-placeholder hover:text-my-text',
                     flat
                         ? 'border-0 bg-transparent hover:bg-transparent'
-                        : 'border-l border-slate-200 hover:bg-slate-50',
+                        : 'border-l border-my-border hover:bg-my-surface-hover hover:text-my-text',
                 ]"
                 title="Cancella selezione"
                 @mousedown.prevent
@@ -868,10 +873,10 @@ watch(search, () => {
             <button
                 type="button"
                 :class="[
-                    'px-2 text-xs text-slate-500',
+                    'px-2 text-xs text-my-muted',
                     flat
                         ? 'rounded-none border-0 bg-transparent hover:bg-transparent'
-                        : 'rounded-r-md border-l border-slate-200 hover:bg-slate-50',
+                        : 'rounded-r-md border-l border-my-border hover:bg-my-surface-hover hover:text-my-text',
                 ]"
                 :disabled="disabled || readonly"
                 title="Apri elenco"
@@ -890,18 +895,18 @@ watch(search, () => {
 
         <div
             v-if="opened"
-            class="absolute z-40 mt-1 max-h-72 w-full overflow-auto rounded-md border border-slate-200 bg-white shadow-lg"
+            class="absolute z-40 mt-1 max-h-72 w-full overflow-auto rounded-md border border-my-border bg-my-input-background shadow-lg"
         >
 
             <button
                 v-for="(entry, index) in filteredItems"
                 :key="String(getValue(entry.item))"
                 type="button"
-                class="block w-full border-b border-slate-100 px-3 py-2 text-left text-sm last:border-b-0"
+                class="block w-full border-b border-my-border px-3 py-2 text-left text-sm last:border-b-0"
                 :class="[
                     index === highlightedIndex
-                        ? 'bg-red-50 text-red-950'
-                        : 'bg-white text-slate-800 hover:bg-slate-50',
+                        ? 'bg-my-selection text-my-on-selection'
+                        : 'bg-my-input-background text-my-input-text hover:bg-my-surface-hover hover:text-my-text',
                     String(getValue(entry.item)) === String(model)
                         ? 'font-semibold'
                         : '',
@@ -932,11 +937,11 @@ watch(search, () => {
             <button
                 v-if="canCreateCandidate"
                 type="button"
-                class="block w-full border-t border-slate-200 px-3 py-2.5 text-left text-sm font-medium"
+                class="block w-full border-t border-my-border px-3 py-2.5 text-left text-sm font-medium"
                 :class="
                     highlightedIndex === filteredItems.length
-                        ? 'bg-red-50 text-red-800'
-                        : 'bg-white text-red-700 hover:bg-red-50'
+                        ? 'bg-my-selection text-my-on-selection'
+                        : 'bg-my-input-background text-my-link hover:bg-my-selection hover:text-my-on-selection'
                 "
                 @mousedown.prevent
                 @mouseenter="highlightedIndex = filteredItems.length"
@@ -957,7 +962,7 @@ watch(search, () => {
 
             <div
                 v-if="filteredItems.length === 0 && !canCreateCandidate"
-                class="px-3 py-3 text-sm text-slate-500"
+                class="px-3 py-3 text-sm text-my-muted"
             >
                 <slot name="empty" :search="search">
                     Nessun risultato trovato.
@@ -976,7 +981,7 @@ watch(search, () => {
 
         <div
             v-if="showSelectedInfo && hasModelValue"
-            class="mt-1 text-xs text-slate-500"
+            class="mt-1 text-xs text-my-muted"
         >
 
             <slot
@@ -988,14 +993,14 @@ watch(search, () => {
 
                 <template v-if="selectedItem">
                     Selezionato:
-                    <span class="font-semibold text-slate-700">
+                    <span class="font-semibold text-my-text">
                         {{ selectedLabel }}
                     </span>
                 </template>
 
                 <template v-else>
                     Nuovo valore:
-                    <span class="font-semibold text-slate-700">
+                    <span class="font-semibold text-my-text">
                         {{ selectedLabel }}
                     </span>
                 </template>
@@ -1007,7 +1012,7 @@ watch(search, () => {
 
         <p
             v-if="normalizedError"
-            class="mt-1 text-xs text-red-700"
+            class="mt-1 text-xs text-my-danger"
         >
             {{ normalizedError }}
         </p>

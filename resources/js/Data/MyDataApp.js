@@ -1,7 +1,7 @@
 /*
  * File: resources/js/Data/MyDataApp.js
- * Versione componente: 1.3.0
- * Aggiornamento: 2026-12-04
+ * Versione componente: 1.3.1
+ * Aggiornamento: 2026-12-07
  * Provenienza: Legacy/3/MyFramework/1.1.4/Data/MyDataApp.js
  * Versione storica di riferimento: 1.1.0
  * Scopo: Gestione centralizzata dati browser reattivi configurabile dall'app utilizzatrice.
@@ -10,6 +10,7 @@
  * Consolidamento 1.2.0: ref riallineati al contesto, remove persistente e hook con filtro opzionale di chiavi.
  * MyConfig: getContext() readonly permette di verificare il namespace senza duplicare la logica di storage.
  * Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
+ * Consolidamento 1.3.1: watcher posseduti dal singleton, reset singolo e HMR senza perdita dei ref.
  */
 /**
  * File: resources/js/Data/MyDataApp.js
@@ -302,7 +303,7 @@
  * )
  */
 
-import { ref, watch } from 'vue'
+import { effectScope, ref, watch } from 'vue'
 
 
 const DEBUG = false
@@ -330,17 +331,19 @@ function error(...args) {
 |--------------------------------------------------------------------------
 */
 
-const state = new Map()
+const restored = import.meta.hot?.data.preferences
+const state = restored?.state ?? new Map()
+const persistenceScope = effectScope(true)
 let suppressPersistence = false
 
 
-let config = {
+let config = restored?.config ?? {
     appName: 'MyApp',
     userKey: 'guest',
     items: {},
 }
 
-const context = ref(Object.freeze({ initialized: false, appName: 'MyApp', userKey: 'guest' }))
+const context = restored?.context ?? ref(Object.freeze({ initialized: false, appName: 'MyApp', userKey: 'guest' }))
 
 
 /*
@@ -739,23 +742,24 @@ function ensureRef(key) {
         readFromStorage(key)
     )
 
-    watch(
+    trackPreference(key, value)
+
+    state.set(key, value)
+    return value
+}
+
+function trackPreference(key, value) {
+    persistenceScope.run(() => watch(
         value,
         newValue => {
             if (!suppressPersistence) writeToStorage(key, newValue)
         },
         {
             deep: true,
-            flush: 'sync', // remove() e cambi di contesto non devono lasciare scritture accodate.
+            flush: 'sync', // Nessuna scrittura accodata oltre cambio identità/remove.
         }
-    )
+    ))
 
-    state.set(
-        key,
-        value
-    )
-
-    return value
 }
 
 
@@ -857,16 +861,17 @@ export const MyDataApp = {
         const item = getItemConfig(key)
         const target = ensureRef(key)
 
-        target.value =
-            cloneDefault(item.default)
+        suppressPersistence = true
+        try { target.value = cloneDefault(item.default) }
+        finally { suppressPersistence = false }
 
         /*
         |--------------------------------------------------------------------------
         | Scrittura immediata
         |--------------------------------------------------------------------------
         |
-        | Il watch scriverebbe comunque il valore.
-        | Questa chiamata rende reset() sincrono anche rispetto allo storage.
+        | Il watcher è soppresso durante il reset: una sola scrittura sincrona,
+        | anche quando il ref contiene già il valore predefinito.
         |--------------------------------------------------------------------------
         */
 
@@ -885,7 +890,9 @@ export const MyDataApp = {
 
     remove(key) {
         // Aggiorna il ref condiviso, poi rimuove la chiave: il watcher sincrono non la ricrea dopo.
-        if (state.has(key)) state.get(key).value = cloneDefault(getItemConfig(key).default)
+        suppressPersistence = true
+        try { if (state.has(key)) state.get(key).value = cloneDefault(getItemConfig(key).default) }
+        finally { suppressPersistence = false }
         removeFromStorage(key)
     },
 
@@ -979,3 +986,10 @@ export const MyDataApp = {
         return getConfiguredKeys()
     },
 }
+
+// Un watcher per ref condiviso, indipendente dal primo consumer. HMR conserva refs e namespace.
+for (const [key, value] of state) trackPreference(key, value)
+if (import.meta.hot) import.meta.hot.dispose(data => {
+    persistenceScope.stop()
+    data.preferences = { state, config, context }
+})

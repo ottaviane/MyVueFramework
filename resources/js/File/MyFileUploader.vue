@@ -1,7 +1,7 @@
 <!--
 File: resources/js/File/MyFileUploader.vue
-Versione componente: 1.0.0
-Aggiornamento: 2026-12-02
+Versione componente: 1.2.0
+Aggiornamento: 2026-12-07
 Provenienza: Legacy/3/MyFramework/1.1.4/File/MyFileUploader.vue
 Versione storica di riferimento: 1.0.0
 Scopo: Risorsa di supporto MyFileUploader.
@@ -68,7 +68,8 @@ Nota: recupero verificato staticamente; collaudo funzionale ancora da eseguire.
  *   />
  */
 
-import { computed, ref } from 'vue'
+import MyBusy from '../Busy/MyBusy.js'
+import { getCurrentInstance, computed, ref } from 'vue'
 import axios from 'axios'
 
 import MyFilePicker from './MyFilePicker.vue'
@@ -140,6 +141,8 @@ const emit = defineEmits([
     'error',
 ])
 
+const busyScope='upload:'+getCurrentInstance().uid
+MyBusy.registerAxios(axios)
 const loading = ref(false)
 const progress = ref(0)
 
@@ -159,6 +162,10 @@ async function onFileSelected(payload) {
 }
 
 async function uploadFiles(files) {
+    if(loading.value || !props.enabled || !Array.isArray(files) || !files.length)return
+    return MyBusy.run(operation=>performUpload(files,operation),{scope:busyScope,action:'upload',message:'Caricamento dei file…',write:true})
+}
+async function performUpload(files,operation) {
     loading.value = true
     progress.value = 0
 
@@ -188,6 +195,7 @@ async function uploadFiles(files) {
 
     try {
         const response = await axios.post(props.url, formData, {
+            ...operation.request,
             headers: {
                 'Content-Type': 'multipart/form-data',
                 ...props.headers,
@@ -198,6 +206,7 @@ async function uploadFiles(files) {
                 }
 
                 progress.value = Math.round((event.loaded * 100) / event.total)
+                operation.update(progress.value===100?null:progress.value)
             },
         })
 
@@ -214,6 +223,7 @@ async function uploadFiles(files) {
         emit('uploaded', successPayload)
         emit('success', successPayload)
     } catch (error) {
+        operation.outcome(MyBusy.classify(error,true))
         emitError(
             error?.response?.data?.message ?? props.error_message,
             {
@@ -229,6 +239,8 @@ async function uploadFiles(files) {
         progress.value = 0
     }
 }
+
+defineExpose({ uploadFiles, loading, progress })
 
 function emitError(message, payload = {}) {
     emit('error', {

@@ -1,8 +1,8 @@
 <?php
 /**
  * File: src/Services/Installer/DependencyCatalog.php
- * Versione componente: 0.4.1
- * Aggiornamento: 2026-12-05
+ * Versione componente: 0.16.0
+ * Aggiornamento: 2026-12-08
  * Scopo: Accesso al catalogo condiviso, espansione dipendenze e valutazione conservativa dei vincoli.
  * Non esegue package manager. I range complessi non supportati producono esito indeterminato.
  * Destinazione framework: 1.2.0 in sviluppo; collaudo manuale da eseguire.
@@ -15,7 +15,10 @@ class DependencyCatalog
     private ?array $data = null;
 
     /** Snapshot per processo: Composer non può cambiare il piano attraverso un catalogo appena sostituito. */
-    public function all(): array { return $this->data ??= require dirname(__DIR__, 3).'/config/myvue-dependencies.php'; }
+    public function all(): array {
+        if($this->data===null){$this->data=require dirname(__DIR__,3).'/config/myvue-dependencies.php';if(config('myvue-framework.groups.storage',\MyVueFramework\Groups\DatabaseGroupsStorage::class)!==\MyVueFramework\Groups\DatabaseGroupsStorage::class)$this->data['migrations']['groups']=[];}
+        return $this->data;
+    }
     public function modules(): array { return $this->all()['modules']; }
 
     public function expand(array $selection): array
@@ -56,6 +59,53 @@ class DependencyCatalog
     /** Prerequisiti runtime condivisi: sola lettura metadata, nessuna migration implicita. */
     public function prerequisites(string $name): array
     {
+        if($name==='pdf_render'){try{return app(\MyVueFramework\Pdf\PdfService::class)->inspect()['issues'];}catch(\Throwable){return ['Predisporre runtime WeasyPrint 70.0, Bubblewrap Linux, font e storage privato; nessuna installazione di sistema automatica'];}}
+
+        if($name==='wiki'){try{return app(\MyVueFramework\Wiki\WikiStore::class)->schemaReady()?[]:['Predisporre le dieci tabelle Wiki con migration autorizzata; nessuna esecuzione implicita'];}catch(\Throwable){return ['Schema Wiki non verificabile'];}}
+        if($name==='auth') {
+            if(config('myvue-framework.auth.credentials')||config('myvue-framework.auth.authenticator')!==\MyVueFramework\Auth\LaravelAuthenticator::class)return [];
+            try{$ids=app(\MyVueFramework\Auth\LoginIdentifiers::class);$columns=$ids->columns();return $ids->mode()==='username'&&!isset($columns['username'])||$ids->mode()==='email'&&!isset($columns['email'])||!$columns?['Configurare le colonne identificativo HOST o LoginIdentityLookup; nessuna migration utenti automatica']:[];}catch(\Throwable){return ['Mapping identificativi o indice username HOST non verificabili'];}
+        }
+        if($name==='inertia') {
+            $issues=[];if(!is_file(dirname(__DIR__,3).'/resources/js/Inertia/useMyInertia.js'))$issues[]='API frontend MyInertia assente dal pacchetto';
+            foreach(['always','optional','defer','once','clearHistory','encryptHistory'] as $method)if(!method_exists(\Inertia\ResponseFactory::class,$method))$issues[]='Inertia API richiesta non disponibile: '.$method;
+            try{app(\MyVueFramework\Inertia\ContextRegistry::class)->definitions();}catch(\Throwable){$issues[]='Catalogo provider MyInertia non valido (duplicati/dipendenze/namespace)';}return $issues;
+        }
+        if(in_array($name,['pages','menus'],true))return is_file(base_path('node_modules/@babel/parser/package.json'))?[]:['Editor pagine/menu: @babel/parser nel tooling Node HOST necessario; runtime dei cataloghi nativi indipendente.'];
+        if($name==='routes') return class_exists(\PhpParser\ParserFactory::class)&&method_exists(\PhpParser\ParserFactory::class,'createForHostVersion')?[]:['MyRoutes richiede nikic/php-parser ^5 (opzionale per gli altri moduli)'];
+        if (in_array($name,['users','administration'],true)) {
+            $issues=[];
+            try {
+                $groups=\MyVueFramework\Groups\GroupsService::configured();
+                if(!$groups->ready())$issues[]='Predisporre schema e adapter MyGroups';
+                if($groups->store->db()->getSchemaBuilder()->hasTable(config('myvue-framework.administration.accounts_table','myvue_account_lifecycle'))&&!$groups->store->db()->getSchemaBuilder()->hasColumn(config('myvue-framework.administration.accounts_table','myvue_account_lifecycle'),'auth_origin'))$issues[]='Pubblicare/eseguire separatamente la migration delle origini LOCAL/LDAP';
+                if(!$groups->store->db()->getSchemaBuilder()->hasTable(config('myvue-framework.administration.accounts_table','myvue_account_lifecycle')))$issues[]='Pubblicare ed eseguire separatamente la migration del ciclo account';
+                if($name==='administration'&&!is_file(resource_path('js/Pages/'.config('myvue-framework.administration.page','MyVue/Administration').'.vue')))$issues[]='Pubblicare o predisporre il wrapper MyVue/Administration HOST';
+            }catch(\Throwable){$issues[]='Schema/adapter amministrativi non verificabili';}
+            return $issues;
+        }
+        if ($name === 'groups') {
+            $issues=[];
+            try {
+                if(!\MyVueFramework\Groups\GroupsService::configured()->ready())$issues[]='Schema MyGroups, UUID di sistema o adapter HOST non pronti; stessa connessione di utenti/MyConfig obbligatoria';
+                $guard=config('myvue-framework.auth.guard')?:config('auth.defaults.guard');$provider=config('auth.guards.'.$guard.'.provider');
+                if((config('myvue-framework.groups.users.adapter')!==\MyVueFramework\Groups\EloquentGroupUsers::class || !in_array(config('auth.providers.'.$provider.'.driver'),['eloquent','myvue-groups'],true)) && !config('myvue-framework.groups.users.protected_writes_integrated'))$issues[]='Integrare le guardie delle scritture account nel provider/adapter HOST';
+            }catch(\Throwable){$issues[]='Adapter MyGroups HOST non verificabile';}
+            return $issues;
+        }
+        if ($name === 'auth_managed') {
+            $issues = [];
+            if (!class_exists(\Laravel\Fortify\Fortify::class)) $issues[] = 'Installare Fortify opzionale con consenso HOST';
+            elseif (!config('myvue-framework.auth.managed.enabled') && (\Laravel\Fortify\Fortify::$authenticateUsingCallback || \Laravel\Fortify\Fortify::$authenticateThroughCallback)) $issues[] = 'Callback Fortify HOST presenti: concordare esplicitamente ownership prima di attivare MyAuth gestito';
+            if (!config('myvue-framework.auth.managed.request_isolated')) $issues[] = 'Dichiarare lifecycle HOST request-isolated';
+            if (!config('myvue-framework.auth.managed.page')) $issues[] = 'Pubblicare e configurare la pagina HOST MyAuthPage';
+            if (!config('myvue-framework.auth.routes.enabled', true)) $issues[] = 'MyAuth gestito richiede ownership esplicita delle rotte native';
+            foreach (['login','logout','register','password.request','two-factor.login'] as $route) {
+                $current = app('router')->getRoutes()->getByName($route);
+                if ($current && !str_starts_with(ltrim($current->getActionName(), '\\'), 'Laravel\\Fortify\\') && !str_starts_with(ltrim($current->getActionName(), '\\'), 'MyVueFramework\\Auth\\AuthenticatedSessionController@')) $issues[] = 'Rotte autenticazione HOST presenti: concordare ownership e rimuovere i conflitti prima dell’opt-in';
+            }
+            return array_values(array_unique($issues));
+        }
         if ($name === 'config' && !app(\MyVueFramework\Config\MyConfigService::class)->storageReady()) return ['Schema MyConfig non pronto'];
         if ($name === 'session' && config('myvue-framework.session.status') === \MyVueFramework\Session\UserActivity::class) {
             if (config('session.driver') !== 'database') return ['Configurare SessionStatus HOST o scegliere consapevolmente il driver database'];
@@ -85,6 +135,29 @@ class DependencyCatalog
     public function routes(string $module): array
     {
         if (!config('myvue-framework.'.$module.'.routes.enabled', true)) return [];
+        if($module==='wiki'){
+            $router=new \Illuminate\Routing\Router(new \Illuminate\Events\Dispatcher(app()),app());
+            \MyVueFramework\Wiki\WikiRoutes::register($router);$rows=[];
+            foreach($router->getRoutes() as $route)foreach(array_diff($route->methods(),['HEAD']) as $method)$rows[]=['method'=>$method,'uri'=>'/'.ltrim($route->uri(),'/'),'name'=>$route->getName()];
+            return $rows;
+        }
+        if ($module==='administration') {
+            $p='/'.trim(config('myvue-framework.administration.prefix','myvue'),'/');
+            return [['method'=>'GET','uri'=>$p.'/admin/{section?}','name'=>'myvue.admin'],['method'=>'GET','uri'=>$p.'/developer/{section?}','name'=>'myvue.developer'],['method'=>'GET','uri'=>$p.'/api/admin-privileges','name'=>'myvue.administration.privileges'],['method'=>'PATCH','uri'=>$p.'/api/admin-privileges','name'=>'myvue.administration.privileges']];
+        }
+        if($module==='users'){
+            $p='/'.trim(config('myvue-framework.administration.prefix','myvue'),'/').'/api/users';
+            return array_map(fn($e)=>['method'=>$e[0],'uri'=>$p.$e[1],'name'=>'myvue.users.'.$e[2]],[['GET','','index'],['POST','','create'],['GET','/explorer','explorer'],['GET','/explorer/users','browse-users'],['GET','/explorer/users/{id}','user-details'],['POST','/explorer/associate','associate'],['POST','/explorer/transfer','transfer'],['POST','/explorer/users','create-user'],['PATCH','/explorer/users/{id}','update-user'],['POST','/explorer/users/{id}/status','status-user'],['DELETE','/explorer/users/{id}','delete-user'],['POST','/{uuid}/duplicate','duplicate'],['PATCH','/{id}','update'],['POST','/{id}/status','status'],['POST','/{id}/notification','notification']]);
+        }
+        if ($module === 'groups') {
+            $p='/'.trim(config('myvue-framework.groups.routes.prefix','myvue/groups'),'/');
+            return array_map(fn($e)=>['method'=>$e[0],'uri'=>$p.$e[1],'name'=>'myvue.groups.'.$e[2]],[
+                ['GET','','index'],['POST','','create'],['GET','/explorer','explorer'],['GET','/explorer/users','browse-users'],['GET','/explorer/users/{id}','user-details'],['POST','/explorer/associate','associate'],['POST','/explorer/transfer','transfer'],['POST','/explorer/users','create-user'],['PATCH','/explorer/users/{id}','update-user'],['POST','/explorer/users/{id}/status','status-user'],['DELETE','/explorer/users/{id}','delete-user'],['POST','/{uuid}/duplicate','duplicate'],['GET','/export','export'],['POST','/import','import'],['GET','/enums','enums'],['GET','/manage','page'],['GET','/{uuid}/users','users'],['PATCH','/{uuid}','update'],['DELETE','/{uuid}','delete'],['POST','/{uuid}/move','move'],['POST','/{uuid}/grant','grant'],['POST','/{uuid}/revoke','revoke']]);
+        }
+        if ($module === 'mail') {
+            $prefix = '/'.trim(config('myvue-framework.mail.routes.prefix', 'myvue/mail'), '/');
+            return [['method' => 'GET', 'uri' => $prefix, 'name' => 'myvue.mail.check'], ['method' => 'POST', 'uri' => $prefix.'/test', 'name' => 'myvue.mail.test']];
+        }
         if ($module === 'config') {
             $prefix = '/'.trim(config('myvue-framework.config.routes.prefix', 'myvue/config'), '/');
             $name = config('myvue-framework.config.routes.name', 'myvue.config.');
@@ -103,6 +176,16 @@ class DependencyCatalog
         if ($module === 'session') foreach (config('myvue-framework.session.routes.aliases', []) as $alias) $result[] = ['method' => 'GET', 'uri' => '/'.ltrim($alias, '/'), 'name' => null];
         if ($module === 'documentazione' && config('myvue-framework.documentazione.page')) $result[] = ['method' => 'GET', 'uri' => '/'.trim(config('myvue-framework.documentazione.routes.prefix'), '/'), 'name' => config('myvue-framework.documentazione.routes.name').'page'];
         return $result;
+    }
+
+    /** Stessa regola prudente per piano e gestore: i pin identici sono compatibili.
+     * Non è un risolutore generale di intersezione SemVer; range indimostrati bloccano.
+     */
+    public function declaredCompatible(string $declared,string $constraint): bool
+    {
+        if($declared===$constraint&&preg_match('/^\d+\.\d+\.\d+$/D',$constraint))return true;
+        preg_match('/^[\^~]?(\d+)\./',$declared,$host);preg_match('/^[\^~]?(\d+)\./',$constraint,$wanted);
+        return $host&&$wanted&&$this->satisfies($host[1].'.999.999',$constraint)===true;
     }
 
     /** null: sintassi/range non valutabili con certezza, mai trattati come compatibili. */

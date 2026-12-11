@@ -44,3 +44,8 @@ auth.json export-ignore
 *.sqlite-* export-ignore
 *.db export-ignore
 *.sql.gz export-ignore
+
+# Registri operativi interni: non sono la documentazione pubblica canonica.
+/BACKLOG.md export-ignore
+/ROADMAP.md export-ignore
+/WIKI_FOUNDATIONS.md export-ignore

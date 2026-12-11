@@ -1,0 +1,2984 @@
+{
+  "schema_version": "1.0.0",
+  "updated": "2026-12-11",
+  "source_authority": "documentation-wiki-manual",
+  "conversion_status": "editorial-transition-complete;functional-review-pending",
+  "book_uuid": "3a6aab93-9e37-57ac-8af1-f1197c2cd850",
+  "sources": [
+    {
+      "path": "documentation/Wiki/manual/ADMINISTRATION_API.md",
+      "projection": "ADMINISTRATION_API.md",
+      "sha256": "1b9efe08e11235e956765d3d19933698c6fc9b4341a27a8e9704f95d3160af6a",
+      "projection_sha256": "c8c445c7df54475897f9279f637d5d4533b85511f5d5b4336098412c70346748"
+    },
+    {
+      "path": "documentation/Wiki/manual/APPLICATION_DESIGN_API.md",
+      "projection": "APPLICATION_DESIGN_API.md",
+      "sha256": "46cf71b34c5ef75836cd96f7a95010e615a1d4a787bb6a361dc386b96d73d06b",
+      "projection_sha256": "31cfa30eacd76b78752b3e2e72740802c586187d101a81fe54a32c175ec2b4b1"
+    },
+    {
+      "path": "documentation/Wiki/manual/AUTH_MAIL_API.md",
+      "projection": "AUTH_MAIL_API.md",
+      "sha256": "2f81c098881f7480992fdbf185488f1c6ee4682e6a137fdcf20ff3317561c381",
+      "projection_sha256": "347f837997c7b2c08af3d94b86d8d5b2648e653767c60dd85750acfc7da0bc10"
+    },
+    {
+      "path": "documentation/Wiki/manual/BASIC_COMPONENTS_API.md",
+      "projection": "BASIC_COMPONENTS_API.md",
+      "sha256": "bab116fe51f792ad3aca0de63ce21bf6e07cdd62b959896fa577bdd9d9caeb60",
+      "projection_sha256": "984e6004f9770500d770664d74d2bc7974a7e68ceec81353d7b67d047d411ed5"
+    },
+    {
+      "path": "documentation/Wiki/manual/BUSY_API.md",
+      "projection": "BUSY_API.md",
+      "sha256": "b128df3c4ff255c875edcdb38e4072d5f7ffaae882fe74b6c3b962c9935d9835",
+      "projection_sha256": "afd4a4ee83be89e2d51087dcdcdf1e9f8ccff034c994d720faa532e2625cbbdc"
+    },
+    {
+      "path": "documentation/Wiki/manual/CHANGELOG.md",
+      "projection": "CHANGELOG.md",
+      "sha256": "53fde0adc0f2332bcf56a6df0e8c727fd6611268859a02ff8a26d79ca4172266",
+      "projection_sha256": "7a7342ee30a23f2b9c2dd5177fa959d83977609d266b9c7b903a41ab377683d6"
+    },
+    {
+      "path": "documentation/Wiki/manual/CORE_API.md",
+      "projection": "CORE_API.md",
+      "sha256": "fb74f54811e2799ff5339736cc4f68e8d101e1d579ca6f7fd2b300d81b8460f5",
+      "projection_sha256": "235671e4b3c495c5db7ddc6079ef76b408be94b808146ec0a4dd69f9117c15db"
+    },
+    {
+      "path": "documentation/Wiki/manual/DEVELOPMENT_MODE.md",
+      "projection": "DEVELOPMENT_MODE.md",
+      "sha256": "6dbf6098cfb8a9854a2676ff74f15aa07f385c67630002bf14f98df5b2c0270d",
+      "projection_sha256": "320b684b74ee043fe6a20407f524b09853b59f0e29fd8838867296f337cdda05"
+    },
+    {
+      "path": "documentation/Wiki/manual/DOCUMENT_VIEWER_API.md",
+      "projection": "DOCUMENT_VIEWER_API.md",
+      "sha256": "825f2473cd3d87bd04992599deac829550e81698802fed61444e50f27012649b",
+      "projection_sha256": "41f4f0ee618587a222fd90bdbe876eaaeb3836102b0377cc346aac6eb45528a8"
+    },
+    {
+      "path": "documentation/Wiki/manual/GROUPS_API.md",
+      "projection": "GROUPS_API.md",
+      "sha256": "d24cda26f79d0ba696e813ec36013e67ad390b6025445292cb561bff7ef259d0",
+      "projection_sha256": "dbe8e8ec5358d7e02132d530408b35e52054877b307492f32705dd15848da51e"
+    },
+    {
+      "path": "documentation/Wiki/manual/GUIDE.md",
+      "projection": "GUIDE.md",
+      "sha256": "1ab896101d44a76e16af202554eaaea40580257d41c2a886425f363e45ef6022",
+      "projection_sha256": "83c0973a6deccaf649177601c0c2f571472a265b05bc7a1003c6830e4b8fb823"
+    },
+    {
+      "path": "documentation/Wiki/manual/HISTORY.md",
+      "projection": "HISTORY.md",
+      "sha256": "1aca283848a647b3bdcfc40d2b1400610cb5ac1e4c0ab56849f7a1078310ad05",
+      "projection_sha256": "88f2ac56ac67d3a67e283fa5938596c0aaab636425a9121aa300dc38d580c874"
+    },
+    {
+      "path": "documentation/Wiki/manual/ICONS_API.md",
+      "projection": "ICONS_API.md",
+      "sha256": "639ca775aaaeb6ea36576c284acd919d14f6eb99f37d506023c39ae7df603318",
+      "projection_sha256": "4a909c8cfb9cc53e2c54ce1d76042983e653f5f62860027282f9c4f3008a76ac"
+    },
+    {
+      "path": "documentation/Wiki/manual/INERTIA_API.md",
+      "projection": "INERTIA_API.md",
+      "sha256": "59f807f6777800c5601afad462b98384d46487295366d236e03d81637a905786",
+      "projection_sha256": "b95275cdab2bfbbd7733cfcd37362b6e60e3007b7c80f16d768721e3c9a9ae5f"
+    },
+    {
+      "path": "documentation/Wiki/manual/INPUT_API.md",
+      "projection": "INPUT_API.md",
+      "sha256": "701cf215b69678bfea42ecf07e6c4b6e2b10441d0a653afec3712857392b9700",
+      "projection_sha256": "5e87af6de5e63d121eda9ed9b079f4b0bd7c38df3cc1d11ad9dd1497658d1e96"
+    },
+    {
+      "path": "documentation/Wiki/manual/INSTALLATION.md",
+      "projection": "INSTALLATION.md",
+      "sha256": "d835fd8d6a38ee8b290d3cfb40e74efc984445765e426b94812166137f6a2e52",
+      "projection_sha256": "36fe4416049f1c45ede740dd75383a618a3c16bc134784e66476a35d0df50b69"
+    },
+    {
+      "path": "documentation/Wiki/manual/LAYOUT_COMPONENTS_API.md",
+      "projection": "LAYOUT_COMPONENTS_API.md",
+      "sha256": "32e68335048db56a1b5eb6bd79ba358af27403b53483aa0de861c2e8742f21eb",
+      "projection_sha256": "0fa874b9387395db317c4643036521cd30b07e3a7ccd73ff43e6295778134a37"
+    },
+    {
+      "path": "documentation/Wiki/manual/LEGACY_INSTALLER_API.md",
+      "projection": "LEGACY_INSTALLER_API.md",
+      "sha256": "52f9a63555beb1d1ea4734801cb2ec955d754876630e480cf3c66a1c13c3cfe1",
+      "projection_sha256": "a8af5250e200878a7d2d26234f4ea10a3c6dd6d175dea5947e786191964aff52"
+    },
+    {
+      "path": "documentation/Wiki/manual/MENU_API.md",
+      "projection": "MENU_API.md",
+      "sha256": "69e612cc485a4b2f292f42b16d5e9022e9f36fb6c9f17cd919ff5cf40e398729",
+      "projection_sha256": "80e2f65b5e2605b9adbee30a9c2546926abece01f1fec76198464bb07f0a197f"
+    },
+    {
+      "path": "documentation/Wiki/manual/MODAL_API.md",
+      "projection": "MODAL_API.md",
+      "sha256": "d85538c4b0a2c3fadf22fb85f9d005f04779f6cdf04ea2f5ff41848826b92f1e",
+      "projection_sha256": "9c8f2593d75812f9abe52490b26cee055c93347a053fdc0255c99dda2edb7c09"
+    },
+    {
+      "path": "documentation/Wiki/manual/PAGES_API.md",
+      "projection": "PAGES_API.md",
+      "sha256": "1512ada5da3641e73d4cf2f9535b497fbf79754360cc462b327e7ebae8dcff34",
+      "projection_sha256": "605ee8d2fa052ae27d6bfa6e7285a1cd2b005f271b59bf14b0686761e0f9f863"
+    },
+    {
+      "path": "documentation/Wiki/manual/PDF_API.md",
+      "projection": "PDF_API.md",
+      "sha256": "0d9f25ef3576fc712e52f54dfa4b13130986d6603d704b87001367a042284fe0",
+      "projection_sha256": "972984042b00159525b506f05f59a8da32627923786a0d91d08bb8df4a9c0c79"
+    },
+    {
+      "path": "documentation/Wiki/manual/PDF_DEPLOYMENT.md",
+      "projection": "PDF_DEPLOYMENT.md",
+      "sha256": "781b068f5ec417fd931beddc00da74fa86d0fe957cae76229d94cc01933e7372",
+      "projection_sha256": "1ff7b7305d72cd51b52510e346bda844d80ea33befec62651ed9b3b47b2796bc"
+    },
+    {
+      "path": "documentation/Wiki/manual/QUICK_HELP_API.md",
+      "projection": "QUICK_HELP_API.md",
+      "sha256": "043324883d76a6c61c56635dd7bf0a1526453b42393a0ee84f68abad0a7ed8e5",
+      "projection_sha256": "1f0bd85b32e2dab13bc281f7566c3fd946025a66557776929856bb4ec1a69fea"
+    },
+    {
+      "path": "documentation/Wiki/manual/README.md",
+      "projection": "README.md",
+      "sha256": "d73a411539da7d8b3e8e306ce1048f198bf3fe47e461d9c5b49acea3980868d0",
+      "projection_sha256": "1b01442bfbe66e7a48b3e9329bb00dc23d91fdf0a5681bc15701a46521fd441b"
+    },
+    {
+      "path": "documentation/Wiki/manual/RELEASE_NOTES.md",
+      "projection": "RELEASE_NOTES.md",
+      "sha256": "2abf6300713b62aef46fc45e2a0037aa08dfe0832fa1f92bf62ee484c484b820",
+      "projection_sha256": "4cf6bbae8bce8f2a660d9d316e9a141fd58175b565329e5555ef63c08772e7d9"
+    },
+    {
+      "path": "documentation/Wiki/manual/ROUTES_API.md",
+      "projection": "ROUTES_API.md",
+      "sha256": "e262c677d14f01db9b72d20329e6cd3f1720909afabb136b8b323117fef8c1f9",
+      "projection_sha256": "b28737e26c47d554674414cbe21e48a55c3435796b7d3d03f0f87cdb5f0bb938"
+    },
+    {
+      "path": "documentation/Wiki/manual/SECURITY.md",
+      "projection": "SECURITY.md",
+      "sha256": "bdb3708472096ea7841fb61a6b2f149a9dbbb65749d0acee9611f62081eb415f",
+      "projection_sha256": "94db553cfed4e5be5696faf23ab685c021ba917b69da7a8f1a16702080353ff9"
+    },
+    {
+      "path": "documentation/Wiki/manual/SHARED_INTERACTIONS_API.md",
+      "projection": "SHARED_INTERACTIONS_API.md",
+      "sha256": "98b511967a72deaeb1ba68fe61c4106cdd299e121bc9e0e32ffddedc843cdda7",
+      "projection_sha256": "75ac7d486565147afdfe819e7c454ccaca5d77738be36e56cecc8b38e0df7f0f"
+    },
+    {
+      "path": "documentation/Wiki/manual/THEME_API.md",
+      "projection": "THEME_API.md",
+      "sha256": "10b960f3b27ece4ed64f36654f953a28894b9b83ecf5246fd8ed9c85ed2c6176",
+      "projection_sha256": "0c034976a43983519ffe1113ee01a7238985305773dee8c2b6984afa1a89b4dd"
+    },
+    {
+      "path": "documentation/Wiki/manual/THIRD_PARTY_NOTICES.md",
+      "projection": "THIRD_PARTY_NOTICES.md",
+      "sha256": "a011f8a4a4699ce3136b6a18ab6c3df1aaa707222b716cf71bfb9ff405ae245a",
+      "projection_sha256": "9c507bb3d1938e9512c5f1bb9e7f8c596d7bd305faccbb9904b703da63950580"
+    },
+    {
+      "path": "documentation/Wiki/manual/UX_GUIDELINES.md",
+      "projection": "UX_GUIDELINES.md",
+      "sha256": "1600265ab38c356a68b713f0b388cc814bb75f90e676a185df5a1c0510eab77a",
+      "projection_sha256": "29875a397d44e253066d5bfcd9c7396720f6b917994ab97cdbc00549b6c73be2"
+    },
+    {
+      "path": "documentation/Wiki/manual/WIKI_API.md",
+      "projection": "WIKI_API.md",
+      "sha256": "e2affa58fa2a962849771005235779a65be83085c4d3bcc55cc18c1af4ce3f40",
+      "projection_sha256": "ca0ef80229c3a79b0407b833e3c6f2606069156da8f20f02674c79eaf9e4e83a"
+    }
+  ],
+  "nodes": 720,
+  "positions": 720,
+  "guide_sha256": "433e29ed6d89bdad99be9baf020d638a5bb467e0dfbf60d6b26a0bf21931e739",
+  "unresolved_links": [],
+  "editorial_checksums": {
+    "editorial.json": "2db2bcc9086aecd8020255404cd7cc7c11bdd9126051e68272473e224fcf265b",
+    "contracts.json": "f25704717482cc3d9e3215ce3cfa489e5e40451035cc528113187efb00f79555",
+    "examples.json": "22d8f9e9104bd65a755913c570592098c314b3a0cfdfcc6169ce573e29c68556",
+    "navigation-map.json": "5c248022c341f2d35b951a2c3b40c8bf200ef0d6bae22215b5db94ec5c9aeab2"
+  },
+  "coverage": {
+    "sections": [
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "moduli-e-percorsi",
+        "join": "21839539-4395-5276-95ec-d81b495b9e4a"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "catalogo-centralizzato-delle-sezioni",
+        "join": "14a36d70-5206-57e9-b406-b4c015b1cf76"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "myusers-e-adapter-host",
+        "join": "cf63b1a3-8e49-5405-bd90-1388465a4aa4"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "dati-e-concorrenza",
+        "join": "cc6c37ee-5f93-5e65-8b03-fcb8ad5ebef7"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "bootstrap-e-transizione-ldap",
+        "join": "40f2cf5e-8f94-5d77-b2b3-6cab20a816c3"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "installazione-guidata-senza-secondo-installer",
+        "join": "cc8660a7-727a-5e9d-8da3-6351e1883665"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "myconfig-inertia-e-limiti",
+        "join": "727ef192-5828-5594-bc96-904c8f8cd4ae"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "integrazione-myroutes--2026-12-06",
+        "join": "9b324db7-1f67-5ddd-887d-a3cf16bba891"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "mypagesmymenu--2026-12-06",
+        "join": "813e4155-8c32-56f7-bf81-48efb29ecc37"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "myinertia-inspector--2026-12-07",
+        "join": "4e8ca2de-be7c-5831-9f8c-d4effcbc2d67"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "autorità-e-centro-unificato--2026-12-07",
+        "join": "27a6a28c-cebf-507a-a1ca-faac6b2e5dc7"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "prerogative-amministrative",
+        "join": "5920a229-01b5-5664-b3b8-038d3937cbb9"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "schede-e-compatibilità",
+        "join": "8dfa15af-4e37-57fd-912d-f20da39c1a16"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "credenziali-e-tester",
+        "join": "af4a40bd-518b-5418-be8c-77cbb85c59e1"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "username-effettivo-e-autenticazione--2026-12-07",
+        "join": "299e407d-dbf8-5593-aeb4-4734788102a3"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "layout-amministrativo-condiviso--2026-12-07",
+        "join": "78c52f91-6d99-50a9-baf5-e5c4364bc6f9"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "navigazione-ridimensionabile--2026-12-07",
+        "join": "641c6765-5b56-5771-b0b7-46a2e2420123"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "rifiniture-preventive-mygroups--2026-12-07",
+        "join": "1c19c4e2-9819-5884-bc1c-b38c077ac634"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "correzione-delle-protezioni-account-privilegiati--2026-12-07",
+        "join": "2f8a4d05-b93a-5e10-87fc-e8b9d8e6a265"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "consolidamento-condiviso--myadministration-050",
+        "join": "1a1c0121-4091-531e-8b8d-71238a066353"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "adeguamento-generale-delle-interfacce--2026-12-07",
+        "join": "aeae926f-8055-55af-a751-db78f64d4934"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "contratti-e-responsabilità-conservati",
+        "join": "4952ea4c-97d4-53ac-b9c7-d3f322401bed"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "verifiche-e-collaudo-residuo",
+        "join": "de0996ca-1bf8-5f3d-9168-14279a269ec6"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "refresh-operativo--myadministration-061",
+        "join": "703475d9-e0d7-56d4-8b72-de8e8614d3a4"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "progettazione-applicativa--2026-12-08",
+        "join": "a3d25abd-8329-5022-a331-22e5c32b14f2"
+      },
+      {
+        "source": "ADMINISTRATION_API.md",
+        "anchor": "esempi-sicuri-myusers-e-mymail",
+        "join": "1b34c1be-97fa-5fb5-a960-165513856e05"
+      },
+      {
+        "source": "APPLICATION_DESIGN_API.md",
+        "anchor": "qualificazione-isolata--2026-12-08",
+        "join": "7bd9f4b2-bac4-5fff-a119-16b8fb3e0587"
+      },
+      {
+        "source": "APPLICATION_DESIGN_API.md",
+        "anchor": "scopo-e-responsabilità",
+        "join": "676550fe-c7e0-5114-95c9-ed623b03d8e1"
+      },
+      {
+        "source": "APPLICATION_DESIGN_API.md",
+        "anchor": "requisiti-e-attivazione",
+        "join": "80da6e9a-6603-5965-9a7e-4d7ea6168e36"
+      },
+      {
+        "source": "APPLICATION_DESIGN_API.md",
+        "anchor": "interfaccia-e-operazioni",
+        "join": "5f56bcfe-a7a7-5534-bf90-018e36aebadc"
+      },
+      {
+        "source": "APPLICATION_DESIGN_API.md",
+        "anchor": "collegamento-frontend-iniziale",
+        "join": "da5defe5-85c5-5121-8dc3-f7cbaefa7148"
+      },
+      {
+        "source": "APPLICATION_DESIGN_API.md",
+        "anchor": "identità-stati-e-preferenze",
+        "join": "8a2aee51-ba52-517c-869e-afd869549140"
+      },
+      {
+        "source": "APPLICATION_DESIGN_API.md",
+        "anchor": "ereditarietà-e-destinazioni-condivise",
+        "join": "bc84950c-ca0d-55a3-9078-368cfa8f3c69"
+      },
+      {
+        "source": "APPLICATION_DESIGN_API.md",
+        "anchor": "regole-host-riconosciute",
+        "join": "a1a0c4a4-0e4e-571b-9886-db6371bb9b57"
+      },
+      {
+        "source": "APPLICATION_DESIGN_API.md",
+        "anchor": "myinertia-informativo",
+        "join": "69f1f695-df00-5ec3-910b-c0a757415de4"
+      },
+      {
+        "source": "APPLICATION_DESIGN_API.md",
+        "anchor": "api-http-e-contributo-cli",
+        "join": "3cce6861-c491-55ed-8255-8ba0883966ab"
+      },
+      {
+        "source": "APPLICATION_DESIGN_API.md",
+        "anchor": "applicazione-e-ripristino",
+        "join": "b4a74ae6-3aac-5f08-8178-0190d759d1f1"
+      },
+      {
+        "source": "APPLICATION_DESIGN_API.md",
+        "anchor": "limiti-e-collaudo",
+        "join": "1956702f-79a9-5ee5-b463-4f2d92147abd"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "ownership-e-requisiti",
+        "join": "937cbaf1-61b6-5251-a715-915ccc5bbfa6"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "parametri-pubblici-myconfig",
+        "join": "aeb04e81-ac0c-5d28-9b07-7fdac23fb9b6"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "local-delega-nativa",
+        "join": "215550e2-9036-567d-832e-8613c4798efb"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "ldap-e-provisioning-approvato",
+        "join": "dc250c2e-85de-5d95-86c6-722a173ccf02"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "frontend-e-api",
+        "join": "32ffd8fe-cca0-599d-b338-702621e8affe"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "mymail-smtp-laravel-e-autorizzazioni",
+        "join": "990da86f-9edf-5730-9c91-317d9818fcbc"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "chiusura-implementazione-iniziale--2026-12-06",
+        "join": "fd9063fb-8f9a-5ebf-b62b-d4884315753a"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "attivazione-e-collaudo-manuale-essenziale",
+        "join": "4b14059e-89d9-5026-a157-c7ab2f8b45a4"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "infrastruttura-amministrativa--aggiornamento-2026-12-06",
+        "join": "f03e74e7-7bd2-54a0-a907-2d1079c50e40"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "decisione-definitiva-amministratori-local-e-utenti-ldap--2026-12-06",
+        "join": "26ffdcf3-094f-5196-8787-b2511648f637"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "lookup-delle-identità-local",
+        "join": "99ef40c8-3443-547f-a461-d7ec4d4c810b"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "origini-e-compatibilità-host",
+        "join": "d14877c5-4f75-55fd-bea1-af6654eae4e6"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "password-2fa-e-sessioni",
+        "join": "de9d9df1-0fc9-5fba-bf06-ac1145fd6fb8"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "collaudo-essenziale-da-effettuare-nellhost-isolato",
+        "join": "7e08280f-c1a2-5736-834a-acf0512472da"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "verifica-della-correzione-di-selezione-trasparente--2026-12-06",
+        "join": "cdf7514b-80a0-5e96-ad1b-419d1c8b0d4c"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "distribuzione-myinertia--2026-12-07",
+        "join": "ad8d9861-a2c7-5e22-8019-1445b2f137f7"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "prerogative-consolidate--2026-12-07",
+        "join": "46e885df-f324-5a68-8390-ed5b5e7e7d32"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "identificativo-unico-email--username--both--2026-12-07",
+        "join": "c0e3fb9a-b40e-53c2-983e-e92340877e69"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "risoluzione-e-sicurezza",
+        "join": "2ce6ce33-2869-54a4-a54c-f7be1946051c"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "schema-myusers-e-bootstrap",
+        "join": "494c4672-28ba-52c1-ba48-2ab71c997b02"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "ldap",
+        "join": "4407a540-6352-55e7-b688-ada8fcf4b751"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "verifiche-e-collaudo",
+        "join": "383023ef-a92a-5edd-9f33-4020cb9f8d18"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "feedback-mybusy--2026-12-07",
+        "join": "9c8088f9-0120-59d2-8860-7552ffb30008"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "logout-canonico-condiviso--createmyauth-070",
+        "join": "92358a1d-9f63-509e-a20a-ffbdb2391f46"
+      },
+      {
+        "source": "AUTH_MAIL_API.md",
+        "anchor": "interfacce-amministrative--2026-12-07",
+        "join": "a9a2a153-40e0-5129-bb24-e41047ea9574"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "contratti-comuni",
+        "join": "dd76cadd-1a89-5f29-8cc0-6c6d4c723081"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "mybutton",
+        "join": "eed5973b-f144-5e8d-86df-c769fceb8a46"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "rendering-e-playground-interattivo",
+        "join": "445a8c07-e72f-58eb-be78-825ef5350e34"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "codice-di-utilizzo",
+        "join": "d77fe2d7-4c27-5239-8371-0c4075f543d2"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "props",
+        "join": "85f395e8-3883-519b-b45f-cd03ff9c9432"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "eventi-slot-e-metodi",
+        "join": "1837f5cb-df5c-575d-92ab-4f1021ece227"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "myconfig-e-mytheme",
+        "join": "2d3eb578-8410-5243-9946-a90cd2cbd428"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "esempi-applicativi-e-limitazioni",
+        "join": "5abd9123-8831-580f-b99f-2a7ff612aa82"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "mybadge",
+        "join": "17e52dd3-b144-5b75-8b57-2d593cbde215"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "props-1",
+        "join": "c9bd2e82-25d2-5374-80f6-9ed3e73f44d8"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "eventi-slot-e-metodi-1",
+        "join": "d10814b8-8494-5c81-b681-363eb4846ffe"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "myconfig-e-mytheme-1",
+        "join": "e382953f-73b1-5071-8617-b7c1ed9d23b5"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "esempio-host",
+        "join": "fc0e0ed1-c1de-5f69-b95a-7a6fd15f07f7"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "collaudo-dedicato",
+        "join": "07d07e77-5906-5dab-861d-240466c289bf"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "mylabel",
+        "join": "8eee4fad-dd54-5f1a-a637-f615f20ac34b"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "props-2",
+        "join": "63195b61-7be5-5a73-8385-10b256c2f43d"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "eventi-slot-e-metodi-2",
+        "join": "31d28d98-b87c-50d1-9f87-22a2c826b5d8"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "myconfig-e-mytheme-2",
+        "join": "5a2b9034-fe6c-5c41-a66e-0aa855f66c41"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "esempio-host-1",
+        "join": "d32f513a-9552-5d16-b53e-4aade1447fca"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "collaudo-dedicato-1",
+        "join": "68d918b8-1838-5a31-a3ca-899d55cd3b61"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "esempi-originali-mylabel",
+        "join": "63b9fc4e-7579-5336-ad3f-c2a4c942cefc"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "mycard",
+        "join": "b59bb2da-3e5e-5aa9-a1ee-a8b2df5e87a3"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "props-3",
+        "join": "f97d58ca-1a6f-5f33-b57f-6a78c7dca322"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "eventi-slot-e-metodi-3",
+        "join": "d87bc58d-5e87-52ed-a6f4-00edc6998392"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "myconfig-e-mytheme-3",
+        "join": "6e3eea4f-a718-5ee3-9a53-56a2b3469d33"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "esempio-host-2",
+        "join": "c3b038bd-fb05-5da9-b9d3-21c9909e13e1"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "collaudo-dedicato-2",
+        "join": "5dd3a280-a9e6-5b65-a988-3e56f7397ffa"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "mypanel",
+        "join": "df6d2d54-1eaa-511b-b0d8-a8b5faf77941"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "props-4",
+        "join": "9f0cd82e-1efb-555c-8380-bb972c326aeb"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "eventi-slot-e-metodi-4",
+        "join": "6a6bba54-5e64-5565-8834-6838a9fa90eb"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "myconfig-e-mytheme-4",
+        "join": "810004b2-e5d8-5d2a-94c7-e6616299d950"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "esempio-host-3",
+        "join": "cc3e4cca-8042-5612-a265-a178c9d1ce91"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "collaudo-dedicato-3",
+        "join": "3083cb4d-1592-5c7c-bfc3-780efe201d77"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "mytoolbar",
+        "join": "8e594d30-f81c-5049-bf6e-b4376eda3662"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "props-5",
+        "join": "b935fbe8-b8ec-5da3-8f72-5d710688817f"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "eventi-slot-e-metodi-5",
+        "join": "15235753-5eff-5d2d-8ef3-ab80113ae09b"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "myconfig-e-mytheme-5",
+        "join": "ed753dca-e3e1-5c7b-8686-8d8542cf5598"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "esempio-host-4",
+        "join": "0e757efe-de00-5755-ae52-ee63345e9b23"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "collaudo-dedicato-4",
+        "join": "5f1d7fe0-baaf-54df-aa00-00dc2b37db9a"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "correzioni-motivate-della-fase",
+        "join": "b2ab7d1d-12b1-578b-9e7a-e430a6adf471"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "demo-host-e-procedura-manuale",
+        "join": "8aef849c-b95d-5a79-bf25-e9b9f82c59d1"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "allineamento-condiviso-delle-icone--2026-12-07",
+        "join": "0dde1da8-fb14-5695-bde7-d9da15f1f6d7"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "feedback-mybusy--2026-12-07",
+        "join": "477541df-7961-574b-8e66-795e7f420a08"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "mytoolbar-113--gruppi-responsive-2026-12-07",
+        "join": "2a445132-362c-57e5-be7d-2357510ba2db"
+      },
+      {
+        "source": "BASIC_COMPONENTS_API.md",
+        "anchor": "profili-ergonomici-mytheme--2026-12-07",
+        "join": "7fd97737-4677-56cd-aada-6888ead4ff06"
+      },
+      {
+        "source": "BUSY_API.md",
+        "anchor": "attivazione-una-sola-volta",
+        "join": "385ec863-ada4-522f-b3ed-0f6f65084f74"
+      },
+      {
+        "source": "BUSY_API.md",
+        "anchor": "api-del-servizio",
+        "join": "f02d305d-815a-5a12-b651-8232c9473a27"
+      },
+      {
+        "source": "BUSY_API.md",
+        "anchor": "modalità-esiti-e-avanzamento",
+        "join": "a4fe0d1d-ff31-5631-a62a-66591c35a015"
+      },
+      {
+        "source": "BUSY_API.md",
+        "anchor": "composable-e-pulsanti",
+        "join": "faea76c3-ec6f-5758-b2a2-ecd7eca9c9f2"
+      },
+      {
+        "source": "BUSY_API.md",
+        "anchor": "axios-fetch-e-operazioni-composte",
+        "join": "383eca9b-0c27-5d0e-b49b-e1ec9eaddf9b"
+      },
+      {
+        "source": "BUSY_API.md",
+        "anchor": "integrazioni-effettive",
+        "join": "57bab452-a17c-57b1-8696-8b9c27af2034"
+      },
+      {
+        "source": "BUSY_API.md",
+        "anchor": "installer-e-host",
+        "join": "43595d21-db69-56a3-8dd5-061742207503"
+      },
+      {
+        "source": "BUSY_API.md",
+        "anchor": "verifiche-e-collaudo",
+        "join": "5120633d-eeba-50be-9c4d-812af0a78fea"
+      },
+      {
+        "source": "BUSY_API.md",
+        "anchor": "regressione-mylayout-corretta--2026-12-07",
+        "join": "3c679926-2254-5911-a2b5-09140ccb97a3"
+      },
+      {
+        "source": "BUSY_API.md",
+        "anchor": "bootstrap-e-logout-consolidati--2026-12-07",
+        "join": "7ab61eaa-46a1-5f5a-b6ad-5bca0fbab208"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "unreleased",
+        "join": "44f72776-1c9c-535d-bb15-5b237a94a30d"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "120-beta2---2026-12-11",
+        "join": "ad4d6fdf-8040-55cd-8c91-c653fbdd25b1"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "runtime-pdf-indipendente--2026-12-09",
+        "join": "3aeda87a-2c70-5343-81e7-05747c57609a"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "isolamento-pdf-per-host--2026-12-08",
+        "join": "f696e545-d4bc-5dae-a75a-0ccc54ca4155"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "attivazione-pdf-tester-e-revisione-editoriale--2026-12-08",
+        "join": "b9f81787-66e6-5877-bf28-95e975555594"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "direttive-component-first--2026-12-08",
+        "join": "a1d303de-794a-537f-9555-152ae9bc432f"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "applicationdesign--implementazione-iniziale-approvata-2026-12-08",
+        "join": "f7417411-57ca-5b71-bec2-218eee0bf147"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "progettazione-applicativa-unificata--proposta-2026-12-08",
+        "join": "a1f5cdc2-26d7-5dc0-9a46-4d67bc71cb6e"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "myconfig--ripristino-delle-letture-amministrative-esm-2026-12-08",
+        "join": "c74206e9-bfb5-55cf-9ed3-2a3cabcef12b"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "mywiki--revisione-organica-dellergonomia-2026-12-08",
+        "join": "e5b93f76-fc09-5533-8191-2b3d0d2e541e"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "mywiki--ripresa-tls-e-implementazione-iniziale-am-2026-12-07",
+        "join": "059675df-fbfa-576c-94ae-ea6c9ebfa040"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "mywiki--prima-tranche-backend-a-2026-12-07",
+        "join": "644d4e35-a391-50ac-b67e-47b5d9276830"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "mywiki--fondamenta-esecutive-2026-12-07",
+        "join": "358b22b8-28f1-5f3b-bcaa-a7bb11a6108c"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "design-system-mytheme--2026-12-07",
+        "join": "4edd86c5-e027-5a66-8c16-8fcc79325e07"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "consolidamento-generale--fase-b-2026-12-07",
+        "join": "51bbdf9b-38b7-5122-a1a3-8eadf238252e"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "censimento-generale--fase-a-2026-12-07",
+        "join": "371711d7-a59c-5ddb-910b-b46ea81506fa"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "adeguamento-generale-delle-interfacce-amministrative--2026-12-07",
+        "join": "e04ebb96-609a-588a-a481-1cfe28a5a721"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "consolidamento-infrastrutture-condivise--2026-12-07",
+        "join": "41d8157b-f5b7-5863-bc11-e7b53f6dd0ae"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "regressione-bloccante-mylayout--2026-12-07",
+        "join": "d5564a71-6cc2-50eb-9278-552ca97b7c2f"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "mybusy--coordinamento-core-delle-operazioni--2026-12-07",
+        "join": "98adf712-51f7-554b-ba22-5e6139ce3a5e"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "coerenza-delle-protezioni-account-privilegiati--2026-12-07",
+        "join": "7cccb24a-0a43-5917-a000-585ec50e5b3a"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "rifiniture-mygroups-spiegare-e-prevenire--2026-12-07",
+        "join": "1635e27c-2395-51de-a6e3-bf7099655f3b"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "myquickhelp-e-assistenza-contestuale--2026-12-07",
+        "join": "5f092a5e-ac38-5ede-930c-afb1f4933e13"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "cura-dei-dettagli-e-mysplit-amministrativo--2026-12-07",
+        "join": "f47dcc10-911c-5b5f-bc40-b468258813be"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "perfezionamento-estetico-autorizzato--2026-12-07",
+        "join": "a888ba62-7382-525a-a59c-6fb073259bac"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "perfezionamento-estetico-direttive-e-proposta-mytheme--2026-12-07",
+        "join": "ee42264c-cdbc-5b90-993a-9a5b16b17ba8"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "direttive-di-evoluzione-intelligente--2026-12-07",
+        "join": "7d5f17ac-fae9-54e9-8bd8-6ab011342ee3"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "mygroups-esploratore-contestuale-e-contatori-sqlite--2026-12-07",
+        "join": "93a2c178-b0a6-5b74-acc3-bda54431a113"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "myauthmylogin-username-email-o-entrambi--2026-12-07",
+        "join": "547ef7a9-84e4-5872-a88f-f23dad70aa7d"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "centro-admin-nativo-developer-permanente-e-deleghe-admin--2026-12-07",
+        "join": "0eea2274-65ed-5beb-98a8-ed8b59d9bc68"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "myinertia-orchestrazione-e-contesto-condiviso--2026-12-07",
+        "join": "38f9367c-908c-5653-9c6e-16459041c8d6"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "mypagesmymenu-e-layout-nativi--2026-12-06",
+        "join": "afbdd208-c460-5905-b507-4db156e1515d"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "myroutes-nativo-e-mydeveloper--2026-12-06",
+        "join": "4adf19b0-3a8e-5917-a6bf-a7706a11c560"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "myauth-precedenza-local-trasparente--2026-12-06",
+        "join": "8617dd3d-9fa3-5c55-af88-cb631658b528"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "decisione-definitiva-amministratori-local-in-ldap--2026-12-06",
+        "join": "bec6668c-fa37-5892-8a8a-e90dc5ebe982"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "myusers-bootstrap-e-dashboard-modulari--2026-12-06",
+        "join": "8dd9d6bc-f975-59e4-9e4b-777901a80fd1"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "mygroups--implementazione-iniziale-2026-12-06",
+        "join": "d1ac32a4-fe81-5743-832f-530de3171ffa"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "chiusura-implementazione-iniziale-myauthmymail--2026-12-06",
+        "join": "2b046263-4b6e-5aed-bc32-2698a06cf5ec"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "verifica-frontend-myauthmymail-e-direttive-operative--2026-12-06",
+        "join": "33ed31a7-4d69-53a4-8989-66b4e64ae392"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "myauth-localldap-e-mymail--2026-12-06",
+        "join": "7f07f7e6-962d-5cca-9246-0c83c6064f91"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "distribuzione-e-primo-utilizzo-acquisiti--conferma-utente-2026-12-06",
+        "join": "d46191b0-f4e5-507d-8484-37ab4a87166e"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "preparazione-distribuzione-pubblica--2026-12-06",
+        "join": "794f6643-b24f-5841-9e2b-968fe8a60b96"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "note-della-prima-beta-120-beta1--pubblicazione-confermata-dallutente",
+        "join": "a0c2d928-c06f-559c-8d89-02fd3fbb884b"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "development-mode-operativo--2026-12-06",
+        "join": "22939a7c-1202-5359-86c1-30b8cd1c7e0e"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "legacy-operativo-e-priorità-beta--2026-12-06",
+        "join": "cd1a5d4f-5657-58cc-8904-635fd8537e12"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "legacy-lotto-a--analisi-e-piano-non-modificante--2026-12-06",
+        "join": "9a836101-5001-5a95-bd62-a43884361b92"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "consolidamento-collaudi-e-proposta-installer-legacy--2026-12-06",
+        "join": "281503e9-deba-5604-bde1-44bbb7cd8c76"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "wrapper-home-ereditarietà-del-timer-myconfig--2026-12-06",
+        "join": "be6cb26d-19c8-5f22-a163-680bd7c5ab20"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "attivazione-dopo-migration-contestualmente-autorizzate--2026-12-06",
+        "join": "73d31257-c14f-5b4e-8c82-e81e4422cb24"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "chiusura-ciclo-principale-sandboxnew-e-preparazione-existing--2026-12-06",
+        "join": "f4ec94c4-0b4a-584a-ade1-f3331387a888"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "integrazione-amministrativa-myconfig-nel-bootstrap-host--2026-12-05",
+        "join": "5adf5f59-bab1-547d-88d7-337bcbb9d3c0"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "diagnostica-dopo-installazione-parziale-new--2026-12-05",
+        "join": "65508dd9-e734-5ee7-9ee4-465bccd489db"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "correzioni-primo-dry-run-new-e-protezione-host--2026-12-05",
+        "join": "a6c9bfd9-26f2-5cb2-b538-26c486adc2a3"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "materiali-autorizzati-e-protocollo-development-mode--2026-12-05",
+        "join": "4db575eb-69ea-5e13-9a36-02b562019f4a"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "sandbox-installer-e-proposte-materiali-di-terzi--2026-12-05",
+        "join": "2c16d8e4-a2b9-5452-8735-be1bbc7f4e54"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "preparazione-beta-installer-newexisting-e-progetto-development-mode--2026-12-05",
+        "join": "6051fc5d-b3c8-5ab0-bf61-37286d3b3d88"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "priorità-distribuzione-beta-e-audit-privato--2026-12-05",
+        "join": "3510db32-6fdd-5c3d-9a3d-30db2f1edef4"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "mysplit-universale-030--2026-12-05-target-framework-120",
+        "join": "044da468-637f-5450-ac77-da3142ab2d0e"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "riesame-layout-dopo-collaudo-negativo--2026-12-05",
+        "join": "7e8c1d68-a84e-51c6-87fc-56c1bb21724f"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "layout-e-navigazione--2026-12-05-target-120",
+        "join": "2bb399d0-0db5-5dbc-8bf6-e3d48f1f82ac"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "standard-playground-tester--2026-12-05",
+        "join": "771cda8b-2b49-5c79-9483-7aae87f2a568"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "componenti-grafici-di-base--2026-12-05-target-120",
+        "join": "1bdd199f-b278-5c1e-b7cf-1cbc33537f72"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "revisione-sistematica-contrasti-mytheme--2026-12-04",
+        "join": "034e455e-d610-57ca-9171-0ac41711d2f4"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "categoria-tema-vuota--2026-12-04",
+        "join": "7e2b9c57-d070-50b0-a6ac-3d1af2290410"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "mytheme--2026-12-04-target-120",
+        "join": "8136327f-fac8-519a-aa9f-c288b621be4e"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "usabilità-configuratore-artisan-myconfig--2026-12-04",
+        "join": "0ec7c0a6-2585-5d66-8f73-dd1da0474514"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "integrazione-host-tester-myconfig--2026-12-04",
+        "join": "965726dd-e8ec-565f-8df8-48b09c23d6cf"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "implementazione-core-myconfig--target-120",
+        "join": "15b8f13f-864e-5ef8-8f01-783fd569d897"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "progetto-core-myconfig--2026-12-04",
+        "join": "2d90d2a7-6d07-5460-9a0b-a4c72c4db113"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "login-dopo-scadenza-della-sessione-anonima--2026-12-04",
+        "join": "ca7f771b-2b9e-5810-b318-34c882ed851a"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "consolidamento-core--target-120",
+        "join": "17672357-8c55-5757-aa04-cecedf762694"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "mylayout-132--navigazione-desktop",
+        "join": "9138a2b5-cc10-50a6-b9d7-409d093dec80"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "mylayout--mysession--correzioni-per-le-demo",
+        "join": "0eec9e77-990f-52cb-8668-2dd5ae1424cb"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "revisione-installer--2026-12-03",
+        "join": "1a23ee7b-58e4-5209-b6f2-3156b586766b"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "correzioni-installer",
+        "join": "1ca604a4-b4f4-503c-8547-fc6637859a17"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "installer-e-integrazione",
+        "join": "6ca33ba7-c89b-5d43-9ea2-9ae8ca6f548e"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "consolidamento-backend-php",
+        "join": "b78df4e1-c4e1-55ab-929e-c5dc6605be8e"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "consolidamento-storico",
+        "join": "664c7f14-880f-51a9-a056-91cb6e357a9d"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "aggiunto",
+        "join": "f9ecb3e6-68c5-5f7c-8620-94176f51d6a6"
+      },
+      {
+        "source": "CHANGELOG.md",
+        "anchor": "documentazione",
+        "join": "72a686cd-b881-512a-9712-f430affbea75"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "myauth",
+        "join": "8262210e-ea8e-5dc8-a016-de884dbff330"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "login-e-rinnovo-csrf-2026-12-04",
+        "join": "0de6d3b4-24d8-5ec1-9520-847452256a12"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "protocollo-e-configurazione-host",
+        "join": "0eae8568-0be9-5342-bef7-f1a4bd285149"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "errori-concorrenza-ed-eventi",
+        "join": "55bd6764-1ec5-547b-a980-6c843a44ca0d"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "collaudo-manuale-rapido",
+        "join": "f67c9b19-b579-5c86-a2ca-21324b8f2102"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "mysession",
+        "join": "163b9399-138b-53d0-bfc5-65ec485e0c9b"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "myevents",
+        "join": "25f51483-5e08-58cc-abe5-a5d3d19f8c9e"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "mydataapp",
+        "join": "655d0c47-6cfe-5e1c-a9e9-bb5cf3bafcee"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "myconfig-010--api-effettive",
+        "join": "c6c3cfc8-3404-5029-aea0-a5cb868cdd9e"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "mytheme--design-system-020",
+        "join": "76bd29f0-64b3-50fa-bb53-278efc013c18"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "myconfig-e-mysplit-030",
+        "join": "40b89cfe-d980-5889-adbe-ca090083b509"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "mygroups--010-unreleased",
+        "join": "cc368b07-5a6c-550d-9451-ed6a5e732db2"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "infrastruttura-amministrativa--aggiornamento-2026-12-06",
+        "join": "cf8b89b6-368e-568c-9707-0464283eece5"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "coesistenza-amministrativa-localldap--2026-12-06",
+        "join": "2416574e-b85c-51e7-9de7-b6eaa98a99c0"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "myinertia--2026-12-07",
+        "join": "c3e42c33-f70a-5963-92f7-ee03be2c736e"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "myauthmylogin--identificativo-unico-2026-12-07",
+        "join": "c92cb395-0fd5-5b7a-9871-a74d6a0e98be"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "mybusy--nuova-integrazione-core",
+        "join": "a5bbc880-d622-50f4-9889-1514a1696937"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "responsabilità-operative-condivise--2026-12-07",
+        "join": "8b2af3d0-e62d-5fbb-8174-8de55f1c8554"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "interfacce-amministrative--2026-12-07",
+        "join": "57eb56e5-00fd-5cf7-a861-42bed085f6ba"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "lifecycle-delle-preferenze-e-dei-servizi--unreleased-2026-12-07",
+        "join": "f19763e9-7996-57cb-b53d-c8adf47c7763"
+      },
+      {
+        "source": "CORE_API.md",
+        "anchor": "myconfig--client-http-amministrativo-2026-12-08",
+        "join": "a9635e4d-0c7b-5d38-883e-f3b68d12c858"
+      },
+      {
+        "source": "DEVELOPMENT_MODE.md",
+        "anchor": "contratto-cli-corretto--candidato-beta2",
+        "join": "b3bba71c-7c57-5093-b6ef-5aa2ae3671be"
+      },
+      {
+        "source": "DEVELOPMENT_MODE.md",
+        "anchor": "sostituzione-sicura-del-collegamento-development",
+        "join": "d960f9ad-7519-58a5-b792-37a8831ce8a4"
+      },
+      {
+        "source": "DEVELOPMENT_MODE.md",
+        "anchor": "comandi-disponibili",
+        "join": "3dbf815e-f046-538d-900f-df2646ab6bd0"
+      },
+      {
+        "source": "DEVELOPMENT_MODE.md",
+        "anchor": "due-passi-runner-e-consenso",
+        "join": "f3955c23-ebb1-5382-8877-1902e528c219"
+      },
+      {
+        "source": "DEVELOPMENT_MODE.md",
+        "anchor": "posizione-riservatezza-e-ciclo-di-vita",
+        "join": "60483779-0653-5202-9ecc-0a6ff9637298"
+      },
+      {
+        "source": "DEVELOPMENT_MODE.md",
+        "anchor": "composer-manifest-e-conservazione-host",
+        "join": "883c4deb-f46b-57bd-a7cd-dd4bddafd310"
+      },
+      {
+        "source": "DEVELOPMENT_MODE.md",
+        "anchor": "integrità-git-e-checkout-condivisi",
+        "join": "c58dcfeb-3070-568b-9e3c-60889d00f749"
+      },
+      {
+        "source": "DEVELOPMENT_MODE.md",
+        "anchor": "produzione-diagnostica-e-distribuzione",
+        "join": "79d9c599-36f0-50b5-b914-38581e6bec4a"
+      },
+      {
+        "source": "DEVELOPMENT_MODE.md",
+        "anchor": "ripresa-e-ripristino",
+        "join": "216184e0-9e50-5305-aca5-5a185d85f78b"
+      },
+      {
+        "source": "DEVELOPMENT_MODE.md",
+        "anchor": "vite-e-collaudo-essenziale-manuale",
+        "join": "d8971fb9-2b51-50da-916a-b363205b3c3f"
+      },
+      {
+        "source": "DOCUMENT_VIEWER_API.md",
+        "anchor": "integrazione-e-api",
+        "join": "2fc29f25-47e5-5573-826f-948f434543ac"
+      },
+      {
+        "source": "DOCUMENT_VIEWER_API.md",
+        "anchor": "rendering-e-limiti",
+        "join": "1e49f51b-cbaa-5726-9fab-2d50964a7012"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "contratto-architetturale",
+        "join": "1b6fdc34-cfc5-555f-8182-082f374dcc4f"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "storage-e-compatibilità",
+        "join": "6fd6af57-36bf-5bd2-8ed2-a0525308ac04"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "adapter-utenti-e-storage",
+        "join": "624246e9-e9c7-59d3-89ae-78ff23fae649"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "servizio-gate-e-middleware",
+        "join": "a65e6993-cdc4-5b85-85c4-9a63ceb03a43"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "protezione-dellultimo-developer",
+        "join": "e4bcabf8-bbe9-5216-a47c-7e64db5ae9f6"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "struttura-importexport-e-cancellazioni",
+        "join": "e808dd8b-016e-5f20-bdbf-0a2fd8439e6e"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "api-http-e-inertia",
+        "join": "f209f62b-8664-50e3-84ef-7d1682b19a10"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "enum-nativi-e-comandi",
+        "join": "0fa0dbf5-e921-57ed-bb06-549f2dcbc318"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "predisposizione-e-collaudo-manuale",
+        "join": "d7d8ce53-b38f-51ab-b538-9a4fd5390fa6"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "infrastruttura-amministrativa--aggiornamento-2026-12-06",
+        "join": "6dbe9395-acb6-568a-be7a-9f2602dbc873"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "coesistenza-amministrativa-localldap--2026-12-06",
+        "join": "40042cfd-c8f6-569d-95b5-a5b15611407f"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "ultimo-developer-e-identificativi--2026-12-07",
+        "join": "20545c72-c84b-5e1e-8238-3a93ec648dd9"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "esploratore-contestuale--2026-12-07",
+        "join": "46e3ee4d-46f2-5a87-9261-acc2444c015b"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "estensioni-del-motore",
+        "join": "df5ecd55-ab04-57fe-942c-e0607448baff"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "cancellazione-e-integrazione-host",
+        "join": "b18f63b4-b36b-5de5-ae05-c9e0e67b20ac"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "sqlite-causa-e-correzione-mirata",
+        "join": "3fe056c4-4380-5e7b-97fc-f6f7e6bd20a1"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "collaudo-manuale-essenziale-in-tester",
+        "join": "8d7e39e2-035f-5d63-8bd7-a9d60707e065"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "perfezionamento-estetico--2026-12-07",
+        "join": "3a1e5f28-8dbe-530d-9952-3f9c45cef1a3"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "rifiniture-dei-dettagli--2026-12-07",
+        "join": "ae45f16f-9723-52db-bc1f-117f6ef3d6d4"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "verifica-ingegneristica-dei-dettagli-ui--2026-12-07",
+        "join": "b2fee35c-f3da-5021-b3bc-2259fd6ecb69"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "microguida-nella-scheda--2026-12-07",
+        "join": "8b69cd19-6f1b-508f-b1bc-77f6fbb55874"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "errori-e-disponibilità-preventive--2026-12-07",
+        "join": "0500c105-1b62-5cf9-97ea-4d4c97338ca4"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "protezioni-privilegiate-corrette--2026-12-07",
+        "join": "606e79ca-6640-54be-a08a-f09429973748"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "feedback-mybusy--2026-12-07",
+        "join": "d2567804-bc08-5c1f-bef2-09ab33318680"
+      },
+      {
+        "source": "GROUPS_API.md",
+        "anchor": "responsabilità-condivise--mygroups-070--explorer-041",
+        "join": "8cd28425-22b0-507f-bb8a-0e9a2c0dd2f1"
+      },
+      {
+        "source": "GUIDE.md",
+        "anchor": "disponibilità-e-percorso-di-lettura",
+        "join": "25210bf2-1f12-5a8e-b99c-2d7a1b2f3af2"
+      },
+      {
+        "source": "GUIDE.md",
+        "anchor": "prima-mostrare-poi-spiegare",
+        "join": "1f5e393c-d259-5369-bd14-5345343d1921"
+      },
+      {
+        "source": "GUIDE.md",
+        "anchor": "una-responsabilità-una-infrastruttura",
+        "join": "5c92ee86-f392-54e6-b139-675e1b9a25a6"
+      },
+      {
+        "source": "GUIDE.md",
+        "anchor": "dal-manuale-al-tuo-applicativo",
+        "join": "b65bbe4e-6539-549b-97d1-2b813fa0f319"
+      },
+      {
+        "source": "GUIDE.md",
+        "anchor": "diagnosi-essenziale",
+        "join": "20e54f22-f007-5762-a45d-27642b9f1271"
+      },
+      {
+        "source": "GUIDE.md",
+        "anchor": "come-mantenere-la-guida",
+        "join": "85f2c597-f926-5b41-82c9-fd37066f58f8"
+      },
+      {
+        "source": "GUIDE.md",
+        "anchor": "creare-la-prima-opera",
+        "join": "66ded18f-f98a-5cd0-bc4c-57d4971b4e94"
+      },
+      {
+        "source": "GUIDE.md",
+        "anchor": "esportare-e-conservare-un-pdf",
+        "join": "32374496-389c-5010-915a-071d050c42b1"
+      },
+      {
+        "source": "HISTORY.md",
+        "anchor": "beta-pubblica-e-sorgente-corrente",
+        "join": "fb8111e0-89dc-5cd7-9d79-8617047be3f7"
+      },
+      {
+        "source": "HISTORY.md",
+        "anchor": "dichiarazioni-superate-conservate-come-storia",
+        "join": "72b4816e-b72b-5bf8-814d-102f3e5f7026"
+      },
+      {
+        "source": "HISTORY.md",
+        "anchor": "limiti-da-conservare-durante-levoluzione",
+        "join": "001a816a-eeae-5c80-901a-62d0f96a64a1"
+      },
+      {
+        "source": "ICONS_API.md",
+        "anchor": "sette-wrapper-inline",
+        "join": "2633d77a-d48a-58a9-997c-3de57db42ab6"
+      },
+      {
+        "source": "ICONS_API.md",
+        "anchor": "altri-sistemi-presenti-invariati",
+        "join": "32b2aa9b-6c5c-5a78-830d-e766afd862ec"
+      },
+      {
+        "source": "ICONS_API.md",
+        "anchor": "esempi-nella-guida",
+        "join": "8e2a6ae8-0847-5cbd-b353-fc00e1b613d5"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "consolidamento-e-architettura",
+        "join": "f567cf33-7e96-5937-bee7-966c8c91f34e"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "provider-e-sorgenti",
+        "join": "e15245a8-3b6b-5a4e-85f5-10c1e1a330d4"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "registrazione-host",
+        "join": "2a30b5c0-556d-5fe6-87f1-5630e7483730"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "caricamento-nativo-e-partial-reload",
+        "join": "6c260475-6e75-5dc5-999b-1774f73f6316"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "api-frontend",
+        "join": "2e7c7dc6-7c91-53ca-ae11-cebe690522b4"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "ciclo-di-vita-autorizzazioni-e-history",
+        "join": "f71c742f-268a-568d-853c-124090f5d408"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "collisioni-worker-e-integrazione-host",
+        "join": "b45cf59d-b56a-5038-8f16-9444c57fa9e8"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "inspector-misure-e-myconfig",
+        "join": "68fa5a52-7590-58bb-89a8-21c7eab5bebb"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "cli-e-collaudo-essenziale",
+        "join": "96949a31-a581-5645-bf95-5a5a2d6d8fe2"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "centro-admin-e-deleghe--2026-12-07",
+        "join": "d40cde4d-c0a6-568d-92a6-730d13cecad0"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "coordinamento-mybusy--usemyinertiabridge-020",
+        "join": "099c5961-3de0-580e-b96e-74ce171be6e6"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "interfacce-amministrative--2026-12-07",
+        "join": "112790e4-200c-591b-ad22-56c382a73117"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "partial-reload-operativo--usemyinertia-030",
+        "join": "8420a5e1-5c64-5e64-8144-db6dc6c684ad"
+      },
+      {
+        "source": "INERTIA_API.md",
+        "anchor": "applicationdesign--2026-12-08",
+        "join": "c2358f74-5908-56aa-bc15-8f95084ee364"
+      },
+      {
+        "source": "INPUT_API.md",
+        "anchor": "mytheme--2026-12-07",
+        "join": "60b44d55-b258-5dd1-8822-40336a596d39"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "riepilogo-post-migration-e-update--correzione-mirata-beta2",
+        "join": "608561d7-8315-58ce-b48c-1297fdda083a"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "qualificazione-del-candidato-beta2",
+        "join": "73e8dec8-86f2-506d-a47a-b6ab040f9e81"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "requisiti-e-confini",
+        "join": "6870baf6-6515-50a0-8357-1ed58dfb4506"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "avvio-e-scenari",
+        "join": "aaa7b563-f51a-5d9b-b42f-bd669efa10d1"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "consensi-dipendenze-e-migration",
+        "join": "68ee6d7a-0176-5add-ace4-06dffe3dda0e"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "myconfig-mytheme-e-responsabilità-host",
+        "join": "8c038ae7-0c4a-5f38-a86b-8cf86efb9895"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "stato-ripresa-e-aggiornamento",
+        "join": "20bee6ac-39a5-549a-8c60-b6da4e5c7409"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "pubblicazione-per-il-maintainer",
+        "join": "f0063f1c-4200-585e-ac1e-983a70b27e58"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "modulo-mygroups--unreleased",
+        "join": "12a79b64-9ea8-57c5-8b6d-450c841a1d81"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "infrastruttura-amministrativa--aggiornamento-2026-12-06",
+        "join": "4549a2e5-e638-595b-bb8b-b8eb77ea99f0"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "coesistenza-amministrativa-localldap--2026-12-06",
+        "join": "e9f39b33-2369-56a2-ac54-83a1311eb698"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "centro-admin-nativo-e-aggiornamento--2026-12-07",
+        "join": "119e6bce-3052-5080-820d-ce883466cc82"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "identificativo-myauth--2026-12-07",
+        "join": "f2b265a7-f867-5be6-83f9-7f8c2f43ef32"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "mybusy--modulo-frontend-opt-in",
+        "join": "f61dabce-3688-5f6e-b216-b9dddbf355f3"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "bootstrap-mybusy-anticipato--2026-12-07",
+        "join": "37b6d6e2-2c58-5010-a6eb-faa574a85dc9"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "mytheme-circoscritto--2026-12-07",
+        "join": "f394dc0a-a845-5547-8047-7ed0d9c4b114"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "wiki-json--attivazione-opzionale-unreleased",
+        "join": "9bddc67e-97a8-58e6-ade4-b7144be6da23"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "preparazione-del-candidato-beta-successivo",
+        "join": "46a60c21-0358-5fbb-be89-1dd1574f7dcc"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "generazione-pdf-opzionale",
+        "join": "39a401bd-e73d-5646-a65b-12801b5dd974"
+      },
+      {
+        "source": "INSTALLATION.md",
+        "anchor": "pdf-nella-beta2",
+        "join": "78c8e6d2-4f08-5948-af0d-059837715711"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "contratti-comuni",
+        "join": "18f812d5-dd88-510e-a352-a2e1994c62bf"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "parametri-myconfig-verificati",
+        "join": "ab65bae8-67e4-510a-b57e-786be112aa03"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "modalità-di-collaudo-e-revisione-aperta",
+        "join": "f3f057f6-39f8-5a46-b0d4-b8bf90000bb3"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "applicationlogo",
+        "join": "6a1a7997-5131-5e62-8e64-07eef536eea6"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "props",
+        "join": "a54cd3b6-1368-5d82-93bb-16b4ab35f5ea"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "esempio-host",
+        "join": "65561cde-fd2d-5f6b-93e5-2199b6458516"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "dropdown",
+        "join": "951227a2-d30d-5633-ac6b-d34438dad232"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "props-1",
+        "join": "25ba3c02-2b81-5063-990f-bbd04591497b"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "esempio-host-1",
+        "join": "280a3000-9e70-5acc-9458-2d473403ff5b"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "dropdownlink",
+        "join": "fb37b4f6-de27-58ea-ae90-03b9b7d55f8d"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "props-2",
+        "join": "f4bc566f-14c9-5f8d-a75d-372be2d9a71c"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "esempio-host-2",
+        "join": "52ad7c61-9712-5353-bc8e-29671083f01e"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "mylayout",
+        "join": "be941477-3d8f-5d57-ad85-6483f5883c22"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "props-3",
+        "join": "6e8cb72b-a5c5-56ba-a72a-7cab0426ba3a"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "esempio-host-3",
+        "join": "d60fc787-f976-5920-923a-ff4998d2aa54"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "navlink",
+        "join": "0292d72f-657f-53ca-b467-0b5b5ceb30ab"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "props-4",
+        "join": "a77ae4ba-858e-55b2-a424-67ed1dd86eea"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "esempio-host-4",
+        "join": "cd76a809-a945-52ee-b8b0-5c8e28c7b3c9"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "responsivenavlink",
+        "join": "ef95349a-3bf6-5217-ae88-dd10768c3123"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "props-5",
+        "join": "8cc5a1e0-2790-5ef4-8801-3615953989c5"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "esempio-host-5",
+        "join": "6c6c7971-7f4b-5cbf-86cc-2013799b7362"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "mypages",
+        "join": "80d1f3e8-88e4-5ccb-8ff5-3f5fd48a9190"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "props-6",
+        "join": "0afea588-56a2-5dae-9433-2bb2569a6aed"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "esempio-host-6",
+        "join": "8c9b2bc2-8220-5fc4-99ac-c6099d3da9c1"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "myunsavedchanges",
+        "join": "d1dcca22-ab05-5329-878e-9471c2f12175"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "esempio-host-7",
+        "join": "7515735a-ac07-55e5-bc38-2527f8105151"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "mysplit",
+        "join": "1b2a22c6-3106-5feb-9cbc-f3a28164e9fe"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "props-definitive",
+        "join": "80046577-39b2-543b-84d0-d2fffc6d5b11"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "slot-e-compatibilità-022",
+        "join": "1c79ffb7-3a5c-56d5-abd0-7c28121a2c54"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "motore-dimensionale-unico",
+        "join": "91e30059-5c99-55c8-b0c3-c2f8f6eb02ef"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "preservazione-e-controllo-esterno",
+        "join": "6bcdbf9c-08c8-5cc3-9eaf-4685fcb7bf36"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "barra-pointer-e-accessibilità",
+        "join": "aa2d4fb4-e691-59d4-9b06-0ccb24b8d082"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "eventi-e-payload",
+        "join": "a1c333b3-aadf-5893-a0dc-3329b3d395a5"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "annidamento-e-mytheme",
+        "join": "d80aed62-f38f-529b-8f8c-bc72a916e426"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "myconfig-e-attivazione",
+        "join": "532b84c3-e45a-5fa7-b0d0-e68e44d54ba9"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "esempi-host",
+        "join": "58c45275-c4d8-5e74-883e-dd0d3a11a547"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "demo-e-procedura-manuale-030",
+        "join": "8f87a21c-2bfb-5b6c-94cf-16a7397fb493"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "procedura-di-collaudo-manuale",
+        "join": "e8cb5fa0-63e0-5af4-85fd-1d9c668d0187"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "riesame-delle-nove-unità--storico-precedente-a-mysplit-030",
+        "join": "7fa59315-b43d-5a8e-b3b8-0b48e7dea7e1"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "evidenza-del-dimensionamento-mysplit",
+        "join": "207f4193-9739-535e-abbb-2ec8ba8a0b64"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "procedura-correttiva-di-collaudo",
+        "join": "2b98c3b1-7ef1-5138-aae9-ee990191fc48"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "mylayout-170--mymenu-opt-in-2026-12-06",
+        "join": "7adce787-f399-5c55-a9c6-7f486de6bc61"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "mylayout-180--accesso-admin-nativo",
+        "join": "47610400-620c-56d3-ba53-96319595c8f7"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "mysplit-031--separatori-discreti-e-composizione-amministrativa",
+        "join": "af415dbe-3ad9-5e9c-b613-5e12d78b2715"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "mylayout-190-e-feedback-operativo",
+        "join": "52e7042a-d93d-5130-a30a-09a37d61989f"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "correzione-del-setup-mylayout-191--2026-12-07",
+        "join": "7c3d7075-2d2a-5d5f-99a3-3524ab85bf7e"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "mysplit-040--persistenza-nativa-e-precedenza",
+        "join": "bf031a33-96af-56ac-82f8-1ebcae58f840"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "mylayout-1100--logout-condiviso",
+        "join": "efd0d093-ba52-5fa2-b101-59ee15167cc1"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "verifiche-tecniche-e-limiti-del-consolidamento--2026-12-07",
+        "join": "40c395b2-cba8-54a6-9451-15b3e6b70bec"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "correzioni-di-consolidamento--2026-12-07",
+        "join": "98071659-f2e8-5452-b7f2-54927b5207db"
+      },
+      {
+        "source": "LAYOUT_COMPONENTS_API.md",
+        "anchor": "integrazione-mywiki-a-pannelli--2026-12-08",
+        "join": "e623420c-47d4-5829-bf07-ff482e41b898"
+      },
+      {
+        "source": "LEGACY_INSTALLER_API.md",
+        "anchor": "flusso-e-comandi",
+        "join": "b6ce1aba-7bb6-5b5e-a90d-a0a53d45380b"
+      },
+      {
+        "source": "LEGACY_INSTALLER_API.md",
+        "anchor": "riconoscimento-e-criteri-di-conversione",
+        "join": "9e948184-3250-5d1f-96ff-2f683f972ffb"
+      },
+      {
+        "source": "LEGACY_INSTALLER_API.md",
+        "anchor": "preparazione-protezioni-e-recupero",
+        "join": "e7a21017-fd7d-589b-b8e4-d27f43911258"
+      },
+      {
+        "source": "LEGACY_INSTALLER_API.md",
+        "anchor": "verifiche-essenziali-e-limiti-residui",
+        "join": "2d8f3627-316b-5132-bf44-e82e38b61beb"
+      },
+      {
+        "source": "MENU_API.md",
+        "anchor": "definizioni-e-separazione",
+        "join": "e5e56cc3-3dee-57d1-a343-6bbc805c93e4"
+      },
+      {
+        "source": "MENU_API.md",
+        "anchor": "un-solo-filtro-di-visibilità",
+        "join": "9af6e88a-aecd-5427-9af3-dcd5f744810e"
+      },
+      {
+        "source": "MENU_API.md",
+        "anchor": "attivazione-rappresentazioni-e-compatibilità",
+        "join": "82c0f139-9600-5706-8547-24df8f7f5136"
+      },
+      {
+        "source": "MENU_API.md",
+        "anchor": "breadcrumb",
+        "join": "93be1c9d-32aa-525f-998b-b0eb6312434d"
+      },
+      {
+        "source": "MENU_API.md",
+        "anchor": "editor-e-diagnostica",
+        "join": "325eae04-149c-552e-8e29-e150d5c31de6"
+      },
+      {
+        "source": "MENU_API.md",
+        "anchor": "verifiche-e-limiti",
+        "join": "dc831aef-d06b-5670-bdaf-41c238b796cc"
+      },
+      {
+        "source": "MENU_API.md",
+        "anchor": "prerogative-e-navigazione-infrastrutturale--2026-12-07",
+        "join": "1cb8e291-582a-5a3e-8af1-4941022b4f2b"
+      },
+      {
+        "source": "MENU_API.md",
+        "anchor": "interfacce-amministrative--2026-12-07",
+        "join": "81b837c7-9064-597e-bbed-f0da5bb251b4"
+      },
+      {
+        "source": "MENU_API.md",
+        "anchor": "applicationdesign--2026-12-08",
+        "join": "8251e150-b0a0-5371-ade3-53824b6e029a"
+      },
+      {
+        "source": "MODAL_API.md",
+        "anchor": "unità-e-inizializzazione",
+        "join": "eacebef6-3b24-5662-a877-166559596da3"
+      },
+      {
+        "source": "MODAL_API.md",
+        "anchor": "servizio-e-composable",
+        "join": "753c48c6-eab5-5b15-a54b-e5a040dc106b"
+      },
+      {
+        "source": "MODAL_API.md",
+        "anchor": "componente-diretto",
+        "join": "e45f78a8-4e6a-5fdb-8af3-3b0ac8176dd2"
+      },
+      {
+        "source": "MODAL_API.md",
+        "anchor": "tastiera-limiti-e-collaudo",
+        "join": "841d89fe-7104-5a99-a4e7-e748713c0df3"
+      },
+      {
+        "source": "MODAL_API.md",
+        "anchor": "focus-e-sovrapposizioni--mymodal-132--mymodalcontainer-121",
+        "join": "3fb0c7d1-3c10-519c-9310-2e0a28aba2b0"
+      },
+      {
+        "source": "MODAL_API.md",
+        "anchor": "root-e-portale-mytheme--2026-12-07",
+        "join": "88a3e2bd-bacc-5d91-9b0e-695205380dc1"
+      },
+      {
+        "source": "MODAL_API.md",
+        "anchor": "corpo-opzionale-e-dimensionamento",
+        "join": "10fe108e-f633-5931-8356-4c440bf03187"
+      },
+      {
+        "source": "PAGES_API.md",
+        "anchor": "ricognizione-sfc-e-limiti-del-parser",
+        "join": "ea025373-b21f-5a74-a72b-6bf8c571f326"
+      },
+      {
+        "source": "PAGES_API.md",
+        "anchor": "architettura-e-recupero",
+        "join": "b4505de6-7877-55fd-985d-6a7d1b7efa78"
+      },
+      {
+        "source": "PAGES_API.md",
+        "anchor": "moduli-dipendenze-e-configurazione",
+        "join": "01e81386-05e5-59f2-9b3f-5a542e449965"
+      },
+      {
+        "source": "PAGES_API.md",
+        "anchor": "layout-nativi-e-inertia",
+        "join": "56ab10a2-5bae-5669-bdeb-90a0bc9db708"
+      },
+      {
+        "source": "PAGES_API.md",
+        "anchor": "api-frontend",
+        "join": "b520d23b-bc7c-5f85-a8d6-415673eca046"
+      },
+      {
+        "source": "PAGES_API.md",
+        "anchor": "censimento-editor-e-wizard",
+        "join": "8e8fa204-738c-5fd8-a8b5-74729c0b42bb"
+      },
+      {
+        "source": "PAGES_API.md",
+        "anchor": "piani-api-e-cli",
+        "join": "a6f636d7-5e03-5181-954d-df56791510fa"
+      },
+      {
+        "source": "PAGES_API.md",
+        "anchor": "verifiche-e-collaudo",
+        "join": "f55eb481-161c-5535-a31f-de6ce5f34102"
+      },
+      {
+        "source": "PAGES_API.md",
+        "anchor": "consolidamento-myinertia--2026-12-07",
+        "join": "b4bda2ac-5003-504d-8478-5b14ea1f677e"
+      },
+      {
+        "source": "PAGES_API.md",
+        "anchor": "prerogative-e-navigazione-infrastrutturale--2026-12-07",
+        "join": "bbd29ba7-fd70-521d-9885-3346736fa7ef"
+      },
+      {
+        "source": "PAGES_API.md",
+        "anchor": "interfacce-amministrative--2026-12-07",
+        "join": "b5ca5675-b71d-54d6-a945-f77dcb576630"
+      },
+      {
+        "source": "PAGES_API.md",
+        "anchor": "resolver--navigation-012-2026-12-07",
+        "join": "859b6a84-8708-56b2-8529-b8f84e209adf"
+      },
+      {
+        "source": "PAGES_API.md",
+        "anchor": "progettazione-applicativa--2026-12-08",
+        "join": "bb658820-9b77-5ecf-880d-f1148baf6345"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "esempio-php-prima-il-risultato",
+        "join": "27cc8c5e-a670-582e-a0a4-3b26c2f8ee9e"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "api-php",
+        "join": "d2858393-2bbe-5f8a-91a3-f475c3fe0351"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "profili-editoriali-e-precedenza",
+        "join": "be22e809-5df4-5fcc-b9a4-1bfc79dda2f9"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "repository-opzionale-e-autorizzazioni",
+        "join": "27a1b999-30e4-50e9-8eda-9b31a97b75d5"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "configuratore-riutilizzabile",
+        "join": "17976e58-0549-519c-af49-ef6d9253710e"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "mywiki-selezioni-bozze-allegati",
+        "join": "56fc16e0-a649-5c0c-9da1-82c03292e165"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "runtime-isolamento-e-limiti",
+        "join": "8e139c78-5d88-526f-9724-a651cab1f098"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "queue-journal-e-cleanup",
+        "join": "b6def3fc-e9ee-55f8-bf66-33bfdd68d1ae"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "comandi-e-attivazione",
+        "join": "8b1d0259-8a9c-515d-b211-30e5ee280707"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "example-first-e-distribuzione",
+        "join": "c747ed3c-2b0a-5f6a-bad8-2c66b21255f0"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "limiti-dichiarati",
+        "join": "15c937be-0ba4-5ee6-98fb-b4712eb88a74"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "consolidamento-editoriale-della-guida",
+        "join": "3ef6c9c3-fc98-518e-aecc-0334e972c07a"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "esecuzione-infrastrutturale-fidata",
+        "join": "2131b811-8fc4-5cbd-bf4e-f1e9731605ec"
+      },
+      {
+        "source": "PDF_API.md",
+        "anchor": "consolidamento-beta2--2026-12-11",
+        "join": "c6966a8d-dc17-54fd-a9b0-2d238838a5f7"
+      },
+      {
+        "source": "PDF_DEPLOYMENT.md",
+        "anchor": "confini-e-autorità",
+        "join": "e74d18c3-ebe2-5e48-99a8-2cb6c9d3859d"
+      },
+      {
+        "source": "PDF_DEPLOYMENT.md",
+        "anchor": "garanzie-e-condizioni-necessarie",
+        "join": "027843fd-07db-5cc5-a9cc-6cdd29d61493"
+      },
+      {
+        "source": "PDF_DEPLOYMENT.md",
+        "anchor": "prerequisito-di-sicurezza-bubblewrap",
+        "join": "020965dc-529f-512b-a651-3bb30d34b577"
+      },
+      {
+        "source": "PDF_DEPLOYMENT.md",
+        "anchor": "deployment-in-tre-fasi-separato-da-pdfservice",
+        "join": "d820244a-00d3-5056-9d55-650a911653af"
+      },
+      {
+        "source": "PDF_DEPLOYMENT.md",
+        "anchor": "fase-1-build-e-predisposizione-del-runtime",
+        "join": "f61326c1-393a-5c8f-ac49-f45f71748368"
+      },
+      {
+        "source": "PDF_DEPLOYMENT.md",
+        "anchor": "fase-2-registrazione-di-un-host",
+        "join": "e8999f82-3a1e-5678-ba0c-cbcc2a85571f"
+      },
+      {
+        "source": "PDF_DEPLOYMENT.md",
+        "anchor": "fase-3-applicazione-e-verifica-prima-della-riapertura",
+        "join": "821279ea-4e13-5d79-8025-90943478f9c0"
+      },
+      {
+        "source": "PDF_DEPLOYMENT.md",
+        "anchor": "rollback-indipendenti",
+        "join": "b5e3699a-cb7d-556c-bd74-1fce722131d1"
+      },
+      {
+        "source": "PDF_DEPLOYMENT.md",
+        "anchor": "laravel-e-diagnosi",
+        "join": "48f3d642-ec26-5527-a751-a99413fc6d5e"
+      },
+      {
+        "source": "PDF_DEPLOYMENT.md",
+        "anchor": "parametri-dellesempio-completo",
+        "join": "6b23cf6a-97c7-5eb7-889f-e958c13a462b"
+      },
+      {
+        "source": "PDF_DEPLOYMENT.md",
+        "anchor": "consolidamento-beta2--2026-12-11",
+        "join": "372ea210-3b35-5e60-b690-fcb97c53638e"
+      },
+      {
+        "source": "QUICK_HELP_API.md",
+        "anchor": "uso-minimo",
+        "join": "0d9d2ede-a6e4-58ca-88c3-7519b70847da"
+      },
+      {
+        "source": "QUICK_HELP_API.md",
+        "anchor": "props-ed-eventi",
+        "join": "a93a3d12-960d-5e50-926a-fcb9b3216bad"
+      },
+      {
+        "source": "QUICK_HELP_API.md",
+        "anchor": "catalogo-unico-actioncatalog-030",
+        "join": "3401edd2-b9a5-5547-bd0f-7a65d8cfa098"
+      },
+      {
+        "source": "QUICK_HELP_API.md",
+        "anchor": "preferenza-personale-mydataapp",
+        "join": "6972087e-a01c-5891-9216-f50615767800"
+      },
+      {
+        "source": "QUICK_HELP_API.md",
+        "anchor": "integrazione-e-sicurezza-mygroups",
+        "join": "c282eb24-ce5b-5b08-bfe4-d8a27b500319"
+      },
+      {
+        "source": "QUICK_HELP_API.md",
+        "anchor": "verifiche-e-collaudo",
+        "join": "a00a25fd-2c9c-539a-b406-dfeee842d18a"
+      },
+      {
+        "source": "QUICK_HELP_API.md",
+        "anchor": "alternative-raggruppate--020",
+        "join": "24b050fa-72a2-5879-a180-868d80f91a80"
+      },
+      {
+        "source": "QUICK_HELP_API.md",
+        "anchor": "verifiche-delle-ultime-rifiniture",
+        "join": "3b752380-2e60-5994-ad67-c5924be20ce2"
+      },
+      {
+        "source": "QUICK_HELP_API.md",
+        "anchor": "interfacce-amministrative--2026-12-07",
+        "join": "746950dd-e9f6-5c3f-ac03-2f91d59de767"
+      },
+      {
+        "source": "QUICK_HELP_API.md",
+        "anchor": "misurazione--myquickhelp-021",
+        "join": "bb8081b2-1d24-515f-bcb9-910c2c35a3f6"
+      },
+      {
+        "source": "QUICK_HELP_API.md",
+        "anchor": "mytheme--030-2026-12-07",
+        "join": "a16bd643-d937-59b7-9caa-55a9c0a1e9a2"
+      },
+      {
+        "source": "README.md",
+        "anchor": "cosa-include-la-beta2",
+        "join": "3a8010ea-ca2c-5163-a4f8-8943b5a5140c"
+      },
+      {
+        "source": "README.md",
+        "anchor": "requisiti",
+        "join": "1e7d8421-0231-5b3b-8227-c7d3880d16bf"
+      },
+      {
+        "source": "README.md",
+        "anchor": "installazione-e-aggiornamento",
+        "join": "e443af3c-76d9-5e7b-bbf9-287e39ee1fa9"
+      },
+      {
+        "source": "README.md",
+        "anchor": "primo-componente",
+        "join": "e41e9943-8f41-5939-b55b-df3f241ddfc4"
+      },
+      {
+        "source": "README.md",
+        "anchor": "pdf-opzionale-e-non-pronto-per-un-deployment-generico",
+        "join": "bef5761d-6187-5128-ac8f-cc20888a4f2d"
+      },
+      {
+        "source": "README.md",
+        "anchor": "sicurezza-e-limiti",
+        "join": "389b27d8-8cf8-55cd-973d-79cc83303297"
+      },
+      {
+        "source": "README.md",
+        "anchor": "riferimenti",
+        "join": "6845ad78-307c-5faf-924d-aed43c7001da"
+      },
+      {
+        "source": "RELEASE_NOTES.md",
+        "anchor": "principali-novità-rispetto-alla-beta1",
+        "join": "9dcf2380-38b7-5cfa-9510-ceffee5d1c44"
+      },
+      {
+        "source": "RELEASE_NOTES.md",
+        "anchor": "aggiornamento",
+        "join": "4b083cee-0eac-534a-aa52-c774604086ee"
+      },
+      {
+        "source": "RELEASE_NOTES.md",
+        "anchor": "maturità-e-limiti",
+        "join": "1d019454-cbb4-5f98-9766-4476d31792ee"
+      },
+      {
+        "source": "ROUTES_API.md",
+        "anchor": "autorità-attivazione-e-autorizzazioni",
+        "join": "cac44505-c676-5350-b1e4-6900a9759d18"
+      },
+      {
+        "source": "ROUTES_API.md",
+        "anchor": "censimento-e-grammatica",
+        "join": "4ecf48d2-964c-589b-b902-ce9d2d31647b"
+      },
+      {
+        "source": "ROUTES_API.md",
+        "anchor": "editor-gruppi-e-controller",
+        "join": "e40b0378-5786-57b6-9251-c75c9a16b25b"
+      },
+      {
+        "source": "ROUTES_API.md",
+        "anchor": "acquisizione-e-validazione",
+        "join": "de3bdae3-8891-50b5-912e-a0664a56344d"
+      },
+      {
+        "source": "ROUTES_API.md",
+        "anchor": "piani-e-scritture-protette",
+        "join": "8c4c3099-bccd-5df1-b210-38bab1b065f7"
+      },
+      {
+        "source": "ROUTES_API.md",
+        "anchor": "cli-e-interscambio",
+        "join": "c2cde9db-cbfd-514c-ad03-d773067cb9a4"
+      },
+      {
+        "source": "ROUTES_API.md",
+        "anchor": "verifiche-e-collaudo-residuo",
+        "join": "a834ec21-7d91-5e2e-869e-fc3522d06848"
+      },
+      {
+        "source": "ROUTES_API.md",
+        "anchor": "estensioni-coordinate-mypagesmymenu--2026-12-06",
+        "join": "238945d5-7c9d-5775-bcf8-16e515a23403"
+      },
+      {
+        "source": "ROUTES_API.md",
+        "anchor": "interfacce-amministrative--2026-12-07",
+        "join": "045d1eae-e3c9-59cd-b864-5a9ef2341336"
+      },
+      {
+        "source": "ROUTES_API.md",
+        "anchor": "applicationdesign--2026-12-08",
+        "join": "6b66d817-49e7-5814-9b13-cc9e391e04e4"
+      },
+      {
+        "source": "SECURITY.md",
+        "anchor": "evidenze-e-confini-della-qualificazione-beta2",
+        "join": "744d6b91-91bc-587b-94a9-bac3f8f9a27a"
+      },
+      {
+        "source": "SECURITY.md",
+        "anchor": "segnalazione-riservata",
+        "join": "3b3662eb-99b4-5da6-bd15-65dae178c5df"
+      },
+      {
+        "source": "SECURITY.md",
+        "anchor": "limiti-noti-della-beta",
+        "join": "5b9f466a-5f3d-5fef-88ca-be76564e280d"
+      },
+      {
+        "source": "SECURITY.md",
+        "anchor": "confini-del-consolidamento-pre-release",
+        "join": "4366f474-bd9d-5632-93c4-71de8588b100"
+      },
+      {
+        "source": "SECURITY.md",
+        "anchor": "prerequisiti-di-sicurezza-beta2",
+        "join": "5aa95363-1aa4-5972-b864-d5a61994fd90"
+      },
+      {
+        "source": "SHARED_INTERACTIONS_API.md",
+        "anchor": "mytreevue-e-treemodeljs",
+        "join": "82e025c8-f7b6-5c22-944a-8f5e622b0da8"
+      },
+      {
+        "source": "SHARED_INTERACTIONS_API.md",
+        "anchor": "mycontextmenuvue",
+        "join": "55f3440d-56f5-5552-8a01-4614cb022afc"
+      },
+      {
+        "source": "SHARED_INTERACTIONS_API.md",
+        "anchor": "actioncatalogjs",
+        "join": "5fa909d7-43c5-5dac-a60e-3f22f31ad874"
+      },
+      {
+        "source": "SHARED_INTERACTIONS_API.md",
+        "anchor": "presentazione-semantica--2026-12-07",
+        "join": "3ee36ca3-634c-5dcd-9377-b3355d64c04f"
+      },
+      {
+        "source": "SHARED_INTERACTIONS_API.md",
+        "anchor": "dettagli-dellalbero-e-delle-azioni--2026-12-07",
+        "join": "b0531593-7372-5a85-918d-db30904d9b89"
+      },
+      {
+        "source": "SHARED_INTERACTIONS_API.md",
+        "anchor": "proiezione-dei-suggerimenti--actioncatalog-020",
+        "join": "28e52136-6065-5655-a162-19c2950ec390"
+      },
+      {
+        "source": "SHARED_INTERACTIONS_API.md",
+        "anchor": "rifiniture-selezione-e-microguida--2026-12-07",
+        "join": "36751182-e64d-5dcd-9d13-552a8df52a2f"
+      },
+      {
+        "source": "SHARED_INTERACTIONS_API.md",
+        "anchor": "interfacce-amministrative--2026-12-07",
+        "join": "fa1bd11c-aa43-52fa-ac61-bf2efeec46ad"
+      },
+      {
+        "source": "SHARED_INTERACTIONS_API.md",
+        "anchor": "mytheme--2026-12-07",
+        "join": "3640f7b8-d4b9-536e-9012-778405de1e29"
+      },
+      {
+        "source": "SHARED_INTERACTIONS_API.md",
+        "anchor": "estensioni-riutilizzabili-d8-per-wiki--2026-12-07",
+        "join": "ecf667e3-dbfd-5540-b9b0-eccb49033213"
+      },
+      {
+        "source": "SHARED_INTERACTIONS_API.md",
+        "anchor": "mytree-051--2026-12-08",
+        "join": "b1c353f4-8c7a-5be5-81ba-504bf98a9aab"
+      },
+      {
+        "source": "SHARED_INTERACTIONS_API.md",
+        "anchor": "demoplayground-senza-pannello-controlli",
+        "join": "25597d0b-a844-5eed-b854-5d439a3f0cbd"
+      },
+      {
+        "source": "THEME_API.md",
+        "anchor": "responsabilità-e-fonti-autorevoli",
+        "join": "88488453-0066-574e-b03f-16a355d900db"
+      },
+      {
+        "source": "THEME_API.md",
+        "anchor": "due-modalità-di-applicazione",
+        "join": "f110130a-f8bd-5003-93d2-0bf313b18655"
+      },
+      {
+        "source": "THEME_API.md",
+        "anchor": "css-host-e-tailwind",
+        "join": "06f1d12f-495b-5d09-b0c9-683c7004bc0c"
+      },
+      {
+        "source": "THEME_API.md",
+        "anchor": "profili-ergonomici",
+        "join": "c4e666bd-5d76-5722-86ff-53c58af5fe69"
+      },
+      {
+        "source": "THEME_API.md",
+        "anchor": "configurazione-e-preferenze",
+        "join": "4603b409-87b2-584e-a9f2-297daddd9895"
+      },
+      {
+        "source": "THEME_API.md",
+        "anchor": "api-frontend",
+        "join": "f8f5b9f1-1e0c-5040-b70d-7ef54cb5055e"
+      },
+      {
+        "source": "THEME_API.md",
+        "anchor": "selettore-originale",
+        "join": "b5c549a6-29b8-53b0-a103-d01c0b2e11a6"
+      },
+      {
+        "source": "THEME_API.md",
+        "anchor": "contrasto-verifiche-e-limiti",
+        "join": "139e3f1a-d0bc-5ff4-8b96-31d5310163b4"
+      },
+      {
+        "source": "THEME_API.md",
+        "anchor": "collaudo-manuale-essenziale",
+        "join": "a35cdeb0-18f4-5ee0-8154-eda43fbf9448"
+      },
+      {
+        "source": "THIRD_PARTY_NOTICES.md",
+        "anchor": "sostituzioni-completate--2026-12-05",
+        "join": "7873db13-6207-53a9-bf62-8bd5e49a2cf3"
+      },
+      {
+        "source": "THIRD_PARTY_NOTICES.md",
+        "anchor": "componenti-di-navigazione-e-scaffold-laravel",
+        "join": "a48e678d-183d-5ad2-95fe-1687fb0d50ea"
+      },
+      {
+        "source": "THIRD_PARTY_NOTICES.md",
+        "anchor": "mywiki--dipendenze-verificate-e-installate-2026-12-07",
+        "join": "c9472661-1ccb-5b3d-8fa5-d5d49ecb028d"
+      },
+      {
+        "source": "THIRD_PARTY_NOTICES.md",
+        "anchor": "runtime-pdf-opzionale--2026-12-08",
+        "join": "7981d3ec-4c90-54f3-80db-54d710b82b9e"
+      },
+      {
+        "source": "UX_GUIDELINES.md",
+        "anchor": "evoluzione-dei-componenti-e-approvazione-preventiva",
+        "join": "1c4bfdd3-ccbc-53ef-b881-977b21742fa4"
+      },
+      {
+        "source": "UX_GUIDELINES.md",
+        "anchor": "obiettivi-simultanei-per-tutti-gli-utenti",
+        "join": "d00eeb07-0d82-5ab7-a4ea-43a8f4dc6dd4"
+      },
+      {
+        "source": "UX_GUIDELINES.md",
+        "anchor": "qualità-estetica-funzionale-e-semantica-cromatica--2026-12-07",
+        "join": "80b2dd53-aa54-595e-92e2-f2f9845ea8fa"
+      },
+      {
+        "source": "UX_GUIDELINES.md",
+        "anchor": "cura-strutturale-dei-dettagli--2026-12-07",
+        "join": "5d4df7c9-f092-528b-9e60-97286a80db22"
+      },
+      {
+        "source": "UX_GUIDELINES.md",
+        "anchor": "assistenza-operativa-contestuale--2026-12-07",
+        "join": "4011497d-0a95-5d01-a313-6d21a2a58e20"
+      },
+      {
+        "source": "UX_GUIDELINES.md",
+        "anchor": "spiegare-prevenire-suggerire-e-orientare",
+        "join": "4301cc19-7069-5b7f-af97-09cfe7903662"
+      },
+      {
+        "source": "UX_GUIDELINES.md",
+        "anchor": "messaggi-pertinenti-alloperatore--2026-12-07",
+        "join": "b5acc25d-f3c3-52e6-9287-e7698a738177"
+      },
+      {
+        "source": "UX_GUIDELINES.md",
+        "anchor": "feedback-operativo-immediato--2026-12-07",
+        "join": "15d4193b-e412-5f22-b375-aa289295f029"
+      },
+      {
+        "source": "UX_GUIDELINES.md",
+        "anchor": "una-responsabilità-una-sola-infrastruttura--2026-12-07",
+        "join": "ca492fa6-d510-5eb6-b00a-0445e59b6426"
+      },
+      {
+        "source": "UX_GUIDELINES.md",
+        "anchor": "applicazione-sistematica-alle-interfacce-amministrative",
+        "join": "06e456fb-9721-5ce6-85f0-017cc5a72ab9"
+      },
+      {
+        "source": "UX_GUIDELINES.md",
+        "anchor": "design-system-identità-e-comfort-indipendenti--2026-12-07",
+        "join": "4031aa7a-93c1-5159-9f7b-439b2499d60b"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "lettura-aggregata-dellalbero--correzione-mirata-beta2",
+        "join": "6717b956-ed13-5e27-a146-fe760e50aa89"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "qualificazione-tecnica-del-candidato-beta2--2026-12-08",
+        "join": "a908ff69-6280-50ef-baa8-6c0e601151e0"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "contratti-e-compatibilità",
+        "join": "ae37dc56-5b56-5d22-bfb9-985132528f2b"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "attivazione-host-e-installer",
+        "join": "40db8c8d-62c2-5d6f-a1f6-ef54b3c351a4"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "myconfig",
+        "join": "2a7ac9de-4f74-5140-90e9-15fa5b031839"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "servizi-php-e-modello-dati",
+        "join": "a7637fd8-bb64-5291-8c47-3d8d25fde7da"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "autorizzazioni-e-storico",
+        "join": "86537655-b13a-591c-8884-1c50cb8b3830"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "contratto-http",
+        "join": "ffaa2162-12f6-5596-96d5-5c69e3e65bce"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "editor-viewer-e-media",
+        "join": "e089e357-873c-5c99-b3a4-2c492d4e3d96"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "portabilità-e-operazioni-lunghe",
+        "join": "28e77098-0813-58bb-9d65-1be0bfd2b4df"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "tipografia-guida-e-stampa",
+        "join": "889781ac-a845-5f20-bb0f-ec493ef52fcf"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "verifiche-e-collaudo-manuale",
+        "join": "d50c1abb-5d04-512f-8cdc-8fc6e231ad1a"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "limiti-dichiarati",
+        "join": "2fd989e7-4548-5c21-9a0b-204f3c6986c4"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "revisione-ergonomica-e-lettura-per-posizione--2026-12-08",
+        "join": "2f531951-5fd9-5ba9-82c2-125bf36ccd10"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "guida-distribuita-progressiva",
+        "join": "e737eb6e-2211-5802-965e-87495ab83369"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "verifiche-della-revisione",
+        "join": "71a62dd5-fc16-5be3-95a4-3ffa21b65b83"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "guida-ufficiale-e-fonte-editoriale",
+        "join": "075f3481-f01b-5ce0-855c-466566f7aca9"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "precisione-dello-scrollspy",
+        "join": "e2267e7b-545c-5fef-b9a0-c0e8bd0b34de"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "consolidamento-pre-release-ricerca-risorse-ed-esempi",
+        "join": "191c133a-7f31-5e83-a3ae-76a24bdff6f5"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "compatibilità-dei-consumer-wiki-storici",
+        "join": "34793451-25dc-5ffb-8963-38e7925577de"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "esportazione-pdf-comune",
+        "join": "3cf14a29-32ea-53d6-a2e4-b84dc2f123a3"
+      },
+      {
+        "source": "WIKI_API.md",
+        "anchor": "guida-editoriale-a-sette-parti",
+        "join": "539d8726-7909-5cb7-a682-41832f6429da"
+      }
+    ],
+    "deduplicated_paragraphs": [
+      {
+        "join": "cf8b89b6-368e-568c-9707-0464283eece5",
+        "canonical": "f03e74e7-7bd2-54a0-a907-2d1079c50e40"
+      },
+      {
+        "join": "6dbe9395-acb6-568a-be7a-9f2602dbc873",
+        "canonical": "f03e74e7-7bd2-54a0-a907-2d1079c50e40"
+      },
+      {
+        "join": "40042cfd-c8f6-569d-95b5-a5b15611407f",
+        "canonical": "2416574e-b85c-51e7-9de7-b6eaa98a99c0"
+      },
+      {
+        "join": "4549a2e5-e638-595b-bb8b-b8eb77ea99f0",
+        "canonical": "f03e74e7-7bd2-54a0-a907-2d1079c50e40"
+      },
+      {
+        "join": "bbd29ba7-fd70-521d-9885-3346736fa7ef",
+        "canonical": "1cb8e291-582a-5a3e-8af1-4941022b4f2b"
+      },
+      {
+        "join": "372ea210-3b35-5e60-b690-fcb97c53638e",
+        "canonical": "c6966a8d-dc17-54fd-a9b0-2d238838a5f7"
+      }
+    ],
+    "source_documents": 33,
+    "projected_documents": 33,
+    "contracts": 90
+  },
+  "frontend": {
+    "index_sha256": "667b68380e39d80302a560aa8244b21d6da91bd2324c8fbbbe9d6f534e501593",
+    "chapters": {
+      "71f2945b-6159-5d10-b065-656129f67efc": "927f97a393fc1eb0cd82a7dc6579c9e57876edf68584e2cf96f6be8e59264c8c",
+      "e091ad3d-db88-5d5a-bcb9-d68ec32ac94b": "848ec2976038c070fa9996247d9e02c41d843415265884d5ff7bb6be475ba3b2",
+      "c495856d-483c-54b2-90d4-95d5f10f4370": "91d6cf2e38eb84e49312851ba97aaf7da8ce5ec8a61980152bb8e119fbbc5fba",
+      "8179fead-cae0-5038-88cc-dee0ab6dd895": "ddd136d5261244ba92ac47d042710bebe8efb1e091964d4f73205ae4f80f6584",
+      "6cf6cef3-76fb-5e6e-8e18-7ca973ec74be": "d48627a58230bd369600d3e87d90be201b4e8b977217bc31bcb2c602ddd110af",
+      "1c4bfdd3-ccbc-53ef-b881-977b21742fa4": "b207fb1c9c73c79e520c6f9200cfa646ca2c60746290e415ed5856c8f53af47e",
+      "d00eeb07-0d82-5ab7-a4ea-43a8f4dc6dd4": "d4a92193659b0689a524f3de4644e601010a43873d50b9c8df05b34fd6bc39a3",
+      "80b2dd53-aa54-595e-92e2-f2f9845ea8fa": "0c3fbda7fa4e50a7a4985d3321eafe35bf99044884930a95c7d1b1d3831757a3",
+      "5d4df7c9-f092-528b-9e60-97286a80db22": "56b7cd11861408d8800ea902e7909f1e8a85ac6603696689264bd2b677969064",
+      "4011497d-0a95-5d01-a313-6d21a2a58e20": "1075c857ddfd9283f1711cbff9e7c4eee1cc7606347eba43b1aab046401c5f94",
+      "4301cc19-7069-5b7f-af97-09cfe7903662": "658f3d79f44ad28042fb9cf1e418daf4c89ad829f461eb6e58c64f73418ee7c9",
+      "b5acc25d-f3c3-52e6-9287-e7698a738177": "41c3c912ed47a2ebb0a263f9ba7a47bf2ac825f97ce23bf87ea8bf1465ded1d5",
+      "15d4193b-e412-5f22-b375-aa289295f029": "30ad7fef7f8aaa763eadd57dd9d76d2656a9bf900081e07a2daff65061928262",
+      "ca492fa6-d510-5eb6-b00a-0445e59b6426": "700c498808628fbc65df0a236e6fef1ca805be7218013a17b108a5121a55eb5f",
+      "06e456fb-9721-5ce6-85f0-017cc5a72ab9": "d203aacd8a6ea9a3dcbbee12de795093b9a957036dcb1998188a5acd39133d6e",
+      "4031aa7a-93c1-5159-9f7b-439b2499d60b": "e796c27a6f1d15967ec539189890316cf0db751db7671ca3bf9054bf9f7e4340",
+      "3a8010ea-ca2c-5163-a4f8-8943b5a5140c": "c05e31e09b53d43bd1b4e1582e749bddac700952b6acd5c36d5beb909983eb6b",
+      "1e7d8421-0231-5b3b-8227-c7d3880d16bf": "f6d04fbaf77ea60039536cf71441cc09f44e77cdedb753769dcbff39ab2c9841",
+      "e443af3c-76d9-5e7b-bbf9-287e39ee1fa9": "84c0bd078c09c8ac4b77b84c745f1776d31179fb2d0e0687086b843ac5a6e0a4",
+      "e41e9943-8f41-5939-b55b-df3f241ddfc4": "450623b9572fd7e179871f1288d8b99fc7490b4febdba8a28fb40d86252269be",
+      "bef5761d-6187-5128-ac8f-cc20888a4f2d": "adaf28b290cebb49223708838f403510eaf666bc8b511a527b3a01b8249a6f9d",
+      "389b27d8-8cf8-55cd-973d-79cc83303297": "be964c65135b1fee2d0b426b02c49f6134a84df2e829451ca3c8add18b19e5f9",
+      "6845ad78-307c-5faf-924d-aed43c7001da": "82fd70f12db71c48d9d5541bc00d944540da0685d4f9b09b9389d210debbf88a",
+      "9dcf2380-38b7-5cfa-9510-ceffee5d1c44": "f75da66a985aac3f81c2f440017c0ed237cfff12694ac0bf030940b65c70503f",
+      "4b083cee-0eac-534a-aa52-c774604086ee": "72686185c4897f61cbdf0da08aba48db00a4a2453ed9eb348af98d957337ef20",
+      "1d019454-cbb4-5f98-9766-4476d31792ee": "d32776837dc0d110d7af561206e8d615ddc3f615ea8b65c64209c9b4e7d9c679",
+      "53f0f340-586c-509c-ba2e-fb0f163f92a2": "ee322baaab948de2f6ca13b5422b3673c09aea11a23127010f85673384197b13",
+      "6701e1ce-093e-5ed2-9b8b-66c04743044a": "d126ee73b41ef0c462570355d04912a4bb328f13ac743af529d883a94256ebd3",
+      "11f50a67-02b1-5c22-81d0-87065f7f00fc": "7198372b5df8baba4316b7806caeef8a3eb21a7b0d9e7a5bee6f4b02c8ac6e7d",
+      "608561d7-8315-58ce-b48c-1297fdda083a": "af2c4096693542b6aa596c1a93a69f45a16d0c9903ead4c81d2d683009b5c246",
+      "73e8dec8-86f2-506d-a47a-b6ab040f9e81": "c41fe7d12a478846485247c21aa22f71707171a7e7ef3d9f761c5d0b94d5e6bc",
+      "6870baf6-6515-50a0-8357-1ed58dfb4506": "2ee0086e9b11644c32f4511f4ace57cdf4756457d68f0be029247e3e247f4e3e",
+      "aaa7b563-f51a-5d9b-b42f-bd669efa10d1": "8dcd77f9c209db4ca8586d1e344e134a709d2a7bdefdfc4830b06da8df6d8706",
+      "68ee6d7a-0176-5add-ace4-06dffe3dda0e": "a88e79bfec8f3f514ade072346b13a90f6ec696aa58bddc8a07274e6f0041add",
+      "8c038ae7-0c4a-5f38-a86b-8cf86efb9895": "96534c064cdcc49ae93127a80127af6b84cf999d8349da3b46c888a3827ea3b2",
+      "20bee6ac-39a5-549a-8c60-b6da4e5c7409": "41116b133a60024d664f8c019937fa3a126e3b7780f18256e074ca8a1af1bf69",
+      "f0063f1c-4200-585e-ac1e-983a70b27e58": "d17b5852a2cdca4f0ebbf802b200679538ab274954f3cb0b5cae0e1d6ac13199",
+      "12a79b64-9ea8-57c5-8b6d-450c841a1d81": "a0dbd6e204a198f7779b55439ad65ceb511ab7133c2263751749a3fb594dd03f",
+      "4549a2e5-e638-595b-bb8b-b8eb77ea99f0": "0f6f6ad0dd6b0ef79850c756868c3dc89cf75838b538d2521476337893b1e7e7",
+      "119e6bce-3052-5080-820d-ce883466cc82": "598b77d8f06b800e8976352bd704d9bff1ddb985854b6ee1b4e96007186b0857",
+      "f2b265a7-f867-5be6-83f9-7f8c2f43ef32": "d99b3ac0fd5a8c5dbc00e7ad4c897067619705ef215dd79197aeeae9b721954a",
+      "f61dabce-3688-5f6e-b216-b9dddbf355f3": "4e3bfa16971456275ca3488072272c9ce1ae43bb3f6f07ce57b2b559de896b65",
+      "37b6d6e2-2c58-5010-a6eb-faa574a85dc9": "0383c7bb648a3f4b995de671264ee8b574f157af92700a7090f29a04fda2c8c2",
+      "f394dc0a-a845-5547-8047-7ed0d9c4b114": "7e91d74ac49a03c992190fc829ddc960b4010039ba33d1d873a90855a07b6bbc",
+      "9bddc67e-97a8-58e6-ade4-b7144be6da23": "e5da8ea73b72a1dd078d2495c60c18c9ed9c36e075762f69165ad4e5787eb0ad",
+      "46a60c21-0358-5fbb-be89-1dd1574f7dcc": "aae62b6392764bed32f71fe4ec19dd93a5907ed54ba284874b3b3f32a3c858f5",
+      "39a401bd-e73d-5646-a65b-12801b5dd974": "1ed8dacbd8c1a95afae98a6cc113d9b87786c901baff3b16fcf7b1c425d9e5c0",
+      "78c8e6d2-4f08-5948-af0d-059837715711": "4a6129136481fbb1a259a915eb5f45a09b44b413513432c3e46277835aeb0ecc",
+      "b6ce1aba-7bb6-5b5e-a90d-a0a53d45380b": "98bbcdc2195e02991f0ddb1dc9f0332270324957617a32257cc57fd28a37db59",
+      "9e948184-3250-5d1f-96ff-2f683f972ffb": "44cc84f309920570f31850cdd0775bb2dbb6946f2bed34321dd8f8a5944eb587",
+      "e7a21017-fd7d-589b-b8e4-d27f43911258": "ada9b6b8663795f6c962dc443cb3614a2164fcafdfc8ce131ecaaf9934bdfff4",
+      "ceddef7a-8c23-569c-89fd-2b7882dc6a14": "6e7d6286153507a7ed8d1524148651eaaa41e39cd3ada550e3fed50b437ede4c",
+      "4b0014c6-d9e8-56e7-a879-5704cc94ae58": "596e7ac99ba6f04d0452bef7f1cf262cf776628232a413f6379184970878a577",
+      "541360de-db64-50ba-af24-af7b0a468560": "98357d783479d278ca575195bcc19211d3cf89ceb66a4fc125497e22eccc88b5",
+      "c7f30482-676a-5117-9759-9265bedb0ebe": "a0ce7d5690c75ee6b1d24e9d260944683b15768daeb39d7e3c250d9a15c3ee09",
+      "666fd268-e6a7-590a-b912-849f26c8dae7": "bcdcdc8035ab819502dcb2518c3ae6f23ae18b2902555078d2eec1b8d9d61ed7",
+      "163b9399-138b-53d0-bfc5-65ec485e0c9b": "6694c53e0e9620ee6c580b104c77c25a13d431545307434fb6ee49c879c62706",
+      "25f51483-5e08-58cc-abe5-a5d3d19f8c9e": "62de40b712e12a32e25ca357cf6346d436f10ea01e0fa1aa03e7a52e056e8ad5",
+      "655d0c47-6cfe-5e1c-a9e9-bb5cf3bafcee": "3c94f24b194fa4eb5281baa1e7c537bd118104c8ce2615841f0e4d94b4ff7a49",
+      "2b9462b3-7a09-5fe4-beef-f29d5fa18496": "bdc48dc1242f6e2ee0559dfffbbf43750f74bf887ff4c09e946d28f3fb3e8b4b",
+      "44e97fc0-8079-5007-91d3-36fbf6a060bd": "b515fd6216b241e415119763a608fda419b13ec54fa72e9ecc0dd50cf61e7630",
+      "1c8d28d5-126a-5639-b448-4a9cdd074d9f": "cd5103a243588b2eb6924927fa288c987dc2ed5b69a1ebc7c97228e50717725b",
+      "56e187cf-93e7-5057-a67d-850055e84dcd": "62b09564de58ad2cf599cc0d232a23bf8d4cc228080ba6496a5b27fa99dae811",
+      "f686bd18-e614-5841-a361-3873b68ff128": "7eab8b6b12098af406be0971153dc56ef084b94594a33452c542d3728725d260",
+      "8262210e-ea8e-5dc8-a016-de884dbff330": "c9bb22c7eb9adad44cd7a6d0484379c533da3d7568486cf7f2c247d47a63dcb8",
+      "9a011851-a628-5187-ba30-4fd1f524fd14": "c8bac4639e4c4fc108ba031135013f877f7277f0da8f7f1f6e3d585a39b2cec4",
+      "744d6b91-91bc-587b-94a9-bac3f8f9a27a": "29bbce5cb03e5012772cb5cd8b0b5b98df92bf2fb5b96afabb27430534298dfb",
+      "3b3662eb-99b4-5da6-bd15-65dae178c5df": "014b5be1cea0e62b057a499b71f16e52b8cdfbc7720cae3d20dde8b54600f416",
+      "5b9f466a-5f3d-5fef-88ca-be76564e280d": "eaa3da87ffaab0f940708aaf21d41a8ccdc4e0a650c982a12e60ef8f9b41f067",
+      "4366f474-bd9d-5632-93c4-71de8588b100": "20aa2d6a2e8d5ab5db8dcd0f267b3e4a5e4fca7dd5bb9e15251126b7bb4946cd",
+      "5aa95363-1aa4-5972-b864-d5a61994fd90": "459bdd4f6122b833ac5062bb6b82ddc008de3dcfb8107210b14fe883f651b9a9",
+      "960ab637-1680-5e18-b25f-1a552f593614": "f6a26e96791e379f7d66ffcd0190f853eaa621ae8b301276bd5c6f68b97c9f86",
+      "8664c7e0-0ee5-5a96-8664-ff8d37880374": "3c142ce3352f06d7903951bc859c5ec597f3ccdad1c34f9ede2b317e58958cf2",
+      "eed5973b-f144-5e8d-86df-c769fceb8a46": "33094aed5e40a180ab240bf41338eb9a7b9219d9012833f3161c60056b9f2d6f",
+      "17e52dd3-b144-5b75-8b57-2d593cbde215": "787829d8627c5a50b2f68a3c7f11ad35cfd194a0d618132fc990a581277059af",
+      "8eee4fad-dd54-5f1a-a637-f615f20ac34b": "c36e40efbcd02b59d9142a611c70c79cd34e1c4c2458f7fb2359684e16a289ee",
+      "b59bb2da-3e5e-5aa9-a1ee-a8b2df5e87a3": "9765cb5fa738e1ba037889cefc42591d76fe1408b13075c8416f256d82b1f25d",
+      "df6d2d54-1eaa-511b-b0d8-a8b5faf77941": "51826b66c1d66529ea236cdd8b9237217ea29f2563c691f2701c6afdbd2b1ab2",
+      "8e594d30-f81c-5049-bf6e-b4376eda3662": "23865e4b651a218332f9eff6561fece76899d2bc09d408e9a17f91e7e3b85317",
+      "a5d47561-2617-5c49-93db-35f76c1e65dc": "5ea3248a7038bfcbbcfe51cc341a53a8a4fdc2153994793a4a59345f6b6ef3ea",
+      "858dce0a-0aa4-5a61-b610-ef7424f0e074": "1bf14cd56b468cbbc233defcc15571ac10f4d1c1166d5b9ddcd4a58a7d644414",
+      "1811754c-8d11-5213-9b8c-f94ccb579aa9": "5325f03c346006d5dd71163be926270bea1004edcd6d605b6e63b6607c10acb9",
+      "941b7f8d-6ecd-5899-bc9b-17bfeebcb01d": "1477ec09ecd16cb605e369e25ba488865c15df0e6f70905d203e0bb43e5a38e8",
+      "c72113c2-c128-59db-a38b-c2c8898d15e6": "0aef5bae5ce5044e9bbd048849ffff1a2b044fb50b8d29d50492531a7884ee28",
+      "b90cf2bd-5411-5410-9dbd-ad862896e9b9": "a9c4e271bd86e2cb1485cac183f5338cbe535f03fc31404196185ecd9f9ef059",
+      "1be5d655-b561-568a-8a86-f2151a82779a": "85ee293fd1667dff5998a73fdeb31f1e3f6cb96bce385c18e5b3d6abcccb6937",
+      "79aa0846-cc4d-535e-8336-2cf020d69b4d": "d1a1c134a9e41e11ee5af0988bdaf06fed64e43f5742098b9911da5b701f201b",
+      "104f3862-4519-5c33-bf11-800646fc5be8": "b2bc5bf5be0db405dde8606d94e52f663c873b677ce2d73442df2138bc6d4287",
+      "e5f505fe-3097-5ecd-bc89-6c7a5ec41c94": "84d04a7988ce9529aca329879c0a791cec5270ca996fec09d2c3573c603bee01",
+      "92e538b5-ee83-5769-a480-d5b3f55e7913": "fe8580cffbd1f829433cef9d5d9314798d752cf12db5462995b91e3c09310774",
+      "57c48c11-0585-5c65-b96b-5aad49b92062": "d170e3f3c9ad6c7dee50554b0581bed64c745dcd83e445bb62d0e49756ce2815",
+      "b297c566-f446-50c2-8985-a77801128d79": "b7600896fb83f8b6abb78cb369391d6c98feca0ecc8f49022f128d3409425178",
+      "cabe57d7-27bb-5c47-b023-719e75799cdf": "4450355e66b56066430da7d6d5b359c2ecdf773b74eb018174be7a9f5e82479c",
+      "88ddf0e3-824a-584d-a2cd-54c303bef662": "e12aaf490afa52127264c970b6031d3b61b625172024339a704075c10a78a073",
+      "7160ad97-b8a3-5fb3-9805-9ff4d47ec46a": "4b85129e3a40bd0ec24a4ec31d3f1383fa6fd57a894bf8dd06bf26ae138885b0",
+      "dd76cadd-1a89-5f29-8cc0-6c6d4c723081": "5668dd07ef63e235ac034a5e4b13d1246ab57647672298ea6a5f26363d4e03ff",
+      "2633d77a-d48a-58a9-997c-3de57db42ab6": "4abd36c74eea4b4451c776347b3e66bd97dc93d5ee47d707078b29221244a8bf",
+      "32b2aa9b-6c5c-5a78-830d-e766afd862ec": "d020bf199c565b763fa6778c3a59a8cc4a117ec0f9d5a574bfa9b9c4b92cb955",
+      "8e2a6ae8-0847-5cbd-b353-fc00e1b613d5": "9e579024e7bf6a4d0c50395cc102a591c1f8eef1a5a30d3ff800ed19688d9aba",
+      "b018da7e-638f-5d98-9e34-ce065af5a3c0": "57e0c40bd8bbb8625d76c413df01ff36eb319a5587cc63de82d06534464b1873",
+      "9b1bf3df-18cc-595b-8c89-3a1d24bbfcac": "2296091977d462d563db5b0c24ab2e5d6db34e366f882c2e90ca2caad52ad264",
+      "be941477-3d8f-5d57-ad85-6483f5883c22": "ba536db7ee4fa5e2c92f4e365599823971e839332350febdf99d2294c706323f",
+      "1b2a22c6-3106-5feb-9cbc-f3a28164e9fe": "c4e585c67cda168aeac8a23389384b1a98987d7bed58f3e07ef782a8e4c45ea6",
+      "1fd28a5d-d297-5497-b216-0febc2acedfe": "0c17ce006697c3563ce29e514f88209b996b32896abb201883f5aed4e09b7fb2",
+      "72e556a2-ecfc-5f40-a162-de31f599a7c5": "3eb4ee7cd6bf1f3df7504aeea49900937ba2f1815c735fb82d84dcdf764f3809",
+      "1c70fde7-e1cd-54be-9370-72d48406678e": "aba7aec53473b8adfa1313195a4ccb3bdc4c1e0c384ba31e06af9586a828df5d",
+      "6a1a7997-5131-5e62-8e64-07eef536eea6": "af9d30e7afbb4a168701cb4e2080e52f47b43cb6e2e7b77590ee9bb4e2092c98",
+      "951227a2-d30d-5633-ac6b-d34438dad232": "982ad44cd0093ef20c5703485ba7a0b3e6bd554cba7c48cd9bf4a86e3ad71020",
+      "fb37b4f6-de27-58ea-ae90-03b9b7d55f8d": "2b6b726009ade6228754282a7e75f70f12934914e8b94d0146840b265294bf9e",
+      "0292d72f-657f-53ca-b467-0b5b5ceb30ab": "973cd6f9c2b3b5380eaae72f81e001b8ceec55c0dc172ad6b6c87f8ad7552a8c",
+      "ef95349a-3bf6-5217-ae88-dd10768c3123": "f18052ba918a284301469b1c47d6e7b690b2874d9543c48007704afbc9a5af71",
+      "80d1f3e8-88e4-5ccb-8ff5-3f5fd48a9190": "88dbcf4b04b64466f396c632a5fe354e1968255f8258e4f54e02abf6072016ef",
+      "023c86b1-1c41-5a34-b31b-e9bd86791183": "33593666ba68f250f47febd7cea35bd1b4f987bb2af8476da1d39709f8660593",
+      "a3632b25-88cb-5ffd-b8eb-78b7ff2ac514": "df4847a93d6a485906f0853d0e2c57118c9c75b78d54a9037268744b829fd7ee",
+      "18f812d5-dd88-510e-a352-a2e1994c62bf": "8e35f3c7051854b4cacf0d26c2a441c92d28460aac045f4e793fb49b781258ba",
+      "52b0a24e-2f63-558a-be2c-cc6fa1670d06": "a7a2fa8c73f4320ef022f55782af6a736a4362f2d3b13fb91d9ad7e34ef65b26",
+      "d7b5d4c6-2884-5995-ac3b-1ae4fc131609": "9fa3c74d389983a35996210bb430c6f18ca124d1dc1b322c07b68a7664c5003a",
+      "c5e49b36-9c76-543a-96fe-93c0450de3d8": "25d6d3f42e88d932c1fdaf61a18da494188a74770758f04b489cd3363e9ac154",
+      "0008cee4-74ca-5d15-835d-fbcd6ff5abc3": "23323d3993e4cfcca9cec0243fbf21cfd1ca33361b5205a58c784c7e2bed9685",
+      "788cb415-fa61-571f-9be8-1c73508269bf": "0da5d47813b8ec09e7186c6dda4a99120b6c6e652a6c080d89b26515bfdf5be7",
+      "cc08def7-0913-5811-8499-badf0944fc58": "22e69eaa5f770996d0c93e5cc6c326a6ccdbb315465401baf76254519ce106aa",
+      "d39f01e8-3c07-5105-8ee4-253e4715fe74": "3dfbd0fe77a7de27aafcc47be61cebe2e546fc33250de5b47beb742b1df7fcb3",
+      "74328857-6428-53d4-9078-191d25bc04a7": "1b381e49272e476f28ddd9da014fb9eb82b19adb7121c84d738bd716bfe861b0",
+      "c19bc9c2-a2ab-5f81-9f80-e924c52f97ca": "b3d7b3fe2fe28499f2d8226140483e3c9bcc7cfc3c5cec4f6abab66e61787d72",
+      "13660617-e550-5429-82d1-35861645f388": "6188f2fa2b1f9867c4f0e2cd5451087cbcbf8f078f627fc49e004cbad16f3552",
+      "91dc76a7-de66-5108-9ad7-ee9683606cf5": "15c3a60755b1c6f21e211d934766f4ef8ff91ee51ab27ae667db0b0fdadc3a62",
+      "8a40288a-48b3-573c-aa01-e32a92bca403": "8f3cf57ad25a4fc78947830f56645af752705991fb8c4215b1db510a13d87c11",
+      "e4976686-513d-54d8-acf3-cd08116a13a9": "b3f838a23df648be4bbfb14fc39353a00fa52cf62e55aaee49e58cc5bfdaa2b4",
+      "5685dad7-a2ec-5c87-b9fc-6f76b9c4879d": "564b88b888df44505979b094670d5fc0a2589b856fead3d081117978deba7c2a",
+      "32fe1891-5a84-51a7-b021-11f11bce9a42": "277a7c41371470694c6b67b5100f23232276d394f1e706688a612f18c941e1a1",
+      "bf66e71a-5708-515b-99b6-63b08336bc0d": "9b0a3abbb7ac45612d6d0765115270e1df23a3c2237ef660e6a0ba61fb92ea1a",
+      "343e4ce0-13fe-545c-81ff-fdc7a3e5f8eb": "1c0662cb4c0969118dd33951f187d133a6d4fc96c2d2a16ce27027184acb636e",
+      "15e5c816-7dab-5ab6-aa28-5387ceb0719d": "83d463675f77ada4f5459c8d23df757b88b16f396ef420ee0292cab0832c0b96",
+      "72315502-f268-5903-97de-8ee0c794c910": "7b1b86c1a8afbb963c2eb62f40d8501877251510d8041fa16fb7a724887c7f7b",
+      "ab97eb9a-c02c-5355-8e1d-52a175775825": "d8d91f360aad44cc9c8060815a3676ae8a4843d8b055441fb6997542b2efdb0f",
+      "6f3a2978-b76f-5aed-b927-0098bdb9858f": "29c18f65532f715f9f65acc40e1c8321eef98d41c1c711f9bc52f03397f13426",
+      "1a24ea29-0c69-56e8-a701-52e410723ba3": "81e122591a45bdf533ad23782c29a08c7bac3b6da1fe91fc0d6151d63a440b50",
+      "2b907f26-77e7-5acf-b424-a1b7ff4fcc6b": "ab6e6ccf5fccf07b23a5e75cf0909706d18f23979ebd5a08acc2928ceab7807e",
+      "e74d18c3-ebe2-5e48-99a8-2cb6c9d3859d": "484ddc0c6b8436fa0a65d0eccb63029fa2d722f12863ed75b74a7077f1865791",
+      "027843fd-07db-5cc5-a9cc-6cdd29d61493": "8d9b18a51e460178aad6af2f6128dddc61c5e559c10cb3f454869ea477951e1c",
+      "020965dc-529f-512b-a651-3bb30d34b577": "abe9c24dda93d9881d4f8e0095b948dba34e0b832a06dea2880bb92b339a3ca8",
+      "d820244a-00d3-5056-9d55-650a911653af": "16440050cea50ed277130a528f574ced40688d6607153856f2bc4b6bc27beecd",
+      "48f3d642-ec26-5527-a751-a99413fc6d5e": "3c16a0f0c83e7a351a0daa3ab0a4b18fc120764dffb8e1238a60368ca1bba01d",
+      "6b23cf6a-97c7-5eb7-889f-e958c13a462b": "278d91624e661528a1e5e0028ea5230e69da12ef49d88c683841fa2c2533e251",
+      "f279c10d-2d01-5077-bcbf-b97fad1eb072": "61bac713a7ed784f19f4aa92e4ea4eca98a84565b481c660535c3b688d7f43ec",
+      "c5560b28-ed08-56c0-ad22-cf2fcc2a069d": "d45239ed20f1a284a3de059709a1772f1c20697e096553876984d30f225a94f1",
+      "d990ac49-526f-5611-ab96-bd0d319628bc": "bba9164def1ca22824c1ad7e6df7f7310ccd879ba0040552d021bd02dfe3b3d0",
+      "b09ec596-db9d-512a-a64e-41e0dec11763": "aba75fc174849b44b918f87077f94a360fa68631636d6f499ec91001cd5db5a6",
+      "f7e4a3c5-8001-5176-94fd-ba4680d0655e": "d124d8cc53622cb36cd2d970cff78a7d17edb9192c7f1cab42e0cf9ff913e8ba",
+      "b3bba71c-7c57-5093-b6ef-5aa2ae3671be": "2565605fe52b435e34d24a2e6e04df74d7854e29064354c9c19c0ec920651364",
+      "d960f9ad-7519-58a5-b792-37a8831ce8a4": "701645573e72064c8d5ebba8f8f18e29dd7cbf77d5cc4029f279e3f2fd0aeeae",
+      "3dbf815e-f046-538d-900f-df2646ab6bd0": "233a6820ed0941101e6d134013a0594ed2c19519e75694d41864705ce4630ada",
+      "f3955c23-ebb1-5382-8877-1902e528c219": "400ed18f5256d999fb222068b62149f383cd8333cc9471edbb8cceb0654a43b5",
+      "60483779-0653-5202-9ecc-0a6ff9637298": "7cce9ac3ab0c7764140185b1cac489b826d140806c9c1e138f3b53bcd28c0a4b",
+      "883c4deb-f46b-57bd-a7cd-dd4bddafd310": "a34da2379a7b6ce4eb7cd717de42b614af60ba6fcc141bbbfbd2588d022acd22",
+      "c58dcfeb-3070-568b-9e3c-60889d00f749": "43ea3f44b5ad074851ccd72fc41d5948b1d361e9bf7f570e5fa9ad1492bb95a8",
+      "79d9c599-36f0-50b5-b914-38581e6bec4a": "686ef9f9a80890ed851b9cae00c20d164c9be7b6c4410d830e2135ee005895ec",
+      "216184e0-9e50-5305-aca5-5a185d85f78b": "e4c7104ad56faa31603c4f063f0eb44a7826eb334eb3c1fd2ed499b59ab23fca",
+      "d8971fb9-2b51-50da-916a-b363205b3c3f": "ae5ab757c5f00873a3c305d9cea520cb77f0edbe27e3c689630eb18c39600f62",
+      "7873db13-6207-53a9-bf62-8bd5e49a2cf3": "45337c0e723a49d31537afd69f59c6bec550585bfcb5e472152a51f29069f8e7",
+      "a48e678d-183d-5ad2-95fe-1687fb0d50ea": "ce656577bc009baf2c4aacfa6bde537548ab1fa8ada6b0260cdfa14b8a9cd49f",
+      "c9472661-1ccb-5b3d-8fa5-d5d49ecb028d": "ec247988fba126d4beafa22a7672e56b7a29466ae738ce6b08e8a4d5863e7687",
+      "7981d3ec-4c90-54f3-80db-54d710b82b9e": "35d0b0cf37ac295984fe9b0fe34be7122d971d2327c513acf2059833b242a22b",
+      "54b3d192-0af1-5e3d-aabe-7cfe4491138e": "f3a27210220d972a05b0637afad6c363b07dc6bda94fa55a5e52fb6fb6772d80",
+      "a250e9e3-f3ad-59db-8862-e40face775ff": "2275d0db3b33db59beb61e13abc210e6f938a67fd7d8a054ff5a7fce9b52f8f3",
+      "fd9063fb-8f9a-5ebf-b62b-d4884315753a": "0e2ce1e65c42ffb5e5e289adbdf4d18950c5433937c9bb013cfc19ecab8ee190",
+      "b2ab7d1d-12b1-578b-9e7a-e430a6adf471": "9814ed2cc5ff6a5c2323ce2b71363d79a5e090a7728f32a4b703634c10a15c79",
+      "8aef849c-b95d-5a79-bf25-e9b9f82c59d1": "c76ff4111d355d719fdfd098d3ecf03a32935cc166a7829624e08d6cf1734eb5",
+      "5120633d-eeba-50be-9c4d-812af0a78fea": "72fdcaec3eac2dfdedfa9d0e2503fde21598c4524020dec534932a80a6497262",
+      "b2fee35c-f3da-5021-b3bc-2259fd6ecb69": "9a63a89901bbbb2e3c71082ea1fa968391be8e3bc568e52948a02c9c45273d99",
+      "e8cb5fa0-63e0-5af4-85fd-1d9c668d0187": "21cd11c4aee722c2c9d38914901a26cfb7ea68aaa83ade6badd2a0a04b0495d2",
+      "7fa59315-b43d-5a8e-b3b8-0b48e7dea7e1": "6612d63b3c5f9f82a2cc4dd9460766d4a3da807a630bff6013b4b80a12b160df",
+      "40c395b2-cba8-54a6-9451-15b3e6b70bec": "83a5dcc3bc567f5b4c3671f4ce01eb3de755a4257d536e124c5b8df4dbb5bae7",
+      "2d8f3627-316b-5132-bf44-e82e38b61beb": "c5f0eeb253029b4ebde85075520dd4a2617f16a71519dce5f2b565cab978028f",
+      "dc831aef-d06b-5670-bdaf-41c238b796cc": "f573fbf88fd06f7a28ccfccf48c36acd6ba606722471faa9cadfbf03f37acce2",
+      "f55eb481-161c-5535-a31f-de6ce5f34102": "6fa5940719fcff01d0a28688a496bc238c4e4eb3cff6441ce38b622334a6313b",
+      "a00a25fd-2c9c-539a-b406-dfeee842d18a": "61406d1af73905544d51925f1ef937893d3bf8f02141cbdefc5ebab7aebd5016",
+      "3b752380-2e60-5994-ad67-c5924be20ce2": "bd9bda4368ecf9eca1e042e3692bdde55d797e467a6066cd7e29e8a25e23159c",
+      "a834ec21-7d91-5e2e-869e-fc3522d06848": "b70627b0b2dfb48f140837b570cb9a1a02dfc0691cb2b4f3327e252b5cba82b3",
+      "a35cdeb0-18f4-5ee0-8154-eda43fbf9448": "14e9da908d4fa811f1a931cd5e46b5c91957dbf4f3aa15ef383a4a0c7abf33eb",
+      "d50c1abb-5d04-512f-8cdc-8fc6e231ad1a": "74855aaa3dda77745f66c1ccb29dd356c9004d9ec6fe8fcf0ba0887cdcd2f22b",
+      "1a075fe2-d715-507a-8926-1210c2878f21": "4df175e231e7129cf596515f4a5023d65b8f11dea92ecb78e6c93afd32a45f4f",
+      "a5e4e7ab-d034-5f91-a634-49a87e7835ae": "9e6b1d8e3f1ccd0a02b30f87de0a46f1a5a1cfee1604d46226259cbbc7447614",
+      "aeae926f-8055-55af-a751-db78f64d4934": "a454d14faf81fc4f756ea83ed6d5ce816eee1c16c5950c74cf3abb439f6abf3e",
+      "44f72776-1c9c-535d-bb15-5b237a94a30d": "3bfb33eea709c8a75b488ef617052a1936befe0cba64e2029d2693b11e2f4d07",
+      "ad4d6fdf-8040-55cd-8c91-c653fbdd25b1": "8300175352b3df6d24f97defbb6e8b348b3a33f40436221b7cd4fb0170c707e7",
+      "fb8111e0-89dc-5cd7-9d79-8617047be3f7": "4a19261d6952cb86a53c23f1c60b82db3e5d6f49c5bdf1020203efdd9202ce6a",
+      "72b4816e-b72b-5bf8-814d-102f3e5f7026": "8d0e6a88a23f8bb0e324eeb8fafe365b588ef07145cbf387f48f1b4a1a0c389a",
+      "001a816a-eeae-5c80-901a-62d0f96a64a1": "f29b716cdda0d767b50c411437550cb1aaaf9ae16ae4798de17578ca0b36736d"
+    }
+  }
+}

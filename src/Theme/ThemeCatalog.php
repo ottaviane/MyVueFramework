@@ -1,6 +1,6 @@
 <?php
 /**
- * File: src/Theme/ThemeCatalog.php — Versione componente: 0.2.0 — Aggiornamento: 2026-12-04
+ * File: src/Theme/ThemeCatalog.php — Versione componente: 0.3.0 — Aggiornamento: 2026-12-07
  * Catalogo pubblico unico JSON, estensioni HOST additive e validate; nessuna persistenza alternativa.
  * Collisioni e token/contrasti incompleti rifiutati. Nessun valore CSS arbitrario o URL.
  */
@@ -25,7 +25,7 @@ final class ThemeCatalog
                 || !is_string($theme['name'] ?? null) || mb_strlen($theme['name']) > 80 || trim($theme['name']) === ''
                 || !in_array($theme['mode'] ?? null, ['light', 'dark'], true)) throw new \LogicException('Metadati tema o identificativo non validi/collisione.');
             $tokens = $theme['tokens'] ?? [];
-            // Estensioni HOST a 53 token: conserva il foreground semantico precedente se il nuovo token manca.
+            // Compatibilità cataloghi HOST precedenti: fallback dal JSON, senza sovrascrivere valori espliciti.
             foreach ($source['tokenFallbacks'] ?? [] as $token => $fallback) {
                 if (!array_key_exists($token, $tokens) && array_key_exists($fallback, $tokens)) $tokens[$token] = $tokens[$fallback];
             }
@@ -56,6 +56,7 @@ final class ThemeCatalog
                 $pairs[] = [$bg, $bg.'-surface', 3]; // Bordi/icone degli avvisi.
             }
         }
+        foreach (['primary', 'folder', 'developer'] as $family) $pairs[] = ['on-'.$family.'-surface', $family.'-surface', 4.5];
         foreach (['header', 'footer', 'sidebar'] as $bg) $pairs[] = [$bg.'-text', $bg, 4.5];
         $pairs[] = ['input-focus', 'input-background', 3]; $pairs[] = ['input-text', 'input-background', 4.5]; $pairs[] = ['input-placeholder', 'input-background', 4.5];
         $pairs[] = ['danger', 'input-background', 3];

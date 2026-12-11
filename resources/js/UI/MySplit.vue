@@ -1,18 +1,26 @@
 <!--
-File: resources/js/UI/MySplit.vue — Versione componente: 0.3.0 — Aggiornamento: 2026-12-05
+File: resources/js/UI/MySplit.vue — Versione componente: 0.4.1 — Aggiornamento: 2026-12-07
 Scopo: Splitter a due pannelli, horizontal/vertical/auto, Pointer Events, tastiera e annidamento.
 Compatibilità 0.2.2: leftWidth/collapseBreakpoint/reverse/gap e slot left/right conservati.
 Nuove props/slot prevalgono sugli alias non nulli; default senza nuove funzioni mantiene il layout Legacy.
-MyConfig: catalogo Layout unico. MyTheme: token semantici, nessuna palette o persistenza propria.
-Eventi: resize-start/resize/resize-end (snapshot px, source, limiti/issues); update:firstSize (numero px).
+MyConfig: catalogo Layout unico. MyTheme: token semantici, nessuna palette; preferenze personali tramite il solo MyDataApp.
+Props persistenza: persistenceKey=null, persistent=true; contesto app/utente HOST richiesto.
+Eventi: resize-start/resize/resize-end, update:firstSize (px), persistence-error ({reason}); ref.resetSizes().
 Dipendenze: Vue 3, ResizeObserver/Pointer Events; nessuna libreria esterna o servizio Core avviato.
 API, strategie di conflitto, esempi e collaudo: LAYOUT_COMPONENTS_API.md#mysplit.
 -->
+<script>
+// Prenotazioni solo in RAM: impediscono collisioni simultanee senza usare ID DOM come chiavi.
+const persistenceOwners=new Map()
+</script>
 <script setup>
+import { MyDataApp } from '../Data/MyDataApp.js'
 import { computed, getCurrentInstance, nextTick, onBeforeUpdate, onMounted, onBeforeUnmount, onUpdated, ref, shallowRef, watch } from 'vue'
 import { useMyConfigProps } from '../Config/useMyConfig.js'
 
 const raw = defineProps({
+    persistenceKey: { type:String, default:null },
+    persistent: { type:Boolean, default:true },
     leftWidth: { type: String, default: '320px' },
     collapseBreakpoint: { type: Number, default: 1024 },
     reverse: Boolean,
@@ -35,10 +43,12 @@ const props = useMyConfigProps(raw, {
     preserveFirstSize:'layout.split_preserve_first_size', preserveSecondSize:'layout.split_preserve_second_size',
 })
 const initialSize = raw.firstSize // Seed per asse: gli aggiornamenti successivi riguardano solo l'asse attivo.
-const emit = defineEmits(['resize-start','resize','resize-end','update:firstSize'])
+const emit = defineEmits(['resize-start','resize','resize-end','update:firstSize','persistence-error'])
 const root = ref(null), probe = ref(null), bar = ref(null), viewport = ref(1024), engaged = ref(false), drag = shallowRef(null)
 const instance = getCurrentInstance(), id = 'my-split-'+instance.uid
 const snapshot = shallowRef(null), memory = { horizontal:null, vertical:null }
+const preference=shallowRef(null), explicitIntent={horizontal:undefined,vertical:undefined}
+let binding=null, persistenceEpoch=0, restoring=false, resetting=false, writingPreference=false
 const presence=shallowRef('')
 onBeforeUpdate(()=>{presence.value=Object.keys(instance?.vnode.props??{}).sort().join('|')})
 let observer, frame = null, mounted = false, disposed = false, lastModel = null, pendingRequest = false
@@ -51,7 +61,7 @@ const threshold = computed(() => {
 })
 const orientation = computed(() => ['horizontal','vertical'].includes(props.orientation) ? props.orientation : viewport.value < threshold.value ? 'vertical' : 'horizontal')
 // Le sole props Legacy e i default generali originali mantengono il comportamento 0.2.2.
-const legacy = computed(() => !engaged.value && !props.resizable && props.orientation === 'auto' && !has('orientation') &&
+const legacy = computed(() => !preference.value && !engaged.value && !props.resizable && props.orientation === 'auto' && !has('orientation') &&
     raw.firstSize === null && [raw.minFirstSize,raw.maxFirstSize,raw.minSecondSize,raw.maxSecondSize].every(v=>v===null) &&
     !props.preserveFirstSize && !props.preserveSecondSize && raw.breakpoint === null)
 const reversed = computed(() => orientation.value === 'horizontal' && props.reverse)
@@ -164,16 +174,26 @@ function reconcile(source='container',desiredOverride) {
         return // Non distruggere le misure ricordate quando il contenitore è nascosto.
     }
     const requested=pendingRequest
+    const saved=preference.value?.value?.[axis]
     let desired
     if(desiredOverride!==undefined)desired=desiredOverride
-    else if(pendingRequest || !previous) {
+    // I render intermedi durante il drag non devono ripristinare la preferenza precedente.
+    else if(drag.value&&snapshot.value?.orientation===axis)desired=snapshot.value.first
+    else if(resetting){
+        desired=length(initialSize??(axis==='horizontal'?props.leftWidth:null),m.useful,m.fonts,m.useful/2,'firstSize',m.issues)
+    } else if(saved && (restoring || !pendingRequest && explicitIntent[axis]===undefined)){
+        desired=props.preserveFirstSize?saved.first:props.preserveSecondSize&&saved.second!==null?m.useful-saved.second:saved.available>0?saved.first/saved.available*m.useful:saved.first
+    } else if(!restoring&&explicitIntent[axis]!==undefined){
+        desired=length(explicitIntent[axis],m.useful,m.fonts,m.useful/2,'firstSize',m.issues)
+    } else if(pendingRequest || restoring || !previous) {
+        // Il ripristino di un asse senza preferenza non riusa gli echi v-model dell’altro.
         const request=pendingRequest?raw.firstSize:initialSize
         const initial=request!==null?request:axis==='horizontal'?props.leftWidth:null
         desired=length(initial,m.useful,m.fonts,m.useful/2,'firstSize',m.issues)
     } else if(props.preserveFirstSize)desired=previous.first
     else if(props.preserveSecondSize)desired=m.useful-previous.second
     else desired=previous.available>0 ? previous.first/previous.available*m.useful : m.useful/2
-    pendingRequest=false
+    pendingRequest=false;restoring=false;resetting=false
     const result=solve(m.useful,desired,m.fonts,m.issues)
     memory[axis]={first:result.first,second:result.second,available:result.first+result.second}
     publish({...m,...result,orientation:axis},source,true,requested&&(!finite(raw.firstSize)||Math.abs(raw.firstSize-result.first)>0.000001))
@@ -187,6 +207,7 @@ function finish(cancelled=false) {
     if(!active)return
     drag.value=null
     try{if(active.element.hasPointerCapture?.(active.id))active.element.releasePointerCapture(active.id)}catch{/* Nodo rimosso o capture già persa. */}
+    if(!cancelled&&active.epoch===persistenceEpoch&&Math.abs((snapshot.value?.first??0)-active.first)>0.000001)persistSize()
     emit('resize-end',payload('pointer',cancelled))
 }
 function pointerDown(event) {
@@ -195,7 +216,7 @@ function pointerDown(event) {
     const node=root.value,r=node.getBoundingClientRect(),horizontal=orientation.value==='horizontal'
     const scale=horizontal?r.width/node.offsetWidth:r.height/node.offsetHeight
     drag.value={id:event.pointerId,element:event.currentTarget,start:horizontal?event.clientX:event.clientY,
-        first:snapshot.value.first,scale:finite(scale)&&scale>0?scale:1,
+        first:snapshot.value.first,epoch:persistenceEpoch,scale:finite(scale)&&scale>0?scale:1,
         orientation:orientation.value,sign:reversed.value?-1:1}
     try{event.currentTarget.setPointerCapture(event.pointerId)}catch{finish(true);return}
     emit('resize-start',payload('pointer'))
@@ -221,16 +242,71 @@ function keydown(event) {
     event.preventDefault();event.stopPropagation()
     desired=clamp(desired,snapshot.value.low,snapshot.value.high)
     if(Math.abs(desired-snapshot.value.first)<0.000001)return
-    emit('resize-start',payload('keyboard'));reconcile('keyboard',desired);emit('resize-end',payload('keyboard'))
+    emit('resize-start',payload('keyboard'));reconcile('keyboard',desired);persistSize();emit('resize-end',payload('keyboard'))
 }
+function persistenceFailure(reason){emit('persistence-error',{reason})}
+function releasePersistence(){if(binding&&persistenceOwners.get(binding.owner)===instance.uid)persistenceOwners.delete(binding.owner);binding=null;preference.value=null}
+function emptyPreference(){return {version:1,horizontal:null,vertical:null}}
+function validMeasure(value){return value===null||value&&typeof value==='object'&&finite(value.first)&&value.first>=0&&(value.second===null||finite(value.second)&&value.second>=0)&&(value.available===null||finite(value.available)&&value.available>0)}
+function validPreference(value){return value&&value.version===1&&validMeasure(value.horizontal)&&validMeasure(value.vertical)}
+function migratePreference(key){
+    const oldKey=key==='administration.navigation'?'myvue.administration.sidebar_width':key==='groups.workspace'?'myvue.groups.panel_sizes':null
+    if(!oldKey)return null
+    if(!MyDataApp.keys().includes(oldKey))MyDataApp.init({items:{[oldKey]:{default:null,scope:'user',lifetime:'permanent',storage:'local'}}})
+    const old=MyDataApp.get(oldKey),result=emptyPreference()
+    if(key==='administration.navigation'){
+        if(!finite(old)||old<190||old>1200)return null
+        result.horizontal={first:old,second:null,available:null}
+    }else{
+        for(const axis of ['horizontal','vertical'])if(finite(old?.[axis])&&old[axis]>0&&old[axis]<100)result[axis]={first:old[axis],second:100-old[axis],available:100}
+        if(!result.horizontal&&!result.vertical)return null
+    }
+    return result
+}
+function bindPersistence(){
+    if(!props.persistenceKey&&!binding&&!preference.value)return
+    finish(true);persistenceEpoch++;releasePersistence();memory.horizontal=memory.vertical=null
+    explicitIntent.horizontal=explicitIntent.vertical=undefined;pendingRequest=false;restoring=true
+    const context=MyDataApp.getContext(),key=props.persistenceKey
+    if(!props.persistent||!key||!context.initialized||!context.appName||!context.userKey||context.userKey==='guest'){schedule('persistence');return}
+    if(!/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,119}$/.test(key)||key.split('.').some(p=>!p||['__proto__','prototype','constructor'].includes(p))){persistenceFailure('invalid-persistence-key');schedule('persistence');return}
+    const owner=JSON.stringify([context.appName,context.userKey,key])
+    if(persistenceOwners.has(owner)){persistenceFailure('duplicate-persistence-key');schedule('persistence');return}
+    try{
+        const storageKey='myvue.split.'+key
+        if(!MyDataApp.keys().includes(storageKey))MyDataApp.init({items:{[storageKey]:{default:null,scope:'user',lifetime:'permanent',storage:'local'}}})
+        const target=MyDataApp.use(storageKey)
+        // Migrazione soltanto se assente; un record nuovo, anche vuoto, resta autorevole.
+        if(target.value===null){const migrated=migratePreference(key);if(migrated)MyDataApp.set(storageKey,migrated)}
+        if(target.value!==null&&!validPreference(target.value)){persistenceFailure('invalid-saved-size');schedule('persistence');return}
+        binding={owner,storageKey,appName:context.appName,userKey:context.userKey};persistenceOwners.set(owner,instance.uid);preference.value=target
+    }catch{persistenceFailure('storage-unavailable')}
+    schedule('persistence')
+}
+function persistSize(){
+    const currentContext=MyDataApp.getContext(),s=snapshot.value
+    if(!binding||!preference.value||binding.appName!==currentContext.appName||binding.userKey!==currentContext.userKey||!currentContext.initialized||!s||s.useful<=0)return
+    const record=validPreference(preference.value.value)?{...preference.value.value}:emptyPreference()
+    record[s.orientation]={first:s.first,second:s.second,available:s.useful}
+    writingPreference=true
+    try{MyDataApp.set(binding.storageKey,record);explicitIntent[s.orientation]=undefined}catch{persistenceFailure('storage-unavailable')}finally{writingPreference=false}
+}
+function resetSizes(){
+    finish(true);explicitIntent.horizontal=explicitIntent.vertical=undefined;memory.horizontal=memory.vertical=null
+    if(binding){writingPreference=true;try{MyDataApp.set(binding.storageKey,emptyPreference())}catch{persistenceFailure('storage-unavailable')}finally{writingPreference=false}}
+    pendingRequest=false;restoring=false;resetting=true;schedule('reset')
+}
+defineExpose({resetSizes})
+watch(()=>[props.persistenceKey,props.persistent,MyDataApp.getContext()],bindPersistence,{immediate:true,flush:'sync'})
+watch(()=>preference.value?.value,()=>{if(!writingPreference){restoring=true;explicitIntent.horizontal=explicitIntent.vertical=undefined;schedule('persistence')}},{deep:true,flush:'sync'})
 function windowResize(){viewport.value=window.innerWidth;schedule()}
 watch(()=>raw.firstSize,value=>{
     const echo=lastModel&&finite(value)&&Math.abs(value-lastModel.value)<=0.000001
     if(echo)return
-    finish(true);pendingRequest=true;schedule('props')
+    finish(true);if(!restoring)explicitIntent[orientation.value]=value===null?(orientation.value==='horizontal'?props.leftWidth:null):value;pendingRequest=true;schedule('props')
 })
-watch(()=>props.leftWidth,()=>{if(raw.firstSize===null&&orientation.value==='horizontal')pendingRequest=true;schedule('props')})
-watch(()=>[orientation.value,props.resizable],()=>{finish(true);nextTick(()=>schedule('orientation'))})
+watch(()=>props.leftWidth,()=>{if(raw.firstSize===null&&orientation.value==='horizontal'){pendingRequest=true;if(!restoring)explicitIntent.horizontal=props.leftWidth};schedule('props')})
+watch(()=>[orientation.value,props.resizable],(next,previous)=>{finish(true);if(preference.value&&next[0]!==previous[0]){restoring=true;explicitIntent[orientation.value]=undefined}nextTick(()=>schedule('orientation'))})
 watch(()=>[props.leftWidth,threshold.value,props.gap,props.resizerSize,props.minFirstSize,props.maxFirstSize,props.minSecondSize,props.maxSecondSize,props.preserveFirstSize,props.preserveSecondSize,legacy.value],()=>schedule('props'))
 onMounted(()=>{
     mounted=true;viewport.value=window.innerWidth
@@ -239,7 +315,7 @@ onMounted(()=>{
     nextTick(()=>reconcile('init'))
 })
 onUpdated(()=>schedule('layout'))
-onBeforeUnmount(()=>{disposed=true;finish(true);observer?.disconnect();window.removeEventListener('resize',windowResize);if(frame!==null)cancelAnimationFrame(frame)})
+onBeforeUnmount(()=>{releasePersistence();disposed=true;finish(true);observer?.disconnect();window.removeEventListener('resize',windowResize);if(frame!==null)cancelAnimationFrame(frame)})
 </script>
 <template>
     <div ref="root" class="my-split" :class="legacy?gapClass:undefined" :style="rootStyle" :data-orientation="orientation" :data-dragging="!!drag">
@@ -255,18 +331,20 @@ onBeforeUnmount(()=>{disposed=true;finish(true);observer?.disconnect();window.re
     </div>
 </template>
 <style scoped>
-.my-split { position:relative;display:flex;height:100%;min-width:0;min-height:0;box-sizing:border-box; }
+/* Default nel layer componenti: le utility HOST h-* possono imporre un vero boundary. */
+@layer components { .my-split { height:100%; } }
+.my-split { position:relative;display:flex;min-width:0;min-height:0;box-sizing:border-box; }
 .my-split-panel { min-width:0;min-height:0;overflow:auto;box-sizing:border-box; }
 .my-split-probe-box { position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;contain:strict; }
 .my-split-probe { display:block;height:0;max-width:none; }
-.my-split-resizer { position:relative;align-self:stretch;min-width:0;min-height:0;background:var(--my-surface-alt);touch-action:none;user-select:none; }
+.my-split-resizer { position:relative;align-self:stretch;min-width:0;min-height:0;background:transparent;touch-action:none;user-select:none; }
 .my-split-resizer::before { content:'';position:absolute;z-index:1; }
 .my-split[data-orientation="horizontal"] > .my-split-resizer::before { width:max(24px,100%);height:100%;left:50%;transform:translateX(-50%); }
 .my-split[data-orientation="vertical"] > .my-split-resizer::before { height:max(24px,100%);width:100%;top:50%;transform:translateY(-50%); }
-.my-split-resizer::after { content:'';position:absolute;background:var(--my-text-muted);pointer-events:none; }
-.my-split[data-orientation="horizontal"] > .my-split-resizer::after { width:2px;height:100%;left:50%;transform:translateX(-50%); }
-.my-split[data-orientation="vertical"] > .my-split-resizer::after { height:2px;width:100%;top:50%;transform:translateY(-50%); }
-.my-split-resizer:hover, .my-split[data-dragging="true"] > .my-split-resizer { background:var(--my-surface-active); }
+.my-split-resizer::after { content:'';position:absolute;background:var(--my-border-strong);pointer-events:none; }
+.my-split[data-orientation="horizontal"] > .my-split-resizer::after { width:1px;height:100%;left:50%;transform:translateX(-50%); }
+.my-split[data-orientation="vertical"] > .my-split-resizer::after { height:1px;width:100%;top:50%;transform:translateY(-50%); }
+.my-split-resizer:hover, .my-split[data-dragging="true"] > .my-split-resizer { background:var(--my-primary-surface); }
 .my-split-resizer:hover::after, .my-split[data-dragging="true"] > .my-split-resizer::after { background:var(--my-primary); }
 .my-split-resizer:focus-visible { outline:2px solid var(--my-focus);outline-offset:2px;z-index:2; }
 </style>

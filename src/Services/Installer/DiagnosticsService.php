@@ -1,8 +1,8 @@
 <?php
 /**
  * File: src/Services/Installer/DiagnosticsService.php
- * Versione componente: 0.6.0
- * Aggiornamento: 2026-12-06
+ * Versione componente: 0.13.1
+ * Aggiornamento: 2026-12-08
  * Scopo: Diagnostica non distruttiva di ambiente, dipendenze, frontend, moduli, rotte e migration.
  * Query migration esclusivamente SELECT/metadata; nessuna migrazione, creazione DB, rete LDAP o esecuzione HTTP.
  * Destinazione framework: 1.2.0 in sviluppo; collaudo manuale da eseguire.
@@ -22,6 +22,58 @@ class DiagnosticsService
     {
         $data = $this->catalog->all(); $rows = [];
         $add = function ($status, $item, $detail) use (&$rows): void { $rows[] = compact('status', 'item', 'detail'); };
+        if(config('myvue-framework.pdf_render.enabled')) {
+            try{$pdf=app(\MyVueFramework\Pdf\PdfService::class)->inspect();$add($pdf['ready']?'OK':'ERROR','PDF generazione','WeasyPrint '.($pdf['version']??'non rilevato').'; '.implode('; ',$pdf['issues']).'. '.$pdf['checks']);$add(($pdf['deployment']['verified']??false)?'OK':'WARNING','PDF isolamento HOST',($pdf['deployment']['verified']??false)?'Lanciatore fidato verificato nel contesto corrente; il self-check prova il renderer effettivo.':'Predisporre identità, profili e lanciatore dedicati; nessuna modifica automatica di sistema.');$add(config('myvue-pdf.profiles.enabled')?($pdf['profiles']?'OK':'ERROR'):'NOT APPLICABLE','PDF profili SQL','Repository opzionale; migration mai implicita.');$add($pdf['queue_configured']?'WARNING':'NOT APPLICABLE','PDF coda','Configurazione non prova un worker attivo. Self-check esplicito: myvue:pdf check --render.');}catch(\Throwable){$add('ERROR','PDF generazione','Runtime, font, storage o isolamento non disponibili. Nessun fallback permissivo.');}
+        }
+        if(config('myvue-framework.wiki.enabled')) {
+            try {
+                $ready=app(\MyVueFramework\Wiki\WikiStore::class)->schemaReady();$add($ready?'OK':'ERROR','MyWiki schema','Dieci tabelle e FK SQLite; migration soltanto con consenso, nessuna riparazione automatica.');
+                $snapshot=app(\MyVueFramework\Config\MyConfigService::class)->snapshot(false);$add($snapshot['status']==='ready'&&!$snapshot['catalogMismatch']?'OK':'ERROR','MyWiki MyConfig','Catalogo Wiki opzionale: attivare esplicitamente la revisione dopo opt-in; nessuna scrittura Doctor.');
+                $disk=config('myvue-framework.wiki.disk');$private=is_string($disk)&&config('filesystems.disks.'.$disk.'.visibility')==='private';$add($private?'OK':'ERROR','MyWiki storage','Configurazione disco privato; nessun upload o creazione directory durante Doctor.');
+                $alias=app(\MyVueFramework\Wiki\WikiPrincipal::class)->alias();$add('OK','MyWiki identità','Alias HOST configurato; risoluzione e autorizzazioni sui singoli documenti restano da collaudare.');
+                $guide=app(\MyVueFramework\Wiki\WikiGuide::class)->checkSources();$add($guide['changed']?'WARNING':'OK','MyWiki guida',$guide['changed']?'Aggiornare la guida per le API modificate.':'Bundle e fonti coerenti; revisione editoriale distinta dal controllo tecnico.');
+            } catch(\Throwable) { $add('ERROR','MyWiki','Verificare schema, catalogo MyConfig, identità HOST e disco privato. Nessuna modifica applicata.'); }
+        }
+        if(config('myvue-framework.auth.enabled')) {
+            try { $identifiers=app(\MyVueFramework\Auth\LoginIdentifiers::class);$columns=$identifiers->columns();$ready=$identifiers->mode()==='email'||isset($columns['username']);$add($ready?'OK':'WARNING','Identificativo MyAuth',$ready?'Modalità '.$identifiers->mode().': colonne HOST disponibili; username univoco verificato ove presente.':'Username HOST assente: email compatibile in both; predisporre colonna/adapter senza modifiche automatiche agli EXISTING.'); }
+            catch(\Throwable) { $add('ERROR','Identificativo MyAuth','Verificare mapping colonne/adapter e unicità dello username reale; nessuna modifica automatica.'); }
+        }
+        if(config('myvue-framework.administration.enabled')){
+            try {
+                $privileges=app(\MyVueFramework\Administration\AdministrativePrivileges::class)->catalog();
+                $add('OK','Prerogative amministrative', count($privileges).' funzionalità dal catalogo; DEVELOPER sempre ADMIN, deleghe protette da MyConfig.');
+                $life=app(\MyVueFramework\Administration\AccountLifecycle::class);
+                $add($life->ready()?'OK':'ERROR','Administration schema','Adapter e tabella ciclo account; nessuna creazione o assegnazione automatica.');
+                if($life->ready()){
+                    $overview=$life->overview();$add($overview['activeBootstrap']?'WARNING':'OK','Account iniziali',$overview['activeBootstrap']?'Account iniziali attivi: sostituzione esplicita consigliata.':'Nessun account iniziale attivo.');
+                    $life->assertAccess();$add('OK','Accesso amministrativo','Prerogative e modalità coerenti staticamente; login e dashboard da collaudare.');
+                }
+                $matrixRoute=app('router')->getRoutes()->getByName('myvue.administration.privileges');
+                $matrixProtected=$matrixRoute&&HostIntegrator::protectedRoute($matrixRoute)&&in_array('can:myvue.groups.developer',$matrixRoute->gatherMiddleware(),true);
+                $add($matrixProtected?'OK':'ERROR','Protezione deleghe ADMIN','API della matrice: autenticazione e Gate DEVELOPER richieste, indipendenti dalla visibilità.');
+                foreach(['admin','developer'] as $dashboard){
+                    $route=app('router')->getRoutes()->getByName('myvue.'.$dashboard);
+                    $protected=$route&&\MyVueFramework\Services\Installer\HostIntegrator::protectedRoute($route)&&in_array('can:myvue.groups.'.$dashboard,$route->gatherMiddleware(),true);
+                    $add($protected?'OK':'ERROR','Protezione My'.ucfirst($dashboard),'Richiesti auth e Gate MyGroups indipendenti dalla visibilità del menu.');
+                }
+            }catch(\Throwable){$add('ERROR','Administration','Schema, modalità o account abilitati non verificabili; nessuna riparazione automatica.');}
+        }
+        if(config('myvue-framework.groups.enabled')){
+            try{$groups=app(\MyVueFramework\Groups\GroupsService::class);$ready=$groups->ready();$add($ready?'OK':'ERROR','MyGroups schema/adapter','Tabelle, UUID riservati e connessione condivisa; nessuna modifica automatica.');
+                if($ready){$state=$groups->store->state()->where('id',1)->first();$counts=$groups->privilegedEnabled($groups->inheritsAdmin());$healthy=(bool)$counts['developer'];$add($healthy?'OK':($state->bootstrapped?'ERROR':'WARNING'),'MyGroups prerogative',$healthy?'DEVELOPER abilitato presente; ADMIN può non avere membri.':'Prima assegnazione esplicita necessaria o account privilegiati non abilitati.');$actorId=config('myvue-framework.groups.console_actor');$actor=$actorId?$groups->users->find((string)$actorId):null;if($actor&&$groups->isDeveloper($actor)){$plan=app(\MyVueFramework\Groups\EnumGenerator::class)->plan($actor);$add($plan['synchronized']?'OK':'WARNING','MyGroups enum','Confronto statico PHP/JS; nessuna generazione da Doctor.');}else$add('WARNING','MyGroups enum','Configurare un attore DEVELOPER ed eseguire myvue:groups-enums --check; nessuna scrittura automatica.');}
+            }catch(\Throwable){$add('ERROR','MyGroups','Schema, adapter o policy MyConfig non disponibili; nessuna riparazione automatica.');}
+        }
+        if (config('myvue-framework.auth.enabled') && config('myvue-framework.auth.managed.enabled')) {
+            $auth = app(\MyVueFramework\Auth\Managed\AuthReadiness::class)->inspect();
+            $add($auth['ready'] ? 'OK' : 'ERROR', 'MyAuth gestito', ($auth['mode'] ?? 'modalità non verificata').'; '.implode('; ', $auth['issues']).' Diagnosi statica: accesso, LDAP e 2FA da collaudare.');
+            foreach($auth['warnings']??[] as $warning)$add('WARNING','MyAuth funzionalità opzionali',$warning);
+        }
+        if (config('myvue-framework.mail.enabled')) {
+            try {
+                $mail = app(\MyVueFramework\Mail\MyMailService::class)->check();
+                $add($mail['ready'] ? 'OK' : 'WARNING', 'MyMail SMTP', implode('; ', $mail['issues']).' Nessuna connessione SMTP o email inviata.');
+            } catch (\Throwable) { $add('ERROR', 'MyMail SMTP', 'Policy non disponibile; nessun invio eseguito.'); }
+        }
         try {
             $mode = app(\MyVueFramework\Development\ModeManager::class)->inspect();
             $add($mode['observed'] === 'INCOERENTE' ? 'ERROR' : ($mode['declared'] === 'NON DETERMINABILE' ? 'WARNING' : 'OK'), 'Modalità operativa', $mode['declared'].' / osservata '.$mode['observed'].'; commit '.$mode['reference']);
@@ -193,7 +245,7 @@ class DiagnosticsService
     private function routes(array $modules, callable $add): void
     {
         $router = app('router');
-        foreach (['auth', 'session', 'documentazione', 'config'] as $name) {
+        foreach (['auth', 'session', 'documentazione', 'config', 'mail', 'groups'] as $name) {
             if (!in_array($name, $modules, true)) { $add('NOT APPLICABLE', 'Rotte '.$name, 'Modulo disattivato.'); continue; }
             if ($name === 'config' && !config('myvue-framework.config.enabled', false)) { $add('NOT APPLICABLE', 'Rotte config', 'MyConfig non attivo; prerequisiti del modulo verificati separatamente.'); continue; }
             if (!config('myvue-framework.'.$name.'.routes.enabled', true)) { $add('NOT APPLICABLE', 'Rotte '.$name, 'Integrazione delle rotte demandata all’host.'); continue; }
@@ -215,7 +267,7 @@ class DiagnosticsService
                     $matches = $effective;
                 }
                 $add($matches ? 'OK' : 'ERROR', 'Rotta '.($expected['name'] ?? $expected['uri']), $expected['method'].' '.$expected['uri'].'; nome, metodo e URI'.($name === 'config' ? ', handler effettivo non oscurato' : '').', nessuna richiesta HTTP.');
-                if ($matches && !str_starts_with(ltrim($found->getActionName(), '\\'), 'MyVueFramework\\')) $add('WARNING', 'Handler HOST', 'La rotta attesa è gestita dall’host: verificare conflitti o disabilitare le rotte del modulo.');
+                if ($matches && !str_starts_with(ltrim($found->getActionName(), '\\'), 'MyVueFramework\\') && !($name === 'auth' && config('myvue-framework.auth.managed.enabled') && str_starts_with(ltrim($found->getActionName(), '\\'), 'Laravel\\Fortify\\'))) $add('WARNING', 'Handler HOST', 'La rotta attesa è gestita dall’host: verificare conflitti o disabilitare le rotte del modulo.');
             }
         }
     }

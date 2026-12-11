@@ -1,7 +1,7 @@
 <!--
 File: resources/js/Alert/MyAlert.vue
-Versione componente: 1.2.1
-Aggiornamento: 2026-12-04
+Versione componente: 1.2.2
+Aggiornamento: 2026-12-07
 MyConfig: default generali reattivi; props esplicite e API originali preservati.
 Provenienza: Legacy/3/MyFramework/1.1.4/Alert/MyAlert.vue
 Versione storica di riferimento: 1.0.0
@@ -80,7 +80,7 @@ const config = computed(() => {
 </script>
 
 <template>
-    <div
+    <div data-myvue-root
         class="pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-xl border px-4 py-3 shadow-lg"
         :class="config.wrapper"
         role="alert"

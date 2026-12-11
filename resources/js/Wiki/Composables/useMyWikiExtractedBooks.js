@@ -1,7 +1,7 @@
 /*
  * File: resources/js/Wiki/Composables/useMyWikiExtractedBooks.js
- * Versione componente: 1.1.0
- * Aggiornamento: 2026-12-02
+ * Versione componente: 1.1.1
+ * Aggiornamento: 2026-12-08
  * Provenienza: Legacy/3/MyFramework/1.1.4/Wiki/Composables/useMyWikiExtractedBooks.js
  * Versione storica di riferimento: 1.1.0
  * Scopo: --------------------------------------------------------------------------
@@ -26,7 +26,7 @@
 
 import { computed, ref } from 'vue'
 import { MyWikiApi } from '../Services/MyWikiApi.js'
-import { flattenWikiTree, normalizeWikiTree, wikiNodePath } from '../Utilities/wikiTree.js'
+import { flattenWikiTree, normalizeWikiTree, wikiNodePath, wikiChapterFor } from '../Utilities/wikiTree.js'
 
 const normalizeTitle = value => String(value ?? '')
     .trim()
@@ -52,15 +52,7 @@ export function useMyWikiExtractedBooks() {
     const allNodes = computed(() => flattenWikiTree(nodes.value))
     const breadcrumbs = computed(() => wikiNodePath(nodes.value, selectedNode.value?.id))
 
-    const chapterFor = node => {
-        if (!node) return null
-        if (node.type === 'capitolo') return node
-        if (node.type !== 'paragrafo') return null
-
-        return allNodes.value.find(candidate => candidate.type === 'capitolo'
-            && candidate.join.wiki_libro_id === node.join.wiki_libro_id
-            && candidate.data.id === node.join.wiki_capitolo_id) ?? null
-    }
+    const chapterFor = node => wikiChapterFor(node, allNodes.value)
 
     const loadContent = async node => {
         chapterDocuments.value = []

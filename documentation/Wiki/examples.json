@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0.0",
+  "examples": {
+    "components.my-button.basic": {
+      "title": "MyButton · prova il componente originale",
+      "component": "MyButton",
+      "props": {
+        "variant": {
+          "type": "enum",
+          "values": [
+            "primary",
+            "secondary",
+            "success",
+            "danger",
+            "warning",
+            "ghost"
+          ],
+          "default": "primary",
+          "label": "Variante"
+        },
+        "size": {
+          "type": "enum",
+          "values": [
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md",
+          "label": "Dimensione"
+        },
+        "icon": {
+          "type": "enum",
+          "values": [
+            "none",
+            "text",
+            "check"
+          ],
+          "default": "check",
+          "label": "Icona iniziale"
+        },
+        "iconRight": {
+          "type": "enum",
+          "values": [
+            "none",
+            "text",
+            "check"
+          ],
+          "default": "none",
+          "label": "Icona finale"
+        },
+        "loading": {
+          "type": "boolean",
+          "default": false,
+          "label": "Caricamento (disabilita il pulsante)"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false,
+          "label": "Disabilitato"
+        },
+        "block": {
+          "type": "boolean",
+          "default": false,
+          "label": "Larghezza completa"
+        },
+        "title": {
+          "type": "string",
+          "default": "Esempio locale: nessun dato HOST viene modificato",
+          "maxLength": 256,
+          "label": "Suggerimento title"
+        }
+      },
+      "text": "Prova il pulsante"
+    },
+    "components.my-badge.basic": {
+      "title": "MyBadge: colore semantico",
+      "component": "MyBadge",
+      "props": {
+        "color": {
+          "type": "enum",
+          "values": [
+            "primary",
+            "secondary",
+            "success",
+            "danger",
+            "warning",
+            "info"
+          ],
+          "default": "primary"
+        }
+      },
+      "text": "Anteprima badge"
+    },
+    "components.my-label.basic": {
+      "title": "MyLabel · esempio originale",
+      "component": "MyLabel",
+      "props": {
+        "copyable": {
+          "type": "boolean",
+          "label": "Copia abilitata",
+          "default": true
+        }
+      },
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-card.basic": {
+      "title": "MyCard · esempio originale",
+      "component": "MyCard",
+      "props": {
+        "clickable": {
+          "type": "boolean",
+          "label": "Interattiva",
+          "default": true
+        },
+        "selected": {
+          "type": "boolean",
+          "label": "Selezionata",
+          "default": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "label": "Disabilitata",
+          "default": false
+        },
+        "padding": {
+          "type": "enum",
+          "label": "Padding",
+          "values": [
+            "none",
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        }
+      },
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-panel.basic": {
+      "title": "MyPanel · esempio originale",
+      "component": "MyPanel",
+      "props": {
+        "title": {
+          "type": "string",
+          "label": "Titolo",
+          "default": "Pannello originale",
+          "maxLength": 256
+        },
+        "subtitle": {
+          "type": "string",
+          "label": "Sottotitolo",
+          "default": "Esempio tramite slot",
+          "maxLength": 256
+        },
+        "padding": {
+          "type": "enum",
+          "label": "Padding",
+          "values": [
+            "none",
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        }
+      },
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-toolbar.basic": {
+      "title": "MyToolbar · esempio originale",
+      "component": "MyToolbar",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-input.basic": {
+      "title": "MyInput · esempio originale",
+      "component": "MyInput",
+      "props": {
+        "label": {
+          "type": "string",
+          "label": "Etichetta",
+          "default": "Nome dimostrativo",
+          "maxLength": 256
+        },
+        "placeholder": {
+          "type": "string",
+          "label": "Segnaposto",
+          "default": "Scrivi qui",
+          "maxLength": 256
+        },
+        "disabled": {
+          "type": "boolean",
+          "label": "Disabilitato",
+          "default": false
+        },
+        "readonly": {
+          "type": "boolean",
+          "label": "Sola lettura",
+          "default": false
+        }
+      },
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-smart-select.basic": {
+      "title": "MySmartSelect · esempio originale",
+      "component": "MySmartSelect",
+      "props": {
+        "searchMode": {
+          "type": "enum",
+          "label": "Ricerca",
+          "values": [
+            "strict",
+            "smart",
+            "fuzzy"
+          ],
+          "default": "smart"
+        },
+        "creatable": {
+          "type": "boolean",
+          "label": "Consenti valori liberi",
+          "default": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "label": "Disabilitato",
+          "default": false
+        },
+        "clearable": {
+          "type": "boolean",
+          "label": "Consenti cancellazione",
+          "default": true
+        }
+      },
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-tree.basic": {
+      "title": "MyTree · esempio originale",
+      "component": "MyTree",
+      "props": {
+        "search": {
+          "type": "string",
+          "label": "Filtro albero",
+          "default": "",
+          "maxLength": 256
+        },
+        "disabled": {
+          "type": "boolean",
+          "label": "Disabilitato",
+          "default": false
+        }
+      },
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-split.basic": {
+      "title": "MySplit · esempio originale",
+      "component": "MySplit",
+      "props": {
+        "orientation": {
+          "type": "enum",
+          "label": "Orientamento",
+          "values": [
+            "horizontal",
+            "vertical",
+            "auto"
+          ],
+          "default": "horizontal"
+        },
+        "resizable": {
+          "type": "boolean",
+          "label": "Ridimensionabile",
+          "default": true
+        },
+        "firstSize": {
+          "type": "enum",
+          "label": "Primo pannello",
+          "values": [
+            "30%",
+            "45%",
+            "60%"
+          ],
+          "default": "45%"
+        },
+        "reverse": {
+          "type": "boolean",
+          "label": "Ordine inverso",
+          "default": false
+        }
+      },
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-quick-help.basic": {
+      "title": "MyQuickHelp · esempio originale",
+      "component": "MyQuickHelp",
+      "props": {
+        "title": {
+          "type": "string",
+          "label": "Titolo",
+          "default": "Comandi rapidi",
+          "maxLength": 256
+        },
+        "visible": {
+          "type": "boolean",
+          "label": "Visibile",
+          "default": true
+        }
+      },
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-context-menu.basic": {
+      "title": "MyContextMenu · esempio originale",
+      "component": "MyContextMenu",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-modal.basic": {
+      "title": "MyModal · esempio originale",
+      "component": "MyModal",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-document-viewer.basic": {
+      "title": "MyDocumentViewer · esempio originale",
+      "component": "MyDocumentViewer",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-file-uploader.basic": {
+      "title": "MyFileUploader · esempio originale",
+      "component": "MyFileUploader",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-theme.basic": {
+      "title": "MyTheme · esempio originale",
+      "component": "MyTheme",
+      "props": {
+        "theme": {
+          "type": "enum",
+          "label": "Tema",
+          "values": [
+            "classic",
+            "ocean",
+            "sky",
+            "sage",
+            "forest",
+            "mint",
+            "sand",
+            "ivory",
+            "terracotta",
+            "bordeaux",
+            "lavender",
+            "plum",
+            "rose",
+            "peach",
+            "steel",
+            "nordic",
+            "graphite",
+            "midnight",
+            "dark-forest",
+            "dark-lavender"
+          ],
+          "default": "classic"
+        },
+        "profile": {
+          "type": "enum",
+          "label": "Ergonomia",
+          "values": [
+            "compact",
+            "normal",
+            "comfortable"
+          ],
+          "default": "normal"
+        }
+      },
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-busy.basic": {
+      "title": "MyBusy · esempio originale",
+      "component": "MyBusy",
+      "props": {
+        "silent": {
+          "type": "boolean",
+          "label": "Operazione silenziosa",
+          "default": false
+        }
+      },
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-data-app.basic": {
+      "title": "MyDataApp · esempio originale",
+      "component": "MyDataApp",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-events.basic": {
+      "title": "MyEvents · esempio originale",
+      "component": "MyEvents",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-inertia.basic": {
+      "title": "MyInertia · esempio originale",
+      "component": "MyInertia",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-config.basic": {
+      "title": "MyConfig · esempio originale",
+      "component": "MyConfig",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-groups.basic": {
+      "title": "MyGroups · esempio originale",
+      "component": "MyGroups",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-layout.basic": {
+      "title": "MyLayout · esempio originale",
+      "component": "MyLayout",
+      "props": {
+        "appName": {
+          "type": "string",
+          "maxLength": 256,
+          "default": "Applicazione dimostrativa",
+          "label": "Nome applicazione"
+        }
+      },
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-wiki.basic": {
+      "title": "MyWiki · esempio originale",
+      "component": "MyWiki",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.application-design.basic": {
+      "title": "ApplicationDesign · esempio originale",
+      "component": "ApplicationDesign",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.application-logo.basic": {
+      "title": "ApplicationLogo · esempio originale",
+      "component": "ApplicationLogo",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.dropdown.basic": {
+      "title": "Dropdown · esempio originale",
+      "component": "Dropdown",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.nav-link.basic": {
+      "title": "NavLink · esempio originale",
+      "component": "NavLink",
+      "props": {
+        "active": {
+          "type": "boolean",
+          "label": "Pagina corrente",
+          "default": true
+        }
+      },
+      "text": "Esempio dimostrativo"
+    },
+    "components.responsive-nav-link.basic": {
+      "title": "ResponsiveNavLink · esempio originale",
+      "component": "ResponsiveNavLink",
+      "props": {
+        "active": {
+          "type": "boolean",
+          "label": "Pagina corrente",
+          "default": true
+        }
+      },
+      "text": "Esempio dimostrativo"
+    },
+    "components.dropdown-link.basic": {
+      "title": "DropdownLink · esempio originale",
+      "component": "DropdownLink",
+      "props": {},
+      "text": "Esempio dimostrativo"
+    },
+    "components.my-form.basic": {
+      "component": "MyForm",
+      "title": "MyForm · originale in funzione",
+      "props": {},
+      "text": "Esempio locale"
+    },
+    "components.my-modal-form.basic": {
+      "component": "MyModalForm",
+      "title": "MyModalForm · originale in funzione",
+      "props": {},
+      "text": "Esempio locale"
+    },
+    "components.my-table.basic": {
+      "component": "MyTable",
+      "title": "MyTable · originale in funzione",
+      "props": {
+        "search": {
+          "type": "string",
+          "default": "",
+          "maxLength": 256,
+          "label": "Filtro locale"
+        }
+      },
+      "text": "Esempio locale"
+    },
+    "components.my-alert.basic": {
+      "component": "MyAlert",
+      "title": "MyAlert · originale in funzione",
+      "props": {
+        "type": {
+          "type": "enum",
+          "values": [
+            "good",
+            "warning",
+            "error",
+            "alert"
+          ],
+          "default": "good",
+          "label": "Stato"
+        }
+      },
+      "text": "Esempio locale"
+    },
+    "components.my-dn-d.basic": {
+      "component": "MyDnD",
+      "title": "MyDnD · originale in funzione",
+      "props": {},
+      "text": "Esempio locale"
+    },
+    "components.my-file-picker.basic": {
+      "component": "MyFilePicker",
+      "title": "MyFilePicker · originale in funzione",
+      "props": {},
+      "text": "Esempio locale"
+    },
+    "components.my-file-drop-field.basic": {
+      "component": "MyFileDropField",
+      "title": "MyFileDropField · originale in funzione",
+      "props": {},
+      "text": "Esempio locale"
+    },
+    "components.my-pdf-viewer.basic": {
+      "component": "MyPdfViewer",
+      "title": "MyPdfViewer · originale in funzione",
+      "props": {},
+      "text": "Esempio locale"
+    },
+    "components.my-input-autocomplete.basic": {
+      "component": "MyInputAutocomplete",
+      "title": "MyInputAutocomplete · originale in funzione",
+      "props": {
+        "strict": {
+          "type": "boolean",
+          "default": false,
+          "label": "Solo valori previsti"
+        },
+        "clearable": {
+          "type": "boolean",
+          "default": true,
+          "label": "Cancellazione"
+        }
+      },
+      "text": "Esempio locale"
+    },
+    "components.my-auth.basic": {
+      "component": "MyAuth",
+      "title": "MyAuth · API originali in esempio",
+      "props": {},
+      "text": "Dati fittizi"
+    },
+    "components.my-session.basic": {
+      "component": "MySession",
+      "title": "MySession · API originali in esempio",
+      "props": {},
+      "text": "Dati fittizi"
+    },
+    "components.my-login.basic": {
+      "component": "MyLogin",
+      "title": "MyLogin · API originali in esempio",
+      "props": {},
+      "text": "Dati fittizi"
+    },
+    "components.my-menu.basic": {
+      "component": "MyMenu",
+      "title": "MyMenu · API originali in esempio",
+      "props": {},
+      "text": "Dati fittizi"
+    },
+    "components.my-pages.basic": {
+      "component": "MyPages",
+      "title": "MyPages · API originali in esempio",
+      "props": {},
+      "text": "Dati fittizi"
+    },
+    "components.my-users.basic": {
+      "title": "MyUsers · consultazione senza scritture",
+      "component": "MyUsers",
+      "props": {},
+      "text": "Utente fittizio in memoria; nessun account reale o modifica consentita."
+    },
+    "components.my-mail.basic": {
+      "title": "MyMail · verifica in memoria",
+      "component": "MyMail",
+      "props": {},
+      "text": "Verifica dimostrativa, senza SMTP o invii reali."
+    },
+    "components.my-icon.basic": {
+      "title": "MyIcon · icona originale",
+      "component": "MyIcon",
+      "props": {
+        "name": {
+          "type": "enum",
+          "values": [
+            "plus",
+            "trash",
+            "search"
+          ],
+          "default": "plus"
+        },
+        "size": {
+          "type": "enum",
+          "values": [
+            "16",
+            "24",
+            "32"
+          ],
+          "default": "24"
+        }
+      },
+      "text": "Icona originale con currentColor e dimensioni configurabili."
+    },
+    "components.checkicon.basic": {
+      "title": "CheckIcon · SVG originale",
+      "component": "CheckIcon",
+      "props": {},
+      "text": "Tracciato Heroicons attribuito, colore ereditato dal tema."
+    },
+    "components.closeicon.basic": {
+      "title": "CloseIcon · SVG originale",
+      "component": "CloseIcon",
+      "props": {},
+      "text": "Tracciato Heroicons attribuito, colore ereditato dal tema."
+    },
+    "components.downloadicon.basic": {
+      "title": "DownloadIcon · SVG originale",
+      "component": "DownloadIcon",
+      "props": {},
+      "text": "Tracciato Heroicons attribuito, colore ereditato dal tema."
+    },
+    "components.eyeicon.basic": {
+      "title": "EyeIcon · SVG originale",
+      "component": "EyeIcon",
+      "props": {},
+      "text": "Tracciato Heroicons attribuito, colore ereditato dal tema."
+    },
+    "components.pencilicon.basic": {
+      "title": "PencilIcon · SVG originale",
+      "component": "PencilIcon",
+      "props": {},
+      "text": "Tracciato Heroicons attribuito, colore ereditato dal tema."
+    },
+    "components.trashicon.basic": {
+      "title": "TrashIcon · SVG originale",
+      "component": "TrashIcon",
+      "props": {},
+      "text": "Tracciato Heroicons attribuito, colore ereditato dal tema."
+    },
+    "components.uploadicon.basic": {
+      "title": "UploadIcon · SVG originale",
+      "component": "UploadIcon",
+      "props": {},
+      "text": "Tracciato Heroicons attribuito, colore ereditato dal tema."
+    },
+    "components.my-pdf-configurator.basic": {
+      "title": "MyPdfConfigurator · configurazione e anteprima PDF",
+      "component": "MyPdfConfigurator",
+      "props": {}
+    }
+  }
+}

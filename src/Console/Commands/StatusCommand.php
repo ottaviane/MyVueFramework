@@ -1,8 +1,8 @@
 <?php
 /**
  * File: src/Console/Commands/StatusCommand.php
- * Versione componente: 0.5.0
- * Aggiornamento: 2026-12-06
+ * Versione componente: 0.6.1
+ * Aggiornamento: 2026-12-08
  * Scopo: Comando Artisan myvue:status, informativo e senza modifiche ai file; metadata MyConfig/sessioni solo se selezionati.
  * API e limiti documentati in INSTALLATION.md e DEVELOPMENT_MODE.md.
  * Destinazione framework: 1.2.0 in sviluppo; collaudo manuale da eseguire.
@@ -55,7 +55,10 @@ class StatusCommand extends Command
         $legacy = $state['legacy']['runs'][$state['legacy']['last'] ?? ''] ?? null;
         if ($legacy) $this->line('LEGACY ultimo run: '.$legacy['id'].'; stato operazione: '.$legacy['status'].'; migrazione: '.($legacy['migration_state'] ?? 'parziale/non attestata').'; riferimenti storici residui: '.count($legacy['remaining'] ?? []).'.');
         if (!$state && $environment->frontendDetected()) $this->warn('Profilo assente: confermare i moduli frontend con --modules; la sola presenza di Axios/Heroicons non ricostruisce la selezione storica.');
-        $this->line('Backend Wiki non disponibile; frontend Wiki richiede backend HOST. ATTIVO non significa collaudato. Per dipendenze e prerequisiti usare myvue:doctor.');
+        $this->line(config('myvue-framework.wiki.enabled')
+            ? 'Biblioteca MyWiki JSON attivata; ATTIVO non significa collaudato. Per schema, storage, dipendenze e prerequisiti usare myvue:doctor.'
+            : 'Il frontend Wiki storico richiede un backend HOST; la biblioteca JSON è attivabile con il modulo wiki. ATTIVO non significa collaudato. Usare myvue:doctor per i prerequisiti.');
+        if(config('myvue-framework.pdf_render.enabled')){try{$pdf=app(\MyVueFramework\Pdf\PdfService::class)->inspect();$this->table(['PDF','Stato'],[['Visualizzazione','Componenti frontend distinti; esecuzione browser non attestata'],['Fusione',config('myvue-framework.pdf.enabled')?'selezionata; FPDF/FPDI distinti':'non selezionata'],['Generazione',$pdf['ready']?'prerequisiti statici disponibili':'non pronta: '.implode('; ',$pdf['issues'])],['Isolamento HOST',($pdf['deployment']['verified']??false)?'lanciatore fidato verificato; runtime da self-check':'non attestato; predisporre identità/profili/lanciatore dedicati'],['Profili SQL',$pdf['profiles']?'schema disponibile':'opzionale/non disponibile'],['Coda',$pdf['queue_configured']?'configurata; worker non osservato':'non configurata']]);}catch(\Throwable){$this->warn('Infrastruttura PDF non verificabile. Nessuna modifica applicata.');}}
         return self::SUCCESS;
     }
 }
