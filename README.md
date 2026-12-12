@@ -8,26 +8,36 @@ interfacce, amministrazione, progettazione visuale e documentazione condividono
 servizi riutilizzabili. L’HOST conserva utenti, database, autorizzazioni, rotte e
 codice nativo. Nessun servizio viene attivato automaticamente all’installazione.
 
-**Versione descritta: 1.2.0-beta.2, pre-release sperimentale. Target stabile: 1.2.0.**
-Il tag beta.1 rimane immutato. I comandi Composer relativi alla beta.2 richiedono
-che il maintainer abbia pubblicato il tag e che Packagist lo abbia indicizzato.
+**Versione descritta: 1.2.0-beta.3, pre-release sperimentale. Target stabile: 1.2.0.**
+I tag beta.1 e beta.2 rimangono immutati. La disponibilità Composer della beta.3
+richiede l’indicizzazione del tag su Packagist.
 Questa documentazione non certifica la compatibilità di ogni applicativo HOST.
 
 [Note della release](RELEASE_NOTES.md).
 
-## Cosa include la beta.2
+## Cosa include la beta.3
 
 | Area | Capacità e confini |
 | --- | --- |
 | Core | MyConfig, MyDataApp, MyEvents, MyBusy, MySession e MyInertia: singleton e contesto condivisi, operazioni silenziose/bloccanti distinte |
 | Interfaccia | MyLayout, componenti grafici, MyTheme con 20 temi e tre profili ergonomici; props HOST esplicite prioritarie |
-| Autenticazione | MyAuth LOCAL/LDAP, username/email/entrambi, unico MyLogin, integrazione Fortify opzionale, MyMail nativo Laravel |
+| Autenticazione | MyAuth LOCAL/LDAP/HYBRID, username/email/entrambi, unico MyLogin, integrazione Fortify opzionale, MyMail nativo Laravel |
 | Identità e amministrazione | MyGroups/MyUsers, separazione ADMIN/DEVELOPER, bootstrap esplicito, MyAdmin/MyDeveloper, protezioni dell’ultima identità utilizzabile |
 | Applicazione nativa | MyRoutes, MyPages/MyMenu e ApplicationDesign: analisi e generazione di codice Laravel/Vue, preview/diff/hash/backup; nessun interprete proprietario obbligatorio |
 | Documentazione | MyWiki JSON con opere/posizioni, revisioni, Policy, pubblicazioni e asset; guida ufficiale compilata e dimostrazioni riutilizzabili |
 | PDF opzionale | PdfService, MyPdfConfigurator e consumer MyWiki; renderer WeasyPrint esterno, lanciatore fidato obbligatorio; deployment non ancora qualificato sotto FPM/worker |
-| Installer | NEW/EXISTING additivi; LEGACY A/B limitato agli import dimostrati compatibili, mai conversioni backend automatiche |
+| Installer | NEW/EXISTING additivi, myvue:setup interattivo e ripresa delle installazioni parziali; LEGACY A/B limitato agli import dimostrati compatibili, mai conversioni backend automatiche |
 | Sviluppo | RELEASE/DEVELOPMENT/SNAPSHOT, runner esterno, manifest locali, backup/checkpoint/ripresa; RELEASE usa --release-version |
+
+La beta.3 consolida otto patch principali e la correzione MariaDB, collaudate
+dall’utente su FinalTest e Autorimessa_sviluppo. Include il centro myvue:setup,
+la CLI MyConfig e l’operatore DEVELOPER, AppLayout/GuestLayout dichiarativi,
+Hello.vue pubblica e le correzioni dell’attivazione incrementale.
+
+Restano da collaudare LDAP reale e moduli opzionali. Sono rinviati l’adeguamento
+incrementale delle configurazioni HOST (patch 09), l’uniformazione della diagnostica
+LDAP nell’installer ordinario e il redirect predefinito del logout verso Hello.
+Il deployment PDF conserva le limitazioni indicate nelle note di rilascio.
 
 Le verifiche tecniche isolate non equivalgono al collaudo funzionale di un HOST.
 I cicli principali NEW/EXISTING e diversi flussi Tester sono stati confermati
@@ -55,7 +65,7 @@ Dalla directory di un HOST compatibile, dopo l’indicizzazione del tag:
 
 ```bash
 clear
-composer require myvue/framework:1.2.0-beta.2
+composer require myvue/framework:1.2.0-beta.3
 php artisan myvue:install --dry-run
 ```
 
@@ -65,7 +75,7 @@ Per aggiornare un’installazione esistente:
 
 ```bash
 clear
-composer require myvue/framework:1.2.0-beta.2 --with-dependencies
+composer require myvue/framework:1.2.0-beta.3 --with-dependencies
 php artisan myvue:update --dry-run
 ```
 

@@ -1,5 +1,5 @@
 <?php
-/** File: src/Navigation/Console/NavigationCommand.php — 0.1.0 — 2026-12-06.
+/** File: src/Navigation/Console/NavigationCommand.php — 0.1.2 — 2026-12-11.
  * Adapter console unico MyPages/MyMenu; piani/generazione/apply/restore nel motore MyRoutes. */
 namespace MyVueFramework\Navigation\Console;
 use Illuminate\Console\Command;
@@ -9,6 +9,8 @@ use MyVueFramework\Groups\GroupsService;
 use MyVueFramework\Services\Installer\SafeFileWriter;
 abstract class NavigationCommand extends Command
 {
+    use \MyVueFramework\Console\Concerns\ConfirmsInItalian;
+
     protected string $module;
     public function __construct(){ $this->signature='myvue:'.$this->module.' {action=list : list, scan, export, import, preview, validate, apply, restore} {--actor=} {--file=} {--plan=} {--digest=} {--json} {--dry-run} {--yes} {--acknowledge-security-change}';$this->description='Cataloghi nativi '.$this->module.' e generazione coordinata tramite MyRoutes';parent::__construct(); }
     public function handle(NavigationWorkspace $navigation,RouteWorkspace $routes,GroupsService $groups,SafeFileWriter $files): int
@@ -24,7 +26,7 @@ abstract class NavigationCommand extends Command
                 $result=$action==='apply'?$routes->apply($actor,(string)$this->option('plan'),(string)$this->option('digest'),(bool)$this->option('acknowledge-security-change')):$routes->restore($actor,(string)$this->option('plan'));
             }else throw new \RuntimeException('Operazione sconosciuta.');
             $this->line(json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR));return isset($result['valid'])&&!$result['valid']?self::FAILURE:self::SUCCESS;
-        }catch(\Throwable $e){$this->error($e->getMessage());return self::FAILURE;}
+        }catch (\Throwable $e) { if ($this->isWizardCancellation($e)) throw $e;$this->error($e->getMessage());return self::FAILURE;}
     }
     private function filesPath(SafeFileWriter $files): string {$name=$this->option('file');if(!$name)throw new \RuntimeException('--file richiesto.');$p=$files->path($name);if(!is_file($p)||filesize($p)>1048576)throw new \RuntimeException('JSON assente o oltre 1 MiB.');return $p;}
     private function confirmed(string $message): bool{return $this->option('yes')||($this->input->isInteractive()&&$this->confirm($message,false));}

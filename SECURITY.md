@@ -1,8 +1,15 @@
 <!-- Generato da documentation/Wiki/manual/SECURITY.md; modificare la fonte, poi build-guide.py. -->
 # Sicurezza
 
-Aggiornamento:2026-12-11. Documento della1.2.0-beta.2; beta.1 immutata. Le correzioni saranno rivolte alla beta più recente; non è promessa
+Aggiornamento:2026-12-12. Documento della1.2.0-beta.3; beta.1 e beta.2 immutate. Le correzioni saranno rivolte alla beta più recente; non è promessa
 una finestra di supporto o la copertura di ogni versione storica.
+
+## Perimetro beta.3
+
+Collaudi manuali utente del consolidamento su FinalTest e Autorimessa_sviluppo;
+nessuna ripetizione della qualificazione beta.2. LDAP reale, moduli opzionali e
+le verifiche infrastrutturali PDF residue non sono attestati dalla beta.3.
+Le limitazioni complete e la futura patch 09 sono nelle [note di rilascio](RELEASE_NOTES.md).
 
 ## Evidenze e confini della qualificazione beta.2
 

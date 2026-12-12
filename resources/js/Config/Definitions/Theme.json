@@ -1,7 +1,7 @@
 {
   "component": "MyConfig definitions Theme",
-  "version": "0.3.0",
-  "updated": "2026-12-07",
+  "version": "0.3.1",
+  "updated": "2026-12-11",
   "definitions": [
     {
       "key": "theme.button_variant",
@@ -91,6 +91,7 @@
       "unit": "—",
       "user_overridable": false,
       "apply_mode": "immediato",
+      "title": "Profilo ergonomico generale",
       "description": "Profilo ergonomico generale: Normale conserva la geometria corrente; Compatto e Confortevole adattano i controlli standard.",
       "origin": "Theme/profiles.json",
       "nullable": false,
@@ -117,6 +118,7 @@
       "unit": "—",
       "user_overridable": false,
       "apply_mode": "immediato",
+      "title": "Preferenze personali del tema",
       "description": "Consenti preferenze personali di tema e profilo, isolate per utente e applicativo tramite MyDataApp.",
       "origin": "Theme/MyTheme.js",
       "nullable": false,

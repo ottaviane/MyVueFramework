@@ -1,10 +1,11 @@
 <?php
 /**
  * File: src/Services/Installer/ProcessRunner.php
- * Versione componente: 0.1.0
+ * Versione componente: 0.2.0
  * Aggiornamento: 2026-12-03
  * Scopo: Processi autorizzati con argv, cwd HOST, timeout e avanzamento senza output riservato.
- * Non conserva stdout/stderr: package manager e script HOST possono stampare segreti.
+ * Gestori: output non acquisito; wizard Artisan: terminale TTY diretto, nessun buffer.
+ * Nessuna password o altro segreto conservato nei checkpoint.
  * Destinazione framework: 1.2.0 in sviluppo; collaudo manuale da eseguire.
  */
 namespace MyVueFramework\Services\Installer;
@@ -13,6 +14,24 @@ use Symfony\Component\Process\Process;
 
 class ProcessRunner
 {
+    /** Solo per wizard Artisan interattivi: stdin/stdout/stderr sul terminale, mai buffer di password. */
+    public function interactiveAvailable(): bool
+    {
+        return Process::isTtySupported();
+    }
+
+    public function runInteractive(array $arguments): int
+    {
+        if (!$this->interactiveAvailable()) throw new \RuntimeException('Terminale interattivo non disponibile.');
+        $process = new Process($arguments, base_path());
+        $process->setTty(true);
+        $process->setTimeout(null); // Attesa della risposta umana, non timeout dei gestori.
+        try { return $process->run(); }
+        catch (\Symfony\Component\Process\Exception\ProcessSignaledException $error) {
+            return 128 + $process->getTermSignal();
+        }
+    }
+
     public function run(array $arguments, callable $progress, int $timeout = 900, bool $diagnostic = false): int
     {
         $process = new Process($arguments, base_path(), [

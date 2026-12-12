@@ -1,5 +1,5 @@
 <?php
-/** File: src/Routes/Console/RoutesCommand.php — Versione 0.1.0 — 2026-12-06.
+/** File: src/Routes/Console/RoutesCommand.php — Versione 0.1.2 — 2026-12-11.
  * CLI del medesimo motore MyRoutes. Conferma digest/consenso, DEVELOPER e guardie ambiente obbligatori.
  */
 namespace MyVueFramework\Routes\Console;
@@ -11,6 +11,8 @@ use MyVueFramework\Services\Installer\SafeFileWriter;
 
 final class RoutesCommand extends Command
 {
+    use \MyVueFramework\Console\Concerns\ConfirmsInItalian;
+
     protected $signature='myvue:routes {action=list : list, scan, inspect, export, import, preview, validate, apply, restore} {--actor= : ID HOST del DEVELOPER} {--file= : File JSON strutturato relativo HOST} {--plan= : ID piano preparato} {--digest= : Digest mostrato nell’anteprima} {--method=GET} {--uri=/} {--host=localhost} {--scheme= : http oppure https; default da app.url} {--json : Output JSON} {--dry-run : Nessuna scrittura, neppure dei piani} {--yes : Conferma esplicita} {--acknowledge-security-change : Conferma modifiche a sicurezza/ordine}';
     protected $description='Analizza e gestisce rotte PHP native con anteprima, backup e ripristino; nessuna migration';
     public function handle(RouteWorkspace $workspace,GroupsService $groups,RouteCatalog $catalog,SafeFileWriter $files): int
@@ -39,7 +41,7 @@ final class RoutesCommand extends Command
             };
             $this->line(json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR));
             return isset($result['valid'])&&!$result['valid']?self::FAILURE:self::SUCCESS;
-        } catch(\Throwable $e) {$this->error($e->getMessage());return self::FAILURE;}
+        } catch (\Throwable $e) { if ($this->isWizardCancellation($e)) throw $e;$this->error($e->getMessage());return self::FAILURE;}
     }
     private function confirmed(string $message): bool {return $this->option('yes')||($this->input->isInteractive()&&$this->confirm($message,false));}
 }

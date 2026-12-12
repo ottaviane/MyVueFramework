@@ -1,0 +1,32 @@
+<!-- MyVueFramework HOST — 0.1.0 — 2026-12-12. Layout autenticato; composizione nativa MyLayout. -->
+<script setup>
+import { computed } from 'vue'
+import { useMyInertia } from '@MyVueFramework/Inertia/useMyInertia.js'
+import MyLayout from '@MyVueFramework/Layout/MyLayout.vue'
+import config from './appLayout.config.js'
+
+const inertia = useMyInertia()
+const routeResolver = (...args) => globalThis.route(...args)
+const sessionRoute = computed(() => inertia.session.value?.statusRoute ?? config.layout.sessionRoute)
+const manageSession = computed(() => config.layout.manageSession !== false &&
+    inertia.providers.value?.session?.state !== 'unavailable' &&
+    inertia.session.value?.enabled !== false && routeResolver().has(sessionRoute.value))
+// Le sole voci opzionali assenti vengono omesse; MyMenu filtra le visibilità native.
+const menu = computed(() => Array.isArray(config.menu)
+    ? config.menu.filter(item => !item.optional || !item.route || routeResolver().has(item.route))
+    : (config.menu ?? []))
+const layoutProps = computed(() => ({
+    ...config.layout,
+    menu: menu.value,
+    sidebarMenu: config.sidebarMenu,
+    userMenu: config.userMenu,
+    routeResolver,
+    sessionRoute: sessionRoute.value,
+    manageSession: manageSession.value,
+    // Eredita MyConfig quando il modulo sessione è attivo; evita route mancanti altrimenti.
+    ...(!manageSession.value ? { showSessionTimeout: false } : {}),
+}))
+</script>
+<template>
+    <MyLayout v-bind="layoutProps"><slot /></MyLayout>
+</template>

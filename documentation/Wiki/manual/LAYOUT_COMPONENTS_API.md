@@ -1,6 +1,6 @@
 # Layout e navigazione — API e integrazione HOST
 
-Aggiornamento: **2026-12-07**. Target **MyVueFramework 1.2.0**.
+Aggiornamento: **2026-12-12**. Target **MyVueFramework 1.2.0**.
 Nove unità: otto componenti Vue pubblici e MyUnsavedChanges, servizio di supporto
 integrato nelle prove MyPages. Tutte le nuove versioni/demo sono **Da collaudare**.
 Il gruppo base e DemoPlayground sono stati collaudati positivamente dall’utente.
@@ -215,7 +215,7 @@ function action() { /* azione HOST */ }
 
 ## MyLayout
 
-Versione **1.10.0**, [sorgente](resources/js/Layout/MyLayout.vue).
+Versione **1.11.0**, [sorgente](resources/js/Layout/MyLayout.vue).
 
 Dipendenze: `../Theme/bootstrap.js`, `../Config/useMyConfig.js`, `vue`, `@inertiajs/vue3`, `./ApplicationLogo.vue`, `./Dropdown.vue`, `./DropdownLink.vue`, `./NavLink.vue`, `./ResponsiveNavLink.vue`, `../Config/MyConfig.js`, `../Session/MySession.js`, `../Session/MySessionIndicator.vue`, `../Alert/MyAlertContainer.vue`, `../Modal/MyModalContainer.vue`, `../DocumentViewer/MyDocumentViewer.vue`, `../Events/useMyEvents.js`, `../Auth/useMyAuth.js`, `../Session/useMySession.js`, `../Data/useMyDataApp.js`.
 
@@ -230,6 +230,8 @@ Dipendenze: `../Theme/bootstrap.js`, `../Config/useMyConfig.js`, `vue`, `@inerti
 | `profileRoute` | String | `'profile.edit'` | API HOST |
 | `sessionRoute` | String | `'api.user-activity.show'` | API HOST |
 | `manageSession` | Boolean | `true` | API HOST |
+| `publicMode` | Boolean | `false` | Opt-in solo presentazionale: navbar pubblica, senza Admin/menu utente/monitor |
+| `publicAction` | Object | `null` | In publicMode: `{ href, label, fullReload? }`, unico link a destra, anche mobile |
 | `sessionInterval` | Number | `10000` | MyConfig `layout.session_interval_ms` |
 | `debug` | Boolean | `false` | API HOST |
 | `fixedLayout` | Boolean | `true` | MyConfig `layout.fixed` |
@@ -248,8 +250,23 @@ Eventi dichiarati: `before-login`, `login-success`, `login-error`, `before-logou
 
 Layout applicativo Inertia con menu desktop/mobile, header e footer debug. Richiede
 page.props auth.user (o null), app.name/version e route resolver Ziggy. appName
-prevale su app.name; appLogo prevale sull’alias AppLogo. Logo src/alt, slot logo
-alternativo. Nome utente/menu esistono solo con identità; le autorizzazioni sono HOST.
+prevale su app.name; appLogo prevale sull’alias AppLogo. In assenza di logo
+personalizzato, il testo nella barra superiore usa lo stesso titolo applicativo
+(`appName`, poi `app.name`, poi `MyApp`) invece del marchio del pacchetto.
+Logo src/alt e slot logo espliciti restano prioritari. Nome utente/menu esistono
+solo con identità; le autorizzazioni sono HOST.
+
+MyLayout 1.11.0 aggiunge `publicMode` e `publicAction` senza modificare i default
+storici. In modalità pubblica l'identità reale non è alterata: non mostra menu
+utente, voce Admin o timer, non avvia il monitor MySession e non assegna
+prerogative. Il link pubblico usa NavLink (oppure un link nativo quando
+`fullReload` è true), il logo collega alla home anche se non Inertia.
+Con menu pubblico vuoto non appare l'hamburger. Il menu opzionale resta
+configurabile. Nessun controllo di sicurezza backend è affidato alla prop.
+I layout HOST persistenti possono reagire a variazioni dell'identità/sessione.
+Il resolver di rotte esplicito viene passato anche a MyMenu per risolvere i
+menu locali senza sovrascrivere il catalogo globale. Il getter opzionale
+`useMyMenu(menu, () => routeResolver)` conserva il resolver globale se omesso.
 
 Il menu supporta label, route_name o route_href, active_when (stringa/array), visible,
 badge/badgeColor e submenu a un livello. route_href prevale su route_name;

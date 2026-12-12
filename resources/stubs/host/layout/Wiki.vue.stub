@@ -1,0 +1,9 @@
+<!-- MyVueFramework HOST — 0.2.0 — 2026-12-12. Wrapper MyWiki con layout HOST unico. -->
+<script setup>
+import { usePage } from '@inertiajs/vue3'
+import AppLayout from '../../Layout/AppLayout.vue'
+import MyWiki from '@MyVueFramework/Wiki/MyWiki.vue'
+defineOptions({ layout: AppLayout })
+const page = usePage()
+</script>
+<template><MyWiki contract="library-json-v1" :endpoint="page.props.myvueWiki?.endpoint" preferences-key="myvue.wiki.library" /></template>

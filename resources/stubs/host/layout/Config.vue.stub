@@ -1,0 +1,24 @@
+<!-- MyVueFramework HOST — 0.3.0 — 2026-12-12. Wrapper amministrativo, Gate e motore Package. -->
+<script setup>
+import AppLayout from '../../Layout/AppLayout.vue'
+defineOptions({ layout: AppLayout })
+import axios from 'axios'
+import { computed } from 'vue'
+import { Head, Link, usePage } from '@inertiajs/vue3'
+import MyConfig from '@MyVueFramework/Config/MyConfig.vue'
+const page = usePage()
+const route = globalThis.route
+const endpoints = computed(() => page.props.myvueConfig ?? {})
+const hasAdminEndpoint = computed(() => typeof endpoints.value.adminUrl === 'string' && endpoints.value.adminUrl.trim() !== '')
+</script>
+<template>
+    <Head title="Configurazione" />
+    <section class="mx-auto max-w-7xl p-6">
+        <Link :href="route('myvue.host.home')" class="underline">Torna alla pagina iniziale</Link>
+        <MyConfig v-if="hasAdminEndpoint" :endpoints="endpoints" :mail-endpoints="page.props.myvueMail ?? {}" :http-client="axios" />
+        <p v-else role="status" class="mt-4 rounded border border-my-border bg-my-surface p-4 text-my-text">
+            Endpoint amministrativo MyConfig non disponibile. Verificare con myvue:doctor
+            le rotte API e la loro separazione dalla pagina HOST. Nessuna migration viene avviata.
+        </p>
+    </section>
+</template>

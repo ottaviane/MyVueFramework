@@ -153,8 +153,11 @@ Nessun account viene creato da provider, migration o normale install/update.
 La prima creazione richiede il comando interattivo `myvue:setup accounts`, profilo
 NEW e consensi HOST: administration.console_writes/bootstrap_new_allowed,
 groups.console_writes/bootstrap_allowed e users.allow_create. Gli account sono
-LOCAL distinti, name admin/developer nel modello standard email; un modello con
-username richiede campo/adapter HOST esplicito. Email e password vengono richieste,
+LOCAL distinti, con nomi admin/developer. Nel NEW nativo con MyUsers l'installer
+predispone lo username univoco tramite migration autorizzata; il wizard propone
+username admin/developer quando il campo esiste. Nel modello senza username resta
+l'accesso email; per mapping personalizzati serve il relativo adapter HOST.
+Email e password vengono richieste,
 password nascoste e confermate, senza argomenti CLI, log o checkpoint di credenziali.
 
 L'intera creazione e prima assegnazione è transazionale. Collisioni annullano
@@ -210,6 +213,31 @@ La procedura è volutamente a passi in processi Laravel nuovi: prepare → insta
 esistente → schema/autorizzazioni → configure → accounts. Non si riutilizzano flag
 obsoleti rimasti in memoria. Dependencies, migration, backup, hash, checkpoint,
 ripresa e idempotenza restano nel motore install/update esistente.
+
+Con SetupCommand 0.8.0, l'installer NEW unificato coordina `prepare`,
+`configure` e `accounts` in processi PHP distinti, mantenendo i consensi e le
+validazioni delle azioni. Il flag interno `--installer-stage` restituisce 130
+quando viene rifiutato il salvataggio del profilo, delle preferenze o degli
+account, evitando il proseguimento della guida. In questo percorso le preferenze
+già coincidenti non sono riscritte; il bootstrap già effettuato non è ripetuto.
+Il rifiuto della transizione LDAP/HYBRID non annulla gli account LOCAL già creati.
+I comandi diretti e il centro di configurazione restano disponibili come prima.
+
+Con SetupCommand 0.7.0, `php artisan myvue:setup` senza azione e senza opzioni
+operative apre il centro interattivo: MyConfig, account/credenziali, stato gruppi,
+origine e verifica LDAP, controllo SMTP, stato moduli, diagnostica, recupero e
+profilo iniziale. Il menu richiama i servizi e i comandi esistenti. Non introduce
+un secondo motore per scritture, installazione, gruppi o segreti. Le operazioni
+amministrative dirette terminano in modo da poter riaprire un processo fresco;
+le azioni esplicite restano disponibili. In assenza di interattività o con
+`--dry-run` il comportamento predefinito resta prepare.
+
+I nuovi profili salvano `installation_modules` oltre alle preferenze e alla
+modalità richiesta. `prepare` non riscrive mai un profilo esistente: se contiene
+la selezione valida, ripropone il comando di installazione, senza eseguirlo.
+Non ricostruisce arbitrariamente i moduli dei profili storici. `configure` mostra
+valori correnti e preferenze iniziali prima di chiedere il consenso alla loro
+applicazione; per personalizzare una configurazione già installata usare MyConfig.
 SMTP può essere rinviato; verifica/reset email restano non disponibili finché non
 sono configurati e abilitati. LDAP scelto come destinazione consente l’attivazione dopo il bootstrap LOCAL,
 con consenso esplicito; gli account iniziali non devono essere ritirati prima. Le configurazioni dei server rimangono private.
@@ -245,7 +273,11 @@ php artisan vendor:publish --tag=myvue-administration-page
 Se è stato scelto Fortify, usare anche auth_managed nel piano stampato dalla guida.
 Per le scritture CLI strutturali configurare groups.console_actor con un ID
 DEVELOPER esistente: il comando accounts mostra gli ID creati e non attribuisce
-implicitamente un’identità alle operazioni console successive.
+implicitamente un’identità alle operazioni console successive. Per il solo
+configuratore interattivo, in local/development e con entrambi i consensi console,
+`O` consente la dichiarazione esplicita di un DEVELOPER abilitato se l'identità HOST
+non è già impostata. Vale solo per quella chiamata e non costituisce un login.
+Vedere il contratto dell'operatore console in CORE_API.
 
 Per un archivio MyConfig preesistente attivare il nuovo catalogo prima di continuare;
 la CLI MyConfig esistente mostra revisione e richiede conferma per l'attivazione.
@@ -375,7 +407,8 @@ Sezioni HOST continuano ad applicare la propria Gate anche a DEVELOPER.
 
 ### Credenziali e Tester
 
-`myvue:setup accounts` richiede dati, password protette di almeno 12 caratteri,
+`myvue:setup accounts` richiede dati, password nascoste conformi alla policy HOST
+(con eccezione temporanea di sviluppo esplicita, descritta in [Installazione](INSTALLATION.md#default-e-password-degli-account-iniziali)),
 conferma e consenso finale; nessun account è creato automaticamente. I nomi proposti
 sono admin/developer, assegnati esclusivamente ai rispettivi gruppi. I vecchi utenti
 sono conservati. Una collisione annulla la transazione senza riutilizzo implicito.

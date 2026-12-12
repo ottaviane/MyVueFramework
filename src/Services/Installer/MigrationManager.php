@@ -1,8 +1,8 @@
 <?php
 /**
  * File: src/Services/Installer/MigrationManager.php
- * Versione componente: 0.1.0
- * Aggiornamento: 2026-12-03
+ * Versione componente: 0.2.0
+ * Aggiornamento: 2026-12-11
  * Scopo: Analisi DB in sola lettura e argv limitati alle migration originali del framework.
  * Pubblicazione distinta dall’esecuzione; autorizzazione separata obbligatoria. Nessuna migration HOST generica.
  * Destinazione framework: 1.2.0 in sviluppo; collaudo manuale da eseguire.
@@ -15,10 +15,10 @@ class MigrationManager
 {
     public function __construct(private DependencyCatalog $catalog, private SafeFileWriter $files) {}
 
-    public function pending(array $modules, bool $publishing): array
+    public function pending(array $modules, bool $publishing, ?array $migrationMap = null): array
     {
         $paths = [];
-        foreach ($this->catalog->all()['migrations'] as $module => $names) {
+        foreach ($migrationMap ?? $this->catalog->all()['migrations'] as $module => $names) {
             if (!in_array($module, $modules, true)) continue;
             foreach ($names as $name) {
                 $relative = 'database/migrations/'.$name.'.php';
@@ -39,9 +39,9 @@ class MigrationManager
         return array_values(array_diff_key($paths, array_fill_keys($ran, true)));
     }
 
-    public function arguments(array $modules): array
+    public function arguments(array $modules, ?array $migrationMap = null): array
     {
-        $paths = $this->pending($modules, false);
+        $paths = $this->pending($modules, false, $migrationMap);
         if (!$paths) return [];
         $disabledSchema = $this->files->path('storage/app/myvue-framework/installer/no-schema-dump');
         if (file_exists($disabledSchema)) throw new \RuntimeException('Percorso di esclusione schema occupato: esecuzione sospesa.');

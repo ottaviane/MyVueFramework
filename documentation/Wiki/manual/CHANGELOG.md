@@ -6,9 +6,193 @@ Registrare in `Unreleased` ogni modifica significativa fino a una release autori
 
 ## Unreleased
 
+Nessuna modifica successiva alla beta.3 registrata al momento della pubblicazione.
+
+## [1.2.0-beta.3] - 2026-12-12
+
+Consolidamento di otto patch principali e correzione 08.1 MariaDB, realizzati da
+ChatGPT e collaudati dall’utente su FinalTest e Autorimessa_sviluppo. La conferma
+del 12 dicembre supera le riserve di collaudo riportate nelle note progressive
+sottostanti soltanto per questo perimetro, senza certificare i moduli opzionali.
+
+- Centro interattivo myvue:setup e CLI MyConfig riprogettata, operatore DEVELOPER
+  da terminale, autenticazione HYBRID e identificativo username nativo.
+- Installer unificato, ripresa delle installazioni parziali, diagnostica dei
+  servizi esterni e correzioni dell’attivazione incrementale dei moduli.
+- AppLayout/GuestLayout con configurazioni HOST dichiarative e homepage
+  pubblica Inertia Hello.vue.
+- Compatibilità MySQL/MariaDB del lock MyGroups, senza modifiche alle migration.
+- Residui espliciti: LDAP reale, moduli opzionali, adeguamento incrementale delle
+  configurazioni HOST (futura patch 09), uniformazione diagnostica LDAP
+  nell’installer ordinario e redirect predefinito del logout verso Hello.
+- Deployment PDF resta opzionale e soggetto ai limiti infrastrutturali già
+  documentati; nessuna nuova qualificazione FPM/worker attestata da questa release.
+
+### Note progressive delle patch consolidate
+
+- Correzione 08.1: GroupsService **0.5.2**, compatibilità del lock MyGroups
+  con MySQL/MariaDB. L'UPDATE senza variazioni non prova l'assenza della riga
+  di stato; verifica sulla lettura bloccante successiva. Lock anticipato SQLite,
+  CAS, transazioni e autorizzazioni invariati. Sintassi e controllo isolato
+  del metodo; bootstrap reale MariaDB da collaudare. Nessuna migration.
+
+- Patch 08: recupero dell'attivazione incrementale MyGroups con MyAuth Managed
+  già attivo. DependencyCatalog **0.17.1**, ManagedAuthServiceProvider **0.2.2**.
+  Quando selezionati insieme, un nuovo Managed attende Groups; il planner può
+  predisporre Groups dopo Managed nativo solo con evidenza volatile della base
+  Eloquent originale, definizioni runtime intatte, stesso modello e assenza di
+  cache/collisioni. Il bootstrap successivo applica le guardie native; Doctor non
+  presume la protezione futura. Nessun bypass, modifica a flag esistenti o
+  migration automatica. Sintassi e 16 verifiche simulate positive; collaudo
+  Laravel/MariaDB incrementale ancora necessario. Lo username in HOST già
+  configurati resta soggetto al consenso separato documentato.
+
+- Standard layout HOST NEW (patch 07): HostIntegrator **0.8.0**, InstallCommand
+  **0.8.3**, DiagnosticsService **0.15.1**, MyLayout **1.11.0** e useNavigation
+  **0.2.0**. Generazione AppLayout/GuestLayout con configurazioni dichiarative,
+  Hello/Hello pubblica, link Accedi/ritorno, Admin nativo e wrapper senza
+  duplicazioni. MyTheme anche pubblico; build frontend necessaria.
+  Migrazione della sola homepage gestita NEW, preservando personalizzazioni
+  e scenari esistenti; vecchia Blade conservata per compatibilità, non default.
+  Nessuna modifica ai provider, guardie, migration o dipendenze.
+  Collaudo Laravel/browser e build HOST ancora da effettuare.
+- Collaudo utente patch 06 (2026-12-11): rendering della homepage Blade
+  confermato; sostituita nel nuovo standard NEW dalla pagina Inertia.
+
+- Homepage pubblica NEW: HostIntegrator **0.7.0**, InstallCommand **0.8.2**,
+  vista Blade `myvue::welcome` **0.1.0**. Nome HOST, versioni rilevabili,
+  crediti, link GitHub e Accedi, tema automatico chiaro/scuro; nessuna build
+  o dipendenza aggiuntiva. Area `/myvue` ancora protetta. Solo rotta NEW
+  standard o precedente redirect gestito con hash verificato; rotte
+  personalizzate ed EXISTING/LEGACY preservati. Da collaudare nel browser.
+- Collaudo utente patch 05 (2026-12-11): Doctor `--installation-check` su
+  FinalTest restituisce PENDING LDAP ed exit 3; ripresa guida NEW conclusa
+  con avviso, senza nuove migration, dipendenze o account. LDAP reale non
+  collaudato. Nessuna release pubblicata.
+
+- Esito guida NEW HYBRID: InstallCommand **0.8.1**, DoctorCommand **0.2.0**,
+  DiagnosticsService **0.15.0**, AuthReadiness **0.4.0**. Configurazione LDAP
+  mancante classificata PENDING soltanto nel controllo esplicito di installazione
+  (exit 3); Doctor ordinario rimane rigoroso, altri errori sempre bloccanti.
+  Guida e ripresa distinguono moduli configurati da servizio LDAP non pronto.
+  Nessuna modifica runtime a policy, provider, migrazioni o credenziali.
+  Verifiche puntuali in memoria positive; nuovo esito da collaudare.
+- Collaudi utente 2026-12-11 registrati: patch CLI 01/02 (navigazione, valori,
+  salvataggio, operatore e HYBRID/LOCAL), bootstrap 03 (username, homepage,
+  titolo, tema), guida 04 da Laravel vergine (FinalTest, SQLite, 11 moduli,
+  cinque migration, account, preferenze, build e accesso web LOCAL riusciti).
+  Riserva: Doctor finale 1 per LDAP non configurato, affrontato sopra. LDAP
+  effettivo, moduli opzionali, MariaDB e altri scenari non attestati da questo
+  collaudo; nessuna release automatica.
+
+- Guida NEW unificata: InstallCommand **0.8.0**, IntegrationCommand **0.7.1**,
+  SetupCommand **0.8.0**, ProcessRunner **0.2.0**. Un solo comando interattivo
+  coordina il profilo, l'installer esistente, MyConfig, il bootstrap degli account,
+  la build con consenso e Doctor. Processi Artisan TTY isolati, senza buffer
+  di password; rifiuto di un passo obbligatorio distinto dal successo.
+  Ripresa dal profilo e checkpoint esistenti, senza ripetere un piano già
+  configurato, preferenze coincidenti o bootstrap eseguito. Comandi diretti,
+  dry-run, non interattività, EXISTING/LEGACY e update preservati. Nessun nuovo
+  storage o modifica a provider, migration o dipendenze. Da collaudare su HOST.
+
+- Bootstrap NEW: DependencyCatalog **0.17.0**, InstallerService **0.10.0**,
+  MigrationManager **0.2.0**, IntegrationCommand e InstallCommand **0.7.0**,
+  DiagnosticsService **0.14.0**, HostIntegrator **0.6.0** e MyLayout **1.10.2**.
+  Riutilizzo della migration username originale nel piano NEW nativo con MyUsers,
+  consensi separati, catalogo condiviso con anteprima/diagnostica e percorsi
+  autorizzati conservati fino all'esecuzione. Homepage welcome originale di NEW
+  con MyAuth sostituita dal redirect protetto verso /myvue, senza alterare rotte
+  personalizzate o EXISTING/LEGACY. Nome applicativo riusato nel logo testuale.
+  Nessun backfill, migrazione di HOST preesistenti, nuova dipendenza o modifica
+  dei provider/guardie. Da collaudare su Laravel e build frontend.
+
+- Rifinitura CLI: ConfigCommand **0.4.0**, ConfirmsInItalian **0.3.1** e
+  Definitions/Theme.json **0.3.1**. Titoli, ordine logico, valori allineati,
+  unità di misura esplicite, SALVATO/IN ATTESA distinti. `O` permette di
+  scegliere esplicitamente un DEVELOPER esistente per il solo configuratore
+  CLI local/development quando l'HOST non ha già definito l'attore e ha
+  autorizzato entrambe le scritture console. Nessuna assegnazione di gruppi,
+  persistenza dell'identità o login web; l'attore HOST eventualmente impostato
+  non viene sostituito. Le modifiche strutturali sono precontrollate; preview,
+  autorizzazione finale transazionale e CAS rimangono nel motore. I comandi
+  diretti e l'installer mantengono il comportamento preesistente. Da collaudare.
+
+- Configurazione CLI: ConfigCommand **0.3.0**, SetupCommand **0.7.0** e
+  ConfirmsInItalian **0.3.0** riusano MyConfig e i comandi amministrativi esistenti.
+  Menu numerati con 0 indietro/esci, titoli e valori leggibili, selezione diretta
+  di booleani/enum, R ripristino, D rimozione della modifica in attesa, S riepilogo
+  e salvataggio, A per mostrare anche le categorie associate a moduli non attivi.
+  Le descrizioni Auth **0.4.1** rappresentano HYBRID senza modificare il fingerprint
+  dello schema. Setup senza azione apre il centro interattivo; prepare conserva
+  la selezione iniziale dei moduli nei nuovi profili e ripropone il comando
+  successivo senza eseguirlo. I profili storici restano intatti. Non cambia la
+  sicurezza, il motore MyConfig, le azioni esplicite, il consenso delle migration,
+  il bootstrap account o l'installer. Da collaudare su HOST Laravel.
+
+- Ripristino default nei wizard: ConfirmsInItalian **0.2.1** mostra i default
+  e li valida anche con Invio, senza default per i segreti; SetupCommand **0.6.1**
+  propone admin/admin@local.it e developer/developer@local.it. Password bootstrap
+  senza minimo rigido 12: configurazione **0.20.1**, EloquentUserAdministration
+  **0.5.1** e AccountLifecycle **0.4.1** verificano policy Laravel/minimo HOST e
+  deroga temporanea esplicitamente confermata solo nel bootstrap CLI local/development
+  (minimo di sviluppo default 4). Nessun bypass in produzione, policy globali,
+  password nascoste/confermate, hashing e transazioni preservati.
+  Regola permanente di conservazione dei default negli AGENTS.md. Da collaudare.
+
+- Wizard interattivi resilienti: ConfirmsInItalian **0.2.0**, SetupCommand **0.6.0**,
+  EloquentUserAdministration **0.5.0**, ConfigCommand **0.2.2**, IntegrationCommand
+  **0.6.8**, ModeCommand **1.0.2** e Mail/Groups/GroupsEnums/Navigation/RoutesCommand
+  **0.1.2**. Validazione immediata e retry dei campi, password e conferma ripetibili,
+  lookup tempestivo degli account, prevalidazione readonly riusata da MyUsers,
+  recupero dei campi obsoleti dopo rollback del bootstrap e annullamento volontario
+  condiviso. MyConfig valida le modifiche prima di aggiungerle al draft.
+  Transazioni, controlli finali, consensi e protezioni restano invariati.
+  Direttiva permanente negli AGENTS.md; contratto in INSTALLATION.md.
+  Sintassi e verifiche isolate non attestano i flussi HOST/LDAP reali: Da collaudare.
+
+- Conferme Artisan uniformate al meccanismo italiano dell’installer mediante
+  `ConfirmsInItalian` **0.1.0**: [S/n]/[s/N], s/si/sì/n/no e y/yes, normalizzazione
+  di maiuscole/spazi e ripetizione delle risposte non valide. Default, consensi,
+  opzioni e non interattività invariati; grafica dell’installer conservata.
+  InstallCommand **0.6.4**, IntegrationCommand **0.6.7**, SetupCommand **0.5.1**,
+  ModeCommand **1.0.1**, ConfigCommand **0.2.1**, MailCommand, GroupsCommand,
+  GroupsEnumsCommand, NavigationCommand e RoutesCommand **0.1.1**.
+  Convenzione permanente negli AGENTS.md. Collaudo funzionale Da collaudare.
+
+- InstallCommand **0.6.3**: sezione ESECUZIONE DELLE MIGRATION con moduli,
+  descrizioni, conteggio e dipendenze dal piano effettivo; conseguenze SI/NO e
+  promemoria backup. Domanda dedicata al piano simulato con --dry-run. Default NO,
+  interpretazione delle risposte, pubblicazione e autorizzazioni invariati.
+  Presentazione Da collaudare dall’utente.
+
+- InstallCommand **0.6.2**: conferme interattive italiane [S/n] e [s/N], con default
+  originali; risposte s/si/sì/n/no e y/yes normalizzate per maiuscole e spazi.
+  Risposte sconosciute segnalate e domanda ripetuta tramite validazione Symfony.
+  Non interattività, opzioni e autorizzazioni operative invariati; nessun multilingua.
+  Correzione Da collaudare dall’utente.
+
+- InstallCommand **0.6.1**: corretti i nomi dinamici dei moduli con prerequisiti
+  mancanti (valori del piano, non indici); elenco puntato. Separate le operazioni
+  in attesa dei prerequisiti Inertia dagli interventi protetti; conteggi dinamici
+  e messaggio di rivalutazione soltanto con operazioni dei gestori pianificate.
+  Struttura grafica approvata dall’utente; queste due correzioni Da collaudare.
+
 Sviluppi successivi alla pubblicazione di **v1.2.0-beta.2**.
 
-Nessuna modifica ancora registrata.
+- InstallCommand **0.6.0**, IntegrationCommand **0.6.4**: presentazione guidata del
+  solo myvue:install, sezioni nell’ordine requisiti/moduli/dipendenze/database e
+  riepilogo, larghezza ordinaria massima 80 colonne, colori semantici e verbosity
+  -v/-vv/-vvv. Conteggi dagli interventi pianificati, consensi distinti e default
+  conservati; punti di presentazione opt-in senza cambiare myvue:update o LEGACY.
+  Nessuna modifica al motore o agli HOST; interfaccia **Da collaudare** dall’utente.
+
+- IntegrationCommand **0.6.3**: domanda di pubblicazione migration guidata dal
+  piano effettivo, descrizioni dal catalogo, distinzione mancanti/presenti/protette
+  e omissione dei consensi inutili; default NO e consensi di esecuzione invariati.
+- Banner iniziale di simulazione e domanda riferita al piano con --dry-run. Nessun
+  cambiamento al motore, alle migration, alle dipendenze o agli HOST.
+- Principio permanente per le domande significative in AGENTS e UX_GUIDELINES;
+  intervento circoscritto, non riscrittura delle altre interfacce installer.
 
 ## [1.2.0-beta.2] - 2026-12-11
 

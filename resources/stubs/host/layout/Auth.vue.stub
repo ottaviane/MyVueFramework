@@ -1,0 +1,15 @@
+<!-- MyVueFramework HOST — 0.2.0 — 2026-12-12. Unica pagina Fortify: layout secondo la schermata. -->
+<script setup>
+import { computed } from 'vue'
+import MyAuthPage from '@MyVueFramework/Auth/MyAuthPage.vue'
+import GuestLayout from '../../Layout/GuestLayout.vue'
+import AppLayout from '../../Layout/AppLayout.vue'
+const props = defineProps({ authScreen: String, myvueAuth: Object, passwordResetToken: String, email: String })
+// La pagina Fortify è condivisa: le schermate protette mantengono il layout applicativo.
+const layout = computed(() => ['security', 'verify-email', 'confirm-password'].includes(props.authScreen) ? AppLayout : GuestLayout)
+</script>
+<template>
+    <component :is="layout">
+        <MyAuthPage :key="authScreen" :auth-screen="authScreen" :myvue-auth="myvueAuth" :password-reset-token="passwordResetToken" :email="email" />
+    </component>
+</template>

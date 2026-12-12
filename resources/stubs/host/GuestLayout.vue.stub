@@ -1,0 +1,28 @@
+<!-- MyVueFramework HOST — 0.1.0 — 2026-12-12. Layout pubblico, condiviso da Hello e autenticazione. -->
+<script setup>
+import { computed } from 'vue'
+import { usePage } from '@inertiajs/vue3'
+import { useMyInertia } from '@MyVueFramework/Inertia/useMyInertia.js'
+import MyLayout from '@MyVueFramework/Layout/MyLayout.vue'
+import config from './guestLayout.config.js'
+
+const page = usePage()
+const inertia = useMyInertia()
+// Se la homepage HOST è personalizzata e senza nome, non richiede una nuova rotta.
+function routeResolver(name, ...args) {
+    if (name === config.layout.homeRoute && !globalThis.route().has(name)) return config.homeFallback
+    return name === undefined ? globalThis.route() : globalThis.route(name, ...args)
+}
+const action = computed(() => {
+    const choice = page.component === 'Hello/Hello'
+        ? (inertia.user.value ? config.actions.authenticated : config.actions.hello)
+        : (page.props.authScreen === 'login' || page.component === 'MyVue/Login' ? config.actions.login : config.actions.other)
+    if (!choice) return null
+    if (choice.route !== config.layout.homeRoute && !routeResolver().has(choice.route)) return null
+    return { label: choice.label, href: routeResolver(choice.route), fullReload: choice.route === config.layout.homeRoute && !routeResolver().has(choice.route) }
+})
+</script>
+<template>
+    <MyLayout v-bind="config.layout" :menu="config.menu" :sidebar-menu="config.sidebarMenu"
+        :route-resolver="routeResolver" :public-action="action"><slot /></MyLayout>
+</template>

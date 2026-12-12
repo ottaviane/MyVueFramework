@@ -48,7 +48,11 @@ Il path non è memorizzato. Gli indici dedicati hanno nomi derivati dalle tabell
 per non collidere tra installazioni con prefissi differenti.
 
 La tabella tecnica aggiuntiva consente un primo UPDATE di lock anche in SQLite e
-un controllo di revisione condiviso. Scritture strutturali/appartenenze/account e
+un controllo di revisione condiviso. MySQL/MariaDB possono riportare zero righe
+modificate per questo UPDATE senza variazioni: la presenza della riga viene
+verificata dalla successiva lettura sotto lock, non dal conteggio delle righe
+modificate. Il lock anticipato SQLite, il controllo CAS e la transazione restano
+invariati (GroupsService 0.5.2). Scritture strutturali/appartenenze/account e
 deleghe MyConfig si coordinano sulla **stessa connessione SQL di utenti e MyConfig**.
 Nessuna garanzia distribuita fra database diversi. Driver della migration:
 SQLite con colonne generate (>=3.31), MySQL/MariaDB compatibili con Laravel 13,

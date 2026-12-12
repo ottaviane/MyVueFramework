@@ -1,6 +1,6 @@
 <?php
 
-/** File: src/Groups/Console/GroupsEnumsCommand.php — 0.1.0 — 2026-12-06.
+/** File: src/Groups/Console/GroupsEnumsCommand.php — 0.1.2 — 2026-12-11.
  * Anteprima/check/generazione/ripristino enum, solo CLI autorizzata; mai FPM.
  */
 
@@ -15,6 +15,8 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 final class GroupsEnumsCommand extends Command
 {
+    use \MyVueFramework\Console\Concerns\ConfirmsInItalian;
+
     protected $signature = 'myvue:groups-enums {--check : Verifica sincronizzazione senza scrivere} {--write : Genera i sorgenti nativi} {--restore : Ripristina l’ultimo backup se hash coerenti} {--typescript : Genera anche TypeScript} {--actor= : ID DEVELOPER HOST} {--dry-run : Mostra piano e sorgenti senza scritture} {--yes : Conferma scrittura o ripristino}';
 
     protected $description = 'Genera o verifica gli enum UUID MyGroups con anteprima, backup e journal';
@@ -57,7 +59,7 @@ final class GroupsEnumsCommand extends Command
             $this->error($e->getMessage());
 
             return self::FAILURE;
-        } catch (\Throwable) {
+        } catch (\Throwable $wizardError) { if ($this->isWizardCancellation($wizardError)) throw $wizardError;
             $this->error('Operazione enum non completata. Controllare percorsi, journal e backup; sorgenti personalizzati non forzati.');
 
             return self::FAILURE;

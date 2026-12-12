@@ -1,7 +1,7 @@
 <?php
 /**
  * File: src/Services/Installer/HostIntegrator.php
- * Versione componente: 0.5.1 — Aggiornamento: 2026-12-08
+ * Versione componente: 0.8.0 — Aggiornamento: 2026-12-12
  * Scopo: Piano opt-in di un'area HOST Vue/Inertia autonoma per NEW/EXISTING.
  * Nessuna copia di componenti Package, account, model, DB o policy amministrativa imposti.
  * Riusa SafeFileWriter e stub; preserva entry/layout/rotte esistenti. API: INSTALLATION.md.
@@ -28,8 +28,18 @@ class HostIntegrator
             'resources/js/Pages/MyVue/Config.vue' => 'Config.vue.stub',
             self::ROUTES => 'routes.php.stub',
         ];
+    private const LAYOUT_TEMPLATES = [
+        'resources/js/Layout/AppLayout.vue' => 'AppLayout.vue.stub',
+        'resources/js/Layout/appLayout.config.js' => 'appLayout.config.js.stub',
+        'resources/js/Layout/GuestLayout.vue' => 'GuestLayout.vue.stub',
+        'resources/js/Layout/guestLayout.config.js' => 'guestLayout.config.js.stub',
+        'resources/js/Pages/Hello/Hello.vue' => 'Hello.vue.stub',
+    ];
+    private const LAYOUT_WRAPPERS = ['Wiki.vue.stub', 'Administration.vue.stub', 'Auth.vue.stub', 'Home.vue.stub', 'Login.vue.stub', 'Config.vue.stub'];
+    public static function layoutPaths(): array { return array_keys(self::LAYOUT_TEMPLATES); }
+
     /** Destinazioni note prima dei gestori, anche quando il bootstrap è sospeso. */
-    public static function paths(): array { return [...array_keys(self::TEMPLATES), 'routes/web.php', 'config/myvue-framework.php']; }
+    public static function paths(): array { return [...array_keys(self::LAYOUT_TEMPLATES), ...array_keys(self::TEMPLATES), 'routes/web.php', 'config/myvue-framework.php']; }
 
     public function __construct(private SafeFileWriter $files, private FrontendIntegrator $frontend) {}
 
@@ -49,12 +59,16 @@ class HostIntegrator
         return $defaults;
     }
 
-    public function plan(array $selection, array $paths, array $state, array $allowed): array
+    public function plan(array $selection, array $paths, array $state, array $allowed, string $scenario = 'existing'): array
     {
         $ready = in_array('inertia', $allowed, true);
         $manifest = json_decode(file_get_contents($this->files->path('composer.json')), true, 512, JSON_THROW_ON_ERROR);
         if (rtrim($manifest['autoload']['psr-4']['App\\'] ?? '', '/') !== 'app') return [$this->files->blocked('host:bootstrap', 'Namespace App non standard: predisporre manualmente il middleware HOST.')];
         $layout = in_array('layout', $selection, true);
+        // Un HOST già migrato mantiene i propri layout anche durante update ordinari.
+        $standardLayout = $layout && (($scenario === 'new' && in_array('auth', $selection, true))
+            || isset($state['hashes']['resources/js/Layout/AppLayout.vue'], $state['hashes']['resources/js/Layout/GuestLayout.vue']));
+        $templates = $standardLayout ? self::LAYOUT_TEMPLATES + self::TEMPLATES : self::TEMPLATES;
         $busy=in_array('busy',$selection,true)&&in_array('busy',$allowed,true);
         $tokens = [
             '{{BUSY_PROGRESS}}'=>$busy?"{ delay:150, color:'var(--my-primary)', showSpinner:false }":'{}',
@@ -68,9 +82,9 @@ class HostIntegrator
         $prefixOperation = in_array('config', $selection, true) ? $this->configPrefixOperation($state) : null;
         if ($prefixOperation) $operations[] = $prefixOperation;
         $movingConfigApi = $prefixOperation && $prefixOperation['status'] === 'MODIFY';
-        foreach (self::TEMPLATES as $path => $stub) {
+        foreach ($templates as $path => $stub) {
             if($stub==='Wiki.vue.stub'&&!in_array('wiki',$selection,true))continue;
-            $op = $this->files->operation($path, $this->frontend->stub('host/'.$stub, $tokens), 'Area HOST dedicata: solo file assenti o generati non personalizzati.', true, $state);
+            $op = $this->files->operation($path, $this->frontend->stub('host/'.($standardLayout && in_array($stub, self::LAYOUT_WRAPPERS, true) ? 'layout/' : '').$stub, $tokens), 'Area HOST dedicata: solo file assenti o generati non personalizzati.', true, $state);
             if ($op['status'] === 'BLOCKED' && isset($state['hashes'][$path]) && is_file($this->files->path($path))) {
                 $current = file_get_contents($this->files->path($path));
                 $op = ['relative' => $path, 'status' => 'UNCHANGED', 'reason' => 'Personalizzazione HOST conservata; nessun adeguamento automatico del template.', 'content' => $current, 'before' => hash('sha256', $current), 'preserved' => true];
@@ -83,10 +97,17 @@ class HostIntegrator
         }
         $web = $this->files->path('routes/web.php');
         $source = is_file($web) ? file_get_contents($web) : "<?php\n";
-        $webPlan = $this->webRoutes($source);
-        $operations[] = $webPlan['content'] === null
+        $homepage = $scenario === 'new' && in_array('auth', $selection, true)
+            ? $this->newHomepage($source, $web, $state, $standardLayout) : null;
+        $webPlan = $this->webRoutes($homepage ?? $source);
+        if ($homepage !== null && $webPlan['content'] !== null) {
+            $webPlan['reason'] = $standardLayout ? 'NEW: Hello/Hello Inertia con GuestLayout; area /myvue ancora protetta.' : 'NEW: homepage pubblica compatibile Blade; area /myvue ancora protetta.';
+        }
+        $webOperation = $webPlan['content'] === null
             ? $this->files->blocked('routes/web.php', $webPlan['reason'])
             : $this->files->operation('routes/web.php', $webPlan['content'], $webPlan['reason']);
+        if ($homepage !== null && $webPlan['content'] !== null) $webOperation['homepage_welcome'] = $standardLayout ? 'inertia' : 'blade';
+        $operations[] = $webOperation;
         foreach (app('router')->getRoutes() as $route) {
             $uses = $route->getAction('uses');
             $owned = $uses instanceof \Closure && realpath((new \ReflectionFunction($uses))->getFileName()) === realpath($this->files->path(self::ROUTES));
@@ -157,6 +178,64 @@ class HostIntegrator
             if (is_a($class, \Illuminate\Auth\Middleware\Authenticate::class, true)) return true;
         }
         return false;
+    }
+
+    /** Solo la rotta welcome standard del NEW o il redirect del bootstrap precedente,
+     * quest'ultimo soltanto con scenario NEW attestato e hash gestito corrispondente.
+     * Nessuna sostituzione di rotte personalizzate o registrate da altri provider.
+     */
+    private function newHomepage(string $source, string $web, array $state, bool $standardLayout): ?string
+    {
+        $welcome = <<<'PHP'
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+PHP;
+        $normalized = trim(str_replace("\r\n", "\n", $source));
+        $link = "\n\n// MyVueFramework HOST: collegamento additivo alle rotte dedicate.\nrequire_once __DIR__.'/myvue.php';";
+        $linked = $welcome.$link;
+        $old = "Route::get('/', function () {\n    return view('welcome');\n});";
+        $redirect = "Route::get('/', fn () => redirect()->route('myvue.host.home'));";
+        $blade = "Route::get('/', fn () => view('myvue::welcome'));";
+        $previous = str_replace($old, $redirect, $linked);
+        $previousBlade = str_replace($old, $blade, $linked);
+        if ($normalized === $previous || ($standardLayout && $normalized === $previousBlade)) {
+            if (($state['host']['scenario'] ?? null) !== 'new'
+                || ($state['hashes']['routes/web.php'] ?? null) !== hash('sha256', $source)) return null;
+            $old = $normalized === $previous ? $redirect : $blade;
+        } elseif ($normalized !== $welcome && $normalized !== $linked) return null;
+        // La rotta effettiva deve essere la closure di routes/web.php, non quella di un altro provider.
+        $root = null;
+        foreach (app('router')->getRoutes() as $route) {
+            if ($route->uri() !== '/' || !in_array('GET', $route->methods(), true)) continue;
+            if ($root !== null) return null;
+            $root = $route;
+        }
+        $uses = $root?->getAction('uses');
+        if (!$uses instanceof \Closure || realpath((new \ReflectionFunction($uses))->getFileName()) !== realpath($web)) return null;
+        $new = $blade;
+        if ($standardLayout) {
+            // Non acquisire un nome HOST esistente. Tutti i dati pubblici sono valutati a richiesta,
+            // mai durante il piano pre/post Composer. Nessun accesso a segreti o processi esterni.
+            if (app('router')->getRoutes()->getByName('myvue.host.hello')) return null;
+            $new = <<<'PHP'
+Route::get('/', fn () => \Inertia\Inertia::render('Hello/Hello', [
+    'frameworkWelcome' => [
+        'laravel' => app()->version(),
+        'framework' => \Composer\InstalledVersions::isInstalled('myvue/framework')
+            ? \Composer\InstalledVersions::getPrettyVersion('myvue/framework') : null,
+        'target' => app(\MyVueFramework\Services\Installer\DependencyCatalog::class)->all()['target'] ?? null,
+    ],
+]))->middleware(\App\Http\Middleware\MyVueHandleInertiaRequests::class)->name('myvue.host.hello');
+PHP;
+        }
+        if (str_contains($source, "\r\n")) $old = str_replace("\n", "\r\n", $old);
+        $updated = str_replace($old, $new, $source, $count);
+        return $count === 1 ? $updated : null;
     }
 
     /** Piano lessicale: non include/esegue PHP HOST. Return ammessi soltanto dentro funzioni/closure. */

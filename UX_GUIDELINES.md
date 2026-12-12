@@ -200,3 +200,17 @@ La cascata CSS e il Preflight HOST restano distinti dal motore di tema. Colori d
 contenuti PDF/immagini non sono automaticamente difetti della cornice. Nessun nuovo
 tema o editor visuale completo; le palette quasi simili richiedono valutazione
 comparativa preventiva. Contratti e limiti: THEME_API.md.
+
+
+## Decisioni guidate nelle interfacce console
+
+Una domanda significativa deve spiegare cosa propone e perché, moduli interessati,
+effetti di SÌ/NO, conseguenze, rinvio possibile e raccomandazione motivata per lo
+scenario. Default esplicito; dati dal piano effettivo, senza liste duplicate o
+domande per attività già soddisfatte. Separare proposta, consenso ed esecuzione.
+In una simulazione le risposte definiscono soltanto il piano: indicare chiaramente
+assenza di modifiche a file, dipendenze e database. Titoli, sezioni e colori devono
+aiutare a decidere senza rendere prolissa ogni domanda.
+
+L’adozione iniziale riguarda la pubblicazione delle migration, senza riscrivere
+altre domande o cambiare il motore: [installazione](INSTALLATION.md).

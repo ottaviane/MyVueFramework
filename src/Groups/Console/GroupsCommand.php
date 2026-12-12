@@ -1,6 +1,6 @@
 <?php
 
-/** File: src/Groups/Console/GroupsCommand.php — 0.1.0 — 2026-12-06.
+/** File: src/Groups/Console/GroupsCommand.php — 0.1.2 — 2026-12-11.
  * CLI esplicita: status, bootstrap, grant/revoke, export/import. Nessuna migration/creazione utenti.
  */
 
@@ -14,6 +14,8 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 final class GroupsCommand extends Command
 {
+    use \MyVueFramework\Console\Concerns\ConfirmsInItalian;
+
     protected $signature = 'myvue:groups {action=status : status, bootstrap, grant, revoke, export, import} {--actor= : ID HOST del DEVELOPER/ADMIN che autorizza} {--user= : ID utente destinatario} {--admin-user= : ID ADMIN per la prima assegnazione} {--group= : UUID gruppo} {--revision= : Revisione attesa} {--file= : File JSON relativo HOST per import} {--dry-run : Anteprima senza scritture} {--acknowledge-enum-change : Conferma conseguenze della modifica enum} {--yes : Conferma esplicita}';
 
     protected $description = 'Gestisce MyGroups senza creare utenti o assegnare privilegi implicitamente';
@@ -85,7 +87,7 @@ final class GroupsCommand extends Command
             $this->error($e->getMessage());
 
             return self::FAILURE;
-        } catch (\Throwable) {
+        } catch (\Throwable $wizardError) { if ($this->isWizardCancellation($wizardError)) throw $wizardError;
             $this->error('Operazione non completata: verificare schema, adapter e contenuto del file. Nessuna conversione HOST automatica.');
 
             return self::FAILURE;

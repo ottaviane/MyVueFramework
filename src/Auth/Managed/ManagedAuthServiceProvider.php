@@ -1,5 +1,5 @@
 <?php
-/** File: src/Auth/Managed/ManagedAuthServiceProvider.php — 0.2.1 — 2026-12-06.
+/** File: src/Auth/Managed/ManagedAuthServiceProvider.php — 0.2.2 — 2026-12-12.
  * Fortify opzionale, ownership HOST esplicita, rotte/cache native e action sostituibili.
  * Nessun callback/binding/rotta Fortify modificato quando il flusso gestito è spento.
  * MyConfig è letto solo nelle richieste, non durante register/boot/route cache.
@@ -11,6 +11,17 @@ use Laravel\Fortify\Fortify;
 
 final class ManagedAuthServiceProvider extends ServiceProvider
 {
+    /** Evidenza volatile della base Eloquent prima dei decoratori Managed.
+     * Consente al planner di predisporre MyGroups in un nuovo processo, non di
+     * dichiarare protetto il provider corrente o autorizzare scritture account.
+     */
+    private ?array $groupBootstrapBase = null;
+
+    public function groupBootstrapBase(): ?array
+    {
+        return $this->groupBootstrapBase;
+    }
+
     public function register(): void
     {
         if (!class_exists(Fortify::class)) throw new \LogicException('MyAuth gestito richiede Laravel Fortify opzionale. Installarlo con consenso HOST prima di attivare auth.managed.enabled.');
@@ -25,6 +36,15 @@ final class ManagedAuthServiceProvider extends ServiceProvider
         $guard = config('myvue-framework.auth.guard') ?: config('auth.defaults.guard');
         config(['fortify.redirects.logout' => config('myvue-framework.auth.logout_redirect', '/')]);
         $baseProvider = config('auth.guards.'.$guard.'.provider');
+        $providers = config('auth.providers', []);
+        $definition = is_string($baseProvider) && is_array($providers) ? ($providers[$baseProvider] ?? null) : null;
+        if (!config('myvue-framework.groups.enabled', false) && !$this->app->configurationIsCached()
+            && is_string($guard) && $guard !== '' && is_string($baseProvider) && $baseProvider !== ''
+            && is_array($definition) && ($definition['driver'] ?? null) === 'eloquent'
+            && is_string($definition['model'] ?? null) && $definition['model'] !== ''
+            && !array_intersect(['myvue-managed', 'myvue-local', 'myvue-groups-base'], array_keys($providers))) {
+            $this->groupBootstrapBase = ['guard' => $guard, 'provider' => $baseProvider, 'definition' => $definition];
+        }
         $broker = config('fortify.passwords') ?: config('auth.defaults.passwords');
         $passwords = config('auth.passwords.'.$broker, []);
         config(['fortify.guard' => $guard, 'fortify.username' => config('myvue-framework.auth.username_column', 'email'),

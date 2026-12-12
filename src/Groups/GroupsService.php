@@ -1,6 +1,6 @@
 <?php
 
-/** File: src/Groups/GroupsService.php — Versione componente: 0.5.1 — 2026-12-07.
+/** File: src/Groups/GroupsService.php — Versione componente: 0.5.2 — 2026-12-12.
  * Motore unico: appartenenze esplicite, struttura, privilegi, CAS e transazioni.
  * Nessuna ereditarietà dei gruppi; DEVELOPER ha sempre prerogative ADMIN; deleghe ADMIN da catalogo/MyConfig.
  * Cache solo per richiesta; scritture ricaricano identità e appartenenze sotto lock.
@@ -204,10 +204,13 @@ return true;
     /** Primo statement di scrittura: serializza anche SQLite, senza dipendere da FOR UPDATE. */
     private function lockState(?int $expected): object
     {
-        if ($this->store->state()->where('id', 1)->update(['revision' => $this->store->db()->raw('revision')]) !== 1) {
+        // MySQL/MariaDB possono contare le righe cambiate anziché quelle trovate:
+        // un UPDATE senza variazioni può restituire zero pur acquisendo il lock.
+        $this->store->state()->where('id', 1)->update(['revision' => $this->store->db()->raw('revision')]);
+        $state = $this->store->state()->where('id', 1)->lockForUpdate()->first();
+        if ($state === null) {
             throw new GroupsException('stato-non-inizializzato', 503);
         }
-        $state = $this->store->state()->where('id', 1)->lockForUpdate()->first();
         if ($expected !== null && (int) $state->revision !== $expected) {
             throw new GroupsException('revisione-modificata-rileggere', 409);
         }

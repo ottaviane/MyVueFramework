@@ -1,0 +1,84 @@
+<!-- MyVueFramework HOST — 0.1.0 — 2026-12-12. Benvenuto pubblico Inertia, layout HOST e MyTheme. -->
+<script setup>
+import { computed, version as vueVersion } from 'vue'
+import { Head } from '@inertiajs/vue3'
+import { useMyInertia } from '@MyVueFramework/Inertia/useMyInertia.js'
+import GuestLayout from '../../Layout/GuestLayout.vue'
+defineOptions({ layout: GuestLayout })
+const props = defineProps({ frameworkWelcome: { type: Object, required: true } })
+const inertia = useMyInertia()
+const applicationName = computed(() => inertia.app.value?.name ?? 'Laravel')
+const metadata = computed(() => props.frameworkWelcome)
+const development = computed(() => typeof metadata.value.framework === 'string' && (metadata.value.framework.startsWith('dev-') || metadata.value.framework.endsWith('-dev')))
+</script>
+<template>
+    <Head :title="`Benvenuto · ${applicationName}`" />
+    <div class="hello">
+        <section class="hero" aria-labelledby="welcome-title">
+            <div class="emblem" aria-hidden="true">
+                <svg width="43" height="43" viewBox="0 0 48 48" fill="none"><path d="M5 36V12l10 14 9-14v24M25 12l9 24 9-24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="eyebrow">Benvenuto</p>
+            <h1 id="welcome-title">{{ applicationName }}</h1>
+            <p class="subtitle">Un'applicazione Laravel potenziata da MyVueFramework.<br>Una base solida, modulare e pronta per le tue idee.</p>
+        </section>
+        <section class="stack" aria-label="Tecnologie dell'applicazione">
+            <article class="card">
+                <div class="card-head">
+                    <span class="mark mark-laravel" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m4 8 7-4 7 4v15l-7 4-7-4zM4 8l7 4 7-4M11 12v15M18 15l7-4 4 2.5v9L18 29l-7-4M18 15l7 4 4-2.5M25 19v6"/></svg></span>
+                    <div><span class="label">Backend</span><h2>Laravel</h2></div>
+                </div>
+                <span class="version">{{ metadata.laravel }}</span>
+                <p>Il motore nativo dell'applicazione.</p>
+            </article>
+            <article class="card">
+                <div class="card-head">
+                    <span class="mark mark-vue" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M1 4h7l8 14 8-14h7L16 30z" fill="currentColor"/><path d="M8 4h5l3 5 3-5h5l-8 14z" fill="var(--my-text)"/></svg></span>
+                    <div><span class="label">Frontend</span><h2>Vue.js</h2></div>
+                </div>
+                <span class="version">{{ vueVersion }}</span>
+                <p>Interfacce moderne e reattive.</p>
+            </article>
+            <article class="card">
+                <div class="card-head">
+                    <span class="mark mark-myvue" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 48 48" fill="none"><path d="M5 36V12l10 14 9-14v24M25 12l9 24 9-24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <div><span class="label">Infrastruttura</span><h2>MyVueFramework</h2></div>
+                </div>
+                <span v-if="metadata.framework" class="version">{{ metadata.framework }}{{ development ? ' · sviluppo' : '' }}</span>
+                <p v-if="development && metadata.target">Obiettivo {{ metadata.target }}</p>
+                <p>Componenti e servizi integrati per Laravel e Vue.</p>
+            </article>
+        </section>
+        <p class="manifesto">Non sostituire Laravel. Potenziarlo.</p>
+        <footer>
+            <p>MyVueFramework by <a href="mailto:ottaviane@gmail.com">ottaviane@gmail.com</a> · Licenza MIT</p>
+            <nav aria-label="Riferimenti al framework">
+                <a href="https://github.com/ottaviane/MyVueFramework">GitHub ↗</a>
+                <a href="https://github.com/ottaviane/MyVueFramework#readme">Documentazione ↗</a>
+            </nav>
+        </footer>
+    </div>
+</template>
+<style scoped>
+
+.hello { max-width: 1080px; margin: auto; padding: clamp(2rem, 5vw, 4rem) 1.5rem 1.5rem; color: var(--my-text); }
+.hero { text-align: center; max-width: 760px; margin: 0 auto 2.5rem; }
+.emblem { display: inline-grid; place-items: center; width: 76px; height: 76px; border-radius: 22px; background: var(--my-primary); color: var(--my-on-primary); margin-bottom: 1.5rem; }
+.eyebrow { font-size: .73rem; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; color: var(--my-muted); margin: 0 0 .75rem; }
+h1 { font-size: clamp(2.15rem, 5.7vw, 4.25rem); letter-spacing: -.055em; line-height: 1.08; margin: 0; overflow-wrap: anywhere; font-weight: 700; }
+.subtitle { font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--my-muted); margin: 1.3rem auto 0; max-width: 40rem; }
+.stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.card { min-width: 0; display: flex; flex-direction: column; gap: .7rem; padding: 1.5rem; border: 1px solid var(--my-border); border-radius: 1rem; background: var(--my-surface); }
+.card-head { display: flex; align-items: center; gap: .8rem; }
+.mark { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; border: 1px solid var(--my-border); border-radius: .7rem; color: var(--my-primary); }
+.mark-laravel { color: var(--my-danger); } .mark-vue { color: var(--my-success); }
+h2 { margin: 0; font-size: 1.08rem; line-height: 1.25; overflow-wrap: anywhere; font-weight: 650; }
+.label { font-size: .74rem; text-transform: uppercase; letter-spacing: .09em; color: var(--my-muted); }
+.version { align-self: flex-start; font-size: .84rem; font-weight: 650; background: var(--my-surface-alt); color: var(--my-text); padding: .22rem .65rem; border-radius: .4rem; overflow-wrap: anywhere; }
+.card p { font-size: .91rem; margin: 0; color: var(--my-muted); }
+.manifesto { text-align: center; margin: 2rem 0 0; color: var(--my-muted); font-size: .92rem; font-weight: 600; }
+footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--my-border); color: var(--my-muted); font-size: .84rem; }
+footer p { margin: 0; } footer nav { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+footer a { color: var(--my-link); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 760px) { .hello { padding-inline: 1rem; } .stack { grid-template-columns: 1fr; gap: .75rem; } .card { padding: 1.1rem; } footer { align-items: flex-start; flex-direction: column; } }
+</style>

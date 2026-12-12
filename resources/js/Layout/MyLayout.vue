@@ -1,7 +1,7 @@
 <!--
 File: resources/js/Layout/MyLayout.vue
-Versione componente: 1.10.1
-Aggiornamento: 2026-12-07
+Versione componente: 1.11.0
+Aggiornamento: 2026-12-12
 MyConfig: default generali reattivi; props esplicite e API originali preservati.
 Provenienza: Legacy/3/MyFramework/1.1.4/Layout/MyLayout.vue
 Versione storica di riferimento: 1.2.0
@@ -126,6 +126,10 @@ const rawProps = defineProps({
         default: true,
     },
 
+    // Modalità pubblica HOST: solo navigazione pubblica, anche con una sessione attiva.
+    publicMode: { type: Boolean, default: false },
+    publicAction: { type: Object, default: null }, // { href, label, fullReload? } oppure null
+
     // Controllo presentazionale: non attribuisce mai autorizzazioni.
     showAdmin: { type: Boolean, default: true },
 
@@ -216,20 +220,16 @@ const busyArea=ref(null), busyFocus=ref(null)
 const operations=useMyBusy(null,null,{blockingScope:'application',areaRef:busyArea,focusRef:busyFocus})
 
 const warningBelow = computed(() => MyConfig.resolve('session.warning_below_seconds', { fallback: 300 }))
-bindMySessionConfig(() => props.manageSession ? { interval: props.sessionInterval, warningBelow: warningBelow.value } : {})
+bindMySessionConfig(() => props.manageSession && !props.publicMode ? { interval: props.sessionInterval, warningBelow: warningBelow.value } : {})
 const mySession = useMySession({ observeOnly: true, autoStart: false })
 let ownsSession = false
 function startManagedSession() {
-    if (!props.manageSession || !isAuthenticated.value) return
+    if (props.publicMode || !props.manageSession || !isAuthenticated.value || ownsSession) return
     MySession.configure({ interval: props.sessionInterval, warningBelow: warningBelow.value,
         routeName: props.sessionRoute, routeResolver: route })
     MySession.start()
     ownsSession = true
 }
-watch(() => props.manageSession, enabled => {
-    if (enabled) startManagedSession()
-    else if (ownsSession) { mySession.stop(); ownsSession = false }
-})
 
 const myDataApp = useMyDataApp()
 
@@ -260,19 +260,25 @@ const isAuthenticated = computed(() => {
     return !!user.value
 })
 
+watch(() => [props.manageSession, props.publicMode, isAuthenticated.value], ([enabled, publicMode, authenticated]) => {
+    if (enabled && !publicMode && authenticated) startManagedSession()
+    else if (ownsSession) { mySession.stop(); ownsSession = false }
+})
+
 const remainingSeconds = computed(() => {
     return mySession.expiresIn.value
 })
 
 const groups = useMyGroups()
-const mainMenu = useMyMenu(() => props.menu)
-const sideMenu = useMyMenu(() => props.sidebarMenu)
-const accountMenu = useMyMenu(() => props.userMenu)
+const mainMenu = useMyMenu(() => props.menu, () => props.routeResolver)
+const sideMenu = useMyMenu(() => props.sidebarMenu, () => props.routeResolver)
+const accountMenu = useMyMenu(() => props.userMenu, () => props.routeResolver)
 const adminHref = computed(() => adminDestination(inertia.administration.value, groups))
-const showNativeAdmin = computed(() => props.showAdmin && adminHref.value && !containsAdminDestination([
+const showNativeAdmin = computed(() => !props.publicMode && isAuthenticated.value && props.showAdmin && adminHref.value && !containsAdminDestination([
     ...(props.menu === null ? visibleMenuItems.value : mainMenu.items.value),
     ...sideMenu.items.value, ...accountMenu.items.value,
 ], adminHref.value, route))
+const hasMobileNavigation = computed(() => !props.publicMode || (props.menu === null ? visibleMenuItems.value.length > 0 : mainMenu.items.value.length > 0))
 const adminActive = computed(() => adminHref.value && page.url.split('?')[0].replace(/\/$/,'') === adminHref.value.replace(/\/$/,''))
 
 const visibleMenuItems = computed(() => {
@@ -491,7 +497,8 @@ onUnmounted(() => {
                         <div class="flex">
                             <!-- LOGO -->
                             <div class="flex shrink-0 items-center">
-                                <Link
+                                <component
+                                    :is="props.publicMode ? 'a' : Link"
                                     :href="route(homeRoute)"
                                     class="flex items-center"
                                 >
@@ -506,11 +513,12 @@ onUnmounted(() => {
 
                                         <ApplicationLogo
                                             v-else
+                                            :alt="appTitle"
                                             class="block h-9 w-auto fill-current text-my-text"
                                         />
 
                                     </slot>
-                                </Link>
+                                </component>
                             </div>
 
                             <!-- MyMenu opt-in; configurazioni storiche vociDiMenu conservate. -->
@@ -570,7 +578,7 @@ onUnmounted(() => {
 
                         <!-- DESKTOP USER MENU -->
                         <div
-                            v-if="isAuthenticated"
+                            v-if="isAuthenticated && !props.publicMode"
                             class="hidden gap-4 sm:ms-6 sm:flex sm:items-center"
                         >
                             <MySessionIndicator
@@ -630,7 +638,17 @@ onUnmounted(() => {
                             </div>
                         </div>
 
-                        <!-- LOGIN -->
+                        <!-- Azione pubblica unica, visibile anche su schermi piccoli. -->
+                        <div v-else-if="props.publicMode" class="ms-auto flex items-center">
+                            <a v-if="props.publicAction?.href && props.publicAction.fullReload"
+                                :href="props.publicAction.href" class="px-2 py-3 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-my-focus">
+                                {{ props.publicAction.label }}
+                            </a>
+                            <NavLink v-else-if="props.publicAction?.href" :href="props.publicAction.href">
+                                {{ props.publicAction.label }}
+                            </NavLink>
+                        </div>
+                        <!-- LOGIN storico -->
                         <div
                             v-else
                             class="hidden sm:ms-6 sm:flex sm:items-center"
@@ -644,7 +662,7 @@ onUnmounted(() => {
                         </div>
 
                         <!-- MOBILE HAMBURGER -->
-                        <div class="-me-2 flex items-center sm:hidden">
+                        <div v-if="hasMobileNavigation" class="-me-2 flex items-center sm:hidden">
                             <button
                                 type="button"
                                 :aria-expanded="showingNavigationDropdown"
@@ -681,7 +699,7 @@ onUnmounted(() => {
 
                 <!-- MOBILE MENU -->
                 <div
-                    v-show="showingNavigationDropdown"
+                    v-show="hasMobileNavigation && showingNavigationDropdown"
                     class="bg-my-surface text-my-text sm:hidden"
                 >
                     <ResponsiveNavLink v-if="showNativeAdmin" :href="adminHref" :active="!!adminActive" @click="showingNavigationDropdown = false">Admin</ResponsiveNavLink>
@@ -717,7 +735,7 @@ onUnmounted(() => {
                     </div>
 
                     <div
-                        v-if="isAuthenticated"
+                        v-if="isAuthenticated && !props.publicMode"
                         class="border-t border-my-border pb-1 pt-4"
                     >
                         <div class="px-4">

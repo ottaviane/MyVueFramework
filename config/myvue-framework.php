@@ -1,8 +1,8 @@
 <?php
 /**
  * File: config/myvue-framework.php
- * Versione componente: 0.20.0
- * Aggiornamento: 2026-12-07
+ * Versione componente: 0.20.1
+ * Aggiornamento: 2026-12-11
  * Ambito: CORE configurazione; destinazione framework 1.2.0 in sviluppo.
  * Provenienza: Integrazione nuova del codice storico nel pacchetto
  * Scopo: Attivazione indipendente dei servizi core e dei moduli opzionali; nessun segreto o server predefinito.
@@ -37,6 +37,8 @@ return [
         'enabled'=>false, 'page'=>'MyVue/Administration', 'prefix'=>'myvue', 'return_url'=>'/',
         'accounts_table'=>'myvue_account_lifecycle', 'console_writes'=>false,
         'bootstrap_new_allowed'=>false, 'recovery_allowed'=>false, 'proof_minutes'=>30,
+        // Solo account iniziali: null conserva Password::defaults(); la deroga richiede conferma CLI in local/development.
+        'bootstrap_passwords' => ['min_length' => null, 'development_min_length' => 4],
         'host_auth_mode'=>'UNKNOWN', 'identity_fingerprint'=>null,
         'middleware'=>['web','auth','throttle:60,1'],
     ],

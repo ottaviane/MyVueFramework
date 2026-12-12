@@ -1,0 +1,20 @@
+/* MyVueFramework HOST — 0.1.0 — 2026-12-12. Navigazione pubblica dichiarativa. */
+export default {
+    "layout": {
+        "homeRoute": "myvue.host.hello",
+        "loginRoute": "login",
+        "publicMode": true,
+        "manageSession": false,
+        "showSessionTimeout": false,
+        "showAdmin": false
+    },
+    "homeFallback": "/",
+    "menu": [],
+    "sidebarMenu": null,
+    "actions": {
+        "hello": { "route": "login", "label": "Accedi" },
+        "login": { "route": "myvue.host.hello", "label": "Torna alla Home" },
+        "other": { "route": "login", "label": "Accedi" },
+        "authenticated": { "route": "myvue.host.home", "label": "Area riservata" }
+    }
+}

@@ -1,9 +1,10 @@
 <?php
 /**
  * File: src/Services/Installer/DiagnosticsService.php
- * Versione componente: 0.13.1
- * Aggiornamento: 2026-12-08
+ * Versione componente: 0.15.1
+ * Aggiornamento: 2026-12-12
  * Scopo: Diagnostica non distruttiva di ambiente, dipendenze, frontend, moduli, rotte e migration.
+ * PENDING soltanto nel controllo installazione HYBRID, senza alterare la diagnostica ordinaria.
  * Query migration esclusivamente SELECT/metadata; nessuna migrazione, creazione DB, rete LDAP o esecuzione HTTP.
  * Destinazione framework: 1.2.0 in sviluppo; collaudo manuale da eseguire.
  */
@@ -18,7 +19,7 @@ class DiagnosticsService
 {
     public function __construct(private DependencyCatalog $catalog, private EnvironmentInspector $environment, private FrontendIntegrator $frontend, private IntegrationState $states, private DependencyManager $dependencies) {}
 
-    public function inspect(?bool $frontend = null, array $modules = [], ?array $paths = null): array
+    public function inspect(?bool $frontend = null, array $modules = [], ?array $paths = null, bool $installationCheck = false): array
     {
         $data = $this->catalog->all(); $rows = [];
         $add = function ($status, $item, $detail) use (&$rows): void { $rows[] = compact('status', 'item', 'detail'); };
@@ -65,7 +66,10 @@ class DiagnosticsService
         }
         if (config('myvue-framework.auth.enabled') && config('myvue-framework.auth.managed.enabled')) {
             $auth = app(\MyVueFramework\Auth\Managed\AuthReadiness::class)->inspect();
-            $add($auth['ready'] ? 'OK' : 'ERROR', 'MyAuth gestito', ($auth['mode'] ?? 'modalità non verificata').'; '.implode('; ', $auth['issues']).' Diagnosi statica: accesso, LDAP e 2FA da collaudare.');
+            $pending = $installationCheck && ($auth['installationPending'] ?? false);
+            $add($auth['ready'] ? 'OK' : ($pending ? 'PENDING' : 'ERROR'), 'MyAuth gestito',
+                ($auth['mode'] ?? 'modalità non verificata').'; '.implode('; ', $auth['issues']).
+                ($pending ? ' LDAP non pronto: completare la configurazione privata HOST. Percorso LOCAL da collaudare.' : ' Diagnosi statica: accesso, LDAP e 2FA da collaudare.'));
             foreach($auth['warnings']??[] as $warning)$add('WARNING','MyAuth funzionalità opzionali',$warning);
         }
         if (config('myvue-framework.mail.enabled')) {
@@ -89,6 +93,14 @@ class DiagnosticsService
                 $add(is_file(base_path($path)) ? 'OK' : 'ERROR', 'Bootstrap HOST '.$path, 'File dedicato; presenza non equivale a collaudo funzionale.');
             }
             $add(app('router')->has('myvue.host.home') ? 'OK' : 'ERROR', 'Area HOST /myvue', 'Collegamento delle rotte dedicate.');
+            // Solo il nuovo standard attestato: non richiedere layout a HOST preesistenti.
+            if (app('router')->has('myvue.host.hello') || array_intersect(HostIntegrator::layoutPaths(), array_keys($state['hashes'] ?? []))) {
+                foreach (HostIntegrator::layoutPaths() as $path) {
+                    $add(is_file(base_path($path)) ? 'OK' : 'ERROR', 'Layout HOST '.$path, 'File dedicato; nessun controllo di rendering o personalizzazioni.');
+                }
+                $hello = app('router')->getRoutes()->getByName('myvue.host.hello');
+                if ($hello) $add($hello->uri() === '/' && in_array('GET', $hello->methods(), true) && !HostIntegrator::protectedRoute($hello) ? 'OK' : 'WARNING', 'Hello HOST /', 'Verifica statica di rotta e auth; middleware/policy personalizzati restano da collaudare.');
+            }
         }
         foreach (['myvue.host.home', 'myvue.host.config'] as $name) {
             $route = app('router')->getRoutes()->getByName($name);
@@ -236,7 +248,7 @@ class DiagnosticsService
             $disk = config('myvue-framework.documentazione.disk');
             $add(config('filesystems.disks.'.$disk) ? 'OK' : 'ERROR', 'Disco documenti', 'Presenza configurazione; accesso e preview locale non eseguiti.');
         }
-        $this->migrations($modules, $add);
+        $this->migrations($modules, $add, $state['host']['scenario'] ?? 'existing');
         foreach (['config', 'storage/app/myvue-framework/installer', 'bootstrap/cache'] as $path) $add($this->environment->writable($path) ? 'OK' : 'WARNING', 'Permessi '.$path, 'Scrivibilità del file/directory o del primo genitore esistente.');
         if (in_array('documentazione', $modules, true) || in_array('files', $modules, true)) $add($this->environment->writable('storage/app') ? 'OK' : 'WARNING', 'Permessi storage/app', 'Per dischi remoti permessi e raggiungibilità non determinabili staticamente.');
         return $rows;
@@ -272,9 +284,9 @@ class DiagnosticsService
         }
     }
 
-    private function migrations(array $modules, callable $add): void
+    private function migrations(array $modules, callable $add, string $scenario): void
     {
-        foreach ($this->catalog->all()['migrations'] as $module => $names) {
+        foreach ($this->catalog->migrationsFor($scenario) as $module => $names) {
             if (!in_array($module, $modules, true)) { $add('NOT APPLICABLE', 'Migration '.$module, 'Modulo disattivato.'); continue; }
             foreach ($names as $name) $add(is_file(database_path('migrations/'.$name.'.php')) ? 'OK' : 'WARNING', 'File migration '.$name, 'Presenza nell’host; mai pubblicato/eseguito da doctor.');
             try {

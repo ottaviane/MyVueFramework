@@ -551,5 +551,20 @@
   "INSTALLATION.md#pubblicazione-per-il-maintainer": "f0063f1c-4200-585e-ac1e-983a70b27e58",
   "RELEASE_NOTES.md#principali-novità-rispetto-alla-beta1": "9dcf2380-38b7-5cfa-9510-ceffee5d1c44",
   "RELEASE_NOTES.md#aggiornamento": "4b083cee-0eac-534a-aa52-c774604086ee",
-  "RELEASE_NOTES.md#maturità-e-limiti": "1d019454-cbb4-5f98-9766-4476d31792ee"
+  "RELEASE_NOTES.md#maturità-e-limiti": "1d019454-cbb4-5f98-9766-4476d31792ee",
+  "INSTALLATION.md#pubblicazione-migration-domanda-guidata--integrationcommand-063": "2760ac56-9403-5454-a2aa-70abbc9f3c67",
+  "UX_GUIDELINES.md#decisioni-guidate-nelle-interfacce-console": "4c27985e-3c69-5d08-add3-5eac4ff94ed7",
+  "INSTALLATION.md#presentazione-guidata-myvueinstall--installcommand-060": "7ef1c566-683e-5738-87da-6b23238e8437",
+  "INSTALLATION.md#conferme-interattive-dei-comandi-artisan": "d193c24e-902c-5904-a21d-4132ca5d1e7a",
+  "INSTALLATION.md#campi-validati-e-annullamento-dei-wizard": "4dc95f27-ed68-5be8-bb19-383cd2cfc8fd",
+  "INSTALLATION.md#default-e-password-degli-account-iniziali": "742e15de-5428-5447-a791-4d113c36d75a",
+  "INSTALLATION.md#guida-new-unificata--installcommand-080": "49e83485-834f-5c81-a8c4-7b2744559566",
+  "CHANGELOG.md#120-beta3---2026-12-12": "69e3ad06-0e15-57cf-9087-ce1bedeb666f",
+  "CHANGELOG.md#note-progressive-delle-patch-consolidate": "ea5ed8ba-f5f6-580e-a6c4-926e3a1cfd7b",
+  "README.md#cosa-include-la-beta3": "7ef19150-8f00-55b8-aa78-5ca818218726",
+  "RELEASE_NOTES.md#novità-rispetto-alla-beta2": "790b49c4-1c72-58a9-9129-0f09d9dfb16d",
+  "RELEASE_NOTES.md#collaudi-confermati-e-relativo-perimetro": "5942bea3-ba2f-57b6-9bc0-b804ee07bef7",
+  "RELEASE_NOTES.md#limitazioni-residue": "5e38d520-34e6-5bba-9dee-410ce381d1e3",
+  "RELEASE_NOTES.md#installazione-e-aggiornamento": "b9ca20fd-9fa9-5619-b3a2-8899bb72ed2c",
+  "SECURITY.md#perimetro-beta3": "ca996f79-fbe7-51b6-adc6-4b8a61baa987"
 }

@@ -1,11 +1,12 @@
 <?php
 /**
  * File: src/Services/Installer/InstallerService.php
- * Versione componente: 0.9.0
- * Aggiornamento: 2026-12-08
+ * Versione componente: 0.10.0
+ * Aggiornamento: 2026-12-11
  * Scopo: Costruzione del piano install/update: merge dei manifest, flag moduli, frontend e migration solo predisposte.
  * Area HOST dedicata opt-in e chiusura transitiva dopo i prerequisiti; API in INSTALLATION.md.
  * Pianifica senza scritture; attiva soltanto moduli con prerequisiti verificati. Esecuzione demandata al comando e ai servizi dedicati.
+ * Consenso lifecycle: sola modifica letterale della configurazione generata con hash corrispondente; ownership Fortify verificata dal catalogo.
  * LEGACY: analisi e preparazione frontend riusabile dal lotto B; API LEGACY_INSTALLER_API.md.
  * Destinazione framework: 1.2.0 in sviluppo; collaudo manuale da eseguire.
  */
@@ -35,16 +36,19 @@ class InstallerService
         return compact('operations', 'messages', 'manual');
     }
 
-    /** Rivalutazione post-migration in un Laravel nuovo, senza scritture nel figlio.
-     * Restituisce piano flag, blocchi, requisiti e istruzioni correnti; mai configurazioni HOST.
+    /** Rivalutazione in un Laravel nuovo, senza scritture nel figlio.
+     * Default post-migration: soli flag. Con operazioni approvate: piano post-dipendenze.
+     * Il figlio non trasmette contenuti HOST: i file riusano i contenuti approvati dal padre,
+     * salvo i flag booleani generati dal pianificatore, come nel protocollo post-migration.
      * Il processo padre mantiene lock, consenso, backup, CAS e checkpoint. API: INSTALLATION.md.
      */
-    public function freshActivation(array $selection, bool $frontend, bool $publishing, bool $updating, array $paths, array $host): array
+    public function freshActivation(array $selection, bool $frontend, bool $publishing, bool $updating, array $paths, array $host, ?array $approvedOperations = null): array
     {
+        $phase = $approvedOperations === null ? 'post-migration' : 'post-dependencies';
         $autoload = dirname((new \ReflectionClass(\Composer\Autoload\ClassLoader::class))->getFileName(), 2).'/autoload.php';
         if (!is_file($autoload)) throw new \RuntimeException('Autoload HOST non disponibile per la rivalutazione.');
         $process = new \Symfony\Component\Process\Process([PHP_BINARY, __DIR__.'/activation-worker.php', $autoload, app()->bootstrapPath('app.php')], base_path());
-        $process->setInput(json_encode(compact('selection', 'frontend', 'publishing', 'updating', 'paths', 'host'), JSON_THROW_ON_ERROR));
+        $process->setInput(json_encode(compact('selection', 'frontend', 'publishing', 'updating', 'paths', 'host', 'phase'), JSON_THROW_ON_ERROR));
         $process->setTimeout(120);
         try {
             $process->run();
@@ -52,16 +56,82 @@ class InstallerService
             $result = json_decode($process->getOutput(), true, 64, JSON_THROW_ON_ERROR);
             if (!is_array($result) || ($result['selected'] ?? null) !== $selection
                 || ($result['operation']['relative'] ?? null) !== 'config/myvue-modules.php'
-                || !in_array($result['operation']['status'] ?? null, ['CREATE', 'MODIFY', 'UNCHANGED'], true)
-                || !is_string($result['operation']['content'] ?? null)
+                || !in_array($result['operation']['status'] ?? null, $approvedOperations === null ? ['CREATE', 'MODIFY', 'UNCHANGED'] : ['CREATE', 'MODIFY', 'UNCHANGED', 'BLOCKED'], true)
+                || ($approvedOperations === null && !is_string($result['operation']['content'] ?? null))
                 || !is_array($result['requirements'] ?? null) || !is_array($result['blocked'] ?? null)
                 || !is_array($result['modules'] ?? null) || !is_array($result['manual'] ?? null)
+                || array_filter($result['blocked'], fn ($name) => !is_string($name))
+                || array_filter($result['modules'], fn ($name) => !is_string($name))
+                || array_diff($result['blocked'], $selection) || array_diff($result['modules'], $selection)
                 || array_filter($result['manual'], fn ($instruction) => !is_string($instruction))) throw new \RuntimeException();
-            return $result;
         } catch (\Throwable) {
             // Non inoltrare stdout/stderr HOST, eccezioni o configurazioni nei log/checkpoint.
-            throw new \RuntimeException('Rivalutazione post-migration non disponibile: checkpoint conservati, ripetere il piano in un nuovo processo.');
+            throw new \RuntimeException('Rivalutazione '.($approvedOperations === null ? 'post-migration' : 'post-dipendenze').' non disponibile: checkpoint conservati, ripetere il piano in un nuovo processo.');
         } finally { $process->clearOutput(); $process->clearErrorOutput(); }
+        if ($approvedOperations !== null) {
+            $freshPlan = $result['plan'] ?? null;
+            if (!is_array($freshPlan) || ($freshPlan['selected'] ?? null) !== $selection
+                || ($freshPlan['mode'] ?? null) !== ($updating ? 'update' : 'install')
+                || ($freshPlan['blocked'] ?? null) !== $result['blocked']
+                || ($freshPlan['modules'] ?? null) !== $result['modules']
+                || ($freshPlan['manual'] ?? null) !== $result['manual']
+                || !is_array($freshPlan['operations'] ?? null) || !is_array($freshPlan['messages'] ?? null)
+                || array_filter($freshPlan['messages'], fn ($message) => !is_string($message))) {
+                throw new \RuntimeException('Piano post-dipendenze non verificabile: applicazione del piano sospesa.');
+            }
+            $result['plan'] = $this->approvedDependencyPlan($freshPlan, $approvedOperations, $selection);
+        }
+        return $result;
+    }
+
+    /** Ricostruisce solo interventi compresi nel consenso iniziale, senza nuovi contenuti HOST dal figlio. */
+    private function approvedDependencyPlan(array $plan, array $approvedOperations, array $selection): array
+    {
+        $approved = [];
+        foreach ($approvedOperations as $operation) $approved[$operation['relative']][] = $operation;
+        foreach ($plan['operations'] as &$operation) {
+            if (!is_array($operation)) throw new \RuntimeException('Operazione post-dipendenze non verificabile: ripetere il piano.');
+            $relative = $operation['relative'] ?? null; $status = $operation['status'] ?? null;
+            if (!is_string($relative) || !is_string($operation['reason'] ?? null)
+                || !in_array($status, ['CREATE', 'MODIFY', 'UNCHANGED', 'BLOCKED'], true)) {
+                throw new \RuntimeException('Operazione post-dipendenze non verificabile: ripetere il piano.');
+            }
+            if (str_starts_with($relative, 'modulo:') && $status === 'BLOCKED'
+                && in_array(substr($relative, 7), $selection, true)) {
+                // Nuove osservazioni bloccanti sui moduli scelti non autorizzano scritture.
+                continue;
+            }
+            if (!isset($approved[$relative])) throw new \RuntimeException('Il piano rivalutato introduce file non autorizzati: ripetere --dry-run prima di confermare.');
+            if ($status === 'BLOCKED') { unset($operation['content'], $operation['content_hash']); continue; }
+            if (!array_key_exists('before', $operation) || ($operation['before'] !== null && (!is_string($operation['before']) || !preg_match('/\A[a-f0-9]{64}\z/D', $operation['before'])))) {
+                throw new \RuntimeException('Hash del piano rivalutato non verificabile: applicazione del piano sospesa.');
+            }
+            $matched = false;
+            foreach ($approved[$relative] as $initial) {
+                if (!array_key_exists('before', $initial) || ($relative !== 'package.json' && $operation['before'] !== $initial['before'])) continue;
+                if ($status === 'UNCHANGED') {
+                    unset($operation['content']);
+                    if (isset($initial['content']) && ($operation['content_hash'] ?? null) === hash('sha256', $initial['content'])) $operation['content'] = $initial['content'];
+                    $matched = true; break;
+                }
+                if ($relative === 'config/myvue-modules.php') {
+                    // L'attivazione dei moduli scelti, prima sospesa, è già parte del consenso.
+                    if ($initial['status'] === 'BLOCKED' || !is_string($operation['content'] ?? null)
+                        || ($operation['content_hash'] ?? null) !== hash('sha256', $operation['content'])) continue;
+                } else {
+                    $deferred = $initial['status'] === 'BLOCKED' && ($initial['reason'] ?? '') === 'In attesa dei prerequisiti inertia: area HOST non ancora collegata; file previsto nel piano.';
+                    if ((!in_array($initial['status'], ['CREATE', 'MODIFY'], true) && !$deferred)
+                        || !is_string($initial['content'] ?? null)
+                        || ($operation['content_hash'] ?? null) !== hash('sha256', $initial['content'])) continue;
+                    $operation['content'] = $initial['content'];
+                }
+                $matched = true; break;
+            }
+            if (!$matched) throw new \RuntimeException('Il piano rivalutato cambia contenuti, hash o interventi autorizzati: ripetere --dry-run.');
+            unset($operation['content_hash']);
+        }
+        unset($operation);
+        return $plan;
     }
 
     /** Piano completo senza scritture, installazioni, migration, bootstrap di processi frontend. */
@@ -70,11 +140,18 @@ class InstallerService
         $selected = $this->catalog->expand(array_unique(array_merge($selection, $this->environment->json(EnvironmentInspector::STATE)['modules'] ?? [], $this->catalog->active()))); $data = $this->catalog->all();
         $state = $this->environment->json(EnvironmentInspector::STATE);
         $operations = []; $messages = []; $manual = []; $allowed = [];
+        $scenario = $host['scenario'] ?? 'existing';
+        $migrationMap = $this->catalog->migrationsFor($scenario);
         $bootstrap = $frontend && ($host['bootstrap'] ?? false);
         if ($bootstrap) $this->host ??= new HostIntegrator($this->files, $this->frontend);
         $operation = function ($path, $content, $reason, $managed = false) use (&$operations, $state) {
             $operations[] = $this->files->operation($path, $content, $reason, $managed, $state);
         };
+        $lifecycle = $this->managedLifecycleOperation($selected, $state);
+        if ($lifecycle !== null) $operations[] = $lifecycle;
+        $authContext = ['selection'=>$selected, 'state'=>$state, 'scenario'=>$scenario,
+            'projected_isolated'=>$lifecycle !== null && $lifecycle['status'] === 'MODIFY'];
+        if ($lifecycle !== null && $lifecycle['status'] === 'BLOCKED') $authContext['lifecycle_issue'] = $lifecycle['reason'];
         $blockedModules = [];
         $requirements = $this->dependencies->inspect($selected, $frontend);
         foreach ($selected as $name) {
@@ -94,14 +171,15 @@ class InstallerService
                     if (in_array($name, $requirement['modules'], true) && $requirement['status'] !== 'INSTALLED') $problems[] = $requirement['manager'].' '.$requirement['name'];
                 }
             }
-            $runtimeProblems = $this->catalog->prerequisites($name);
+            $runtimeProblems = $this->catalog->prerequisites($name, $authContext);
             $problems = array_merge($problems, $runtimeProblems);
             if ($module['config'] && !config('myvue-framework.'.$module['config'], false)) {
                 foreach ($this->catalog->routes($name) as $expected) {
-                    if ($expected['name'] && app('router')->has($expected['name'])) $problems[] = 'Nome rotta HOST esistente: '.$expected['name'];
+                    $named = $expected['name'] ? app('router')->getRoutes()->getByName($expected['name']) : null;
+                    if ($named && !($name === 'auth' && $this->catalog->canAcquireFortifyRoute($named, $authContext))) $problems[] = 'Nome rotta HOST esistente: '.$expected['name'];
                     foreach (app('router')->getRoutes() as $existing) {
                         if (in_array($expected['method'], $existing->methods(), true) && trim($existing->uri(), '/') === trim($expected['uri'], '/')) {
-                            $problems[] = 'Endpoint HOST esistente: '.$expected['method'].' '.$expected['uri'];
+                            if (!($name === 'auth' && $this->catalog->canAcquireFortifyRoute($existing, $authContext))) $problems[] = 'Endpoint HOST esistente: '.$expected['method'].' '.$expected['uri'];
                         }
                     }
                 }
@@ -131,11 +209,18 @@ class InstallerService
         }
         $configPath = 'config/myvue-framework.php';
         if (!is_file($this->files->path($configPath))) {
-            $content = "<?php\n/** Configurazione HOST generata — 0.2.0 — 2026-12-06. */\nreturn ".var_export($this->configuration->defaults(),true).";\n";
-            if ($bootstrap) $content = "<?php\n/** Configurazione HOST generata — 0.1.1 — 2026-12-05; policy amministrative negate per default. */\nreturn ".var_export($this->host->defaults($this->configuration->defaults(), $host['scenario'] ?? 'existing'), true).";\n";
+            $defaults = $this->configuration->defaults();
+            if ($bootstrap) $defaults = $this->host->defaults($defaults, $scenario);
+            if (in_array('users', $selected, true) && in_array('2026_12_07_000005_add_myvue_username_to_users', $migrationMap['users'] ?? [], true)) {
+                // Vale per il nuovo HOST nativo; pubblicazione ed esecuzione restano autorizzate separatamente.
+                $defaults['users']['username_migration'] = true;
+            }
+            $content = "<?php\n/** Configurazione HOST generata — 0.2.1 — 2026-12-11. */\nreturn ".var_export($defaults, true).";\n";
             $operation($configPath, $content, 'Pubblicazione iniziale configurazione; nessuna policy amministrativa permissiva.');
         } else {
-            $messages[] = 'Configurazione PHP HOST preservata; default mancanti in memoria. Il piano può proporre la sola correzione del vecchio prefisso API generato, esclusivamente con hash corrispondente.';
+            $messages[] = $lifecycle !== null && $lifecycle['status'] === 'MODIFY'
+                ? 'Adeguamento del solo consenso auth.managed.request_isolated nella configurazione gestita, con hash e backup; altre impostazioni preservate. Attivazione subordinata alla scrittura riuscita.'
+                : 'Configurazione PHP HOST preservata; default mancanti in memoria. Il piano può proporre la sola correzione del vecchio prefisso API generato, esclusivamente con hash corrispondente.';
             $host = app()->bound('myvue-framework.host-config') ? app('myvue-framework.host-config') : config('myvue-framework', []);
             $missing = $this->configuration->missing(is_array($host) ? $host : []);
             if ($missing) {
@@ -167,7 +252,7 @@ class InstallerService
         }
         if ($bootstrap) {
             $frontendBlocked = array_filter($operations, fn ($op) => $op['status'] === 'BLOCKED' && !str_starts_with($op['relative'], 'modulo:'));
-            $hostOperations = $frontendBlocked ? [$this->files->blocked('host:bootstrap', 'Frontend sospeso: area HOST non collegata.')] : $this->host->plan($selected, $paths, $state, $allowed);
+            $hostOperations = $frontendBlocked ? [$this->files->blocked('host:bootstrap', 'Frontend sospeso: area HOST non collegata.')] : $this->host->plan($selected, $paths, $state, $allowed, $scenario);
             $operations = array_merge($operations, $hostOperations);
             if (array_filter($hostOperations, fn ($op) => $op['status'] === 'BLOCKED')) {
                 $beforeHostBlocks = $blockedModules;
@@ -187,7 +272,7 @@ class InstallerService
             $manual[] = 'Area HOST dedicata: /myvue. Configurazioni preesistenti preservate: verificare login_page=MyVue/Login e middleware App\\Http\\Middleware\\MyVueHandleInertiaRequests sul GET login se si desidera il wrapper generato.';
             $manual[] = 'Utenti e Gate amministrativi restano HOST: nessun account/password creato. MyConfig console_writes e policy.request_isolated restano false finché autorizzati/verificati dall’HOST.';
         }
-        foreach ($data['migrations'] as $module => $names) {
+        foreach ($migrationMap as $module => $names) {
             if (!in_array($module, $selected, true)) continue;
             if (!$migrations) {
                 $manual[] = 'Predisporre le migration del modulo '.$module.' con --migrations; esecuzione solo con consenso distinto.';
@@ -217,6 +302,90 @@ class InstallerService
         $operations = array_values(array_filter($operations, fn ($op) => $op['relative'] !== 'config/myvue-modules.php'));
         $operations = array_merge($operations, $flagOperations);
         return ['operations' => $operations, 'messages' => $messages, 'manual' => array_values(array_unique($manual)), 'modules' => $allowed, 'selected' => $selected, 'blocked' => array_keys($blockedModules), 'mode' => $update ? 'update' : 'install'];
+    }
+
+    /** Allinea soltanto il consenso esplicito, mai una configurazione HOST personalizzata. */
+    private function managedLifecycleOperation(array $selected, array $state): ?array
+    {
+        if (!in_array('auth_managed', $selected, true)
+            || config('myvue-administration.framework.auth.managed.request_isolated') !== true
+            || config('myvue-framework.auth.managed.request_isolated') === true) return null;
+        $relative = 'config/myvue-framework.php';
+        try {
+            $path = $this->files->path($relative);
+            if (!is_file($path)) return null; // La pubblicazione iniziale usa già il profilo.
+            $source = file_get_contents($path);
+            $hash = $state['hashes'][$relative] ?? null;
+            if (!is_string($hash) || !hash_equals($hash, hash('sha256', $source))
+                || !str_contains($source, '/** Configurazione HOST generata')) {
+                return $this->files->blocked($relative, 'Consenso lifecycle nel profilo amministrativo, ma configurazione principale non gestita o personalizzata (hash non corrispondente): attivazione MyAuth gestito sospesa.');
+            }
+            $span = $this->requestIsolationSpan($source);
+            if ($span === null) return $this->files->blocked($relative, 'Consenso lifecycle non applicabile in sicurezza: auth.managed.request_isolated non è un unico valore letterale false nella configurazione gestita. Attivazione MyAuth gestito sospesa.');
+            $content = substr_replace($source, 'true', $span[0], $span[1]);
+            return $this->files->operation($relative, $content, 'Allineamento del solo consenso auth.managed.request_isolated dal profilo amministrativo; hash e backup obbligatori.', true, $state);
+        } catch (\Throwable) {
+            return $this->files->blocked($relative, 'Configurazione lifecycle non verificabile: attivazione MyAuth gestito sospesa; verificare file gestito, hash e consenso del profilo amministrativo.');
+        }
+    }
+
+    /** Token PHP, senza esecuzione: rifiuta espressioni, chiavi duplicate e array non letterali. */
+    private function requestIsolationSpan(string $source): ?array
+    {
+        $tokens = []; $offset = 0;
+        foreach (token_get_all($source, TOKEN_PARSE) as $token) {
+            $id = is_array($token) ? $token[0] : null;
+            $text = is_array($token) ? $token[1] : $token;
+            if (!in_array($id, [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true)) $tokens[] = [$id, $text, $offset];
+            $offset += strlen($text);
+        }
+        $returns = array_keys(array_filter($tokens, fn ($t) => $t[0] === T_RETURN));
+        if (count($returns) !== 1) return null;
+        $i = $returns[0] + 1; $keys = ['auth', 'managed', 'request_isolated'];
+        $read = function (int $depth) use (&$read, &$i, $tokens, $keys): ?array {
+            $open = $tokens[$i][1] ?? '';
+            if (($tokens[$i][0] ?? null) === T_ARRAY) {
+                $i++; if (($tokens[$i][1] ?? '') !== '(') return null;
+                $close = ')';
+            } elseif ($open === '[') $close = ']';
+            else return null;
+            $i++; $matches = 0; $found = null;
+            while (isset($tokens[$i]) && $tokens[$i][1] !== $close) {
+                $key = $tokens[$i]; $matchesKey = $key[0] === T_CONSTANT_ENCAPSED_STRING
+                    && in_array($key[1], ["'".$keys[$depth]."'", '"'.$keys[$depth].'"'], true);
+                if ($matchesKey) {
+                    $matches++; $i++;
+                    if (($tokens[$i][0] ?? null) !== T_DOUBLE_ARROW) return null;
+                    $i++;
+                    if ($depth < 2) $found = $read($depth + 1);
+                    else {
+                        $value = $tokens[$i] ?? null;
+                        if ($value === null || $value[0] !== T_STRING || strtolower($value[1]) !== 'false') return null;
+                        $found = [$value[2], strlen($value[1])]; $i++;
+                    }
+                    if ($found === null || !in_array($tokens[$i][1] ?? '', [',', $close], true)) return null;
+                } else {
+                    // Salta integralmente i valori estranei, comprese le strutture annidate.
+                    $stack = [];
+                    while (isset($tokens[$i])) {
+                        $t = $tokens[$i]; $text = $t[1];
+                        if (!$stack && in_array($text, [',', $close], true)) break;
+                        if ($t[0] === null && isset(['('=>')', '['=>']', '{'=>'}'][$text])) $stack[] = ['('=>')', '['=>']', '{'=>'}'][$text];
+                        elseif ($t[0] === null && in_array($text, [')',']','}'], true)) {
+                            if (array_pop($stack) !== $text) return null;
+                        }
+                        $i++;
+                    }
+                }
+                if (($tokens[$i][1] ?? '') === ',') $i++;
+                elseif (($tokens[$i][1] ?? '') !== $close) return null;
+            }
+            if (($tokens[$i][1] ?? '') !== $close) return null;
+            $i++;
+            return $matches === 1 ? $found : null;
+        };
+        $span = $read(0);
+        return ($tokens[$i][1] ?? '') === ';' && $i === count($tokens) - 1 ? $span : null;
     }
 
     private function planFrontend(array $selected, array $paths, array $state, array &$operations, array &$messages, array &$manual, bool $bootstrap = false): void

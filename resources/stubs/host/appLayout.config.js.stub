@@ -1,0 +1,18 @@
+/* MyVueFramework HOST — 0.1.0 — 2026-12-12. Oggetto dichiarativo; API MyLayout/MyMenu.
+ * Nome, tema, timer e showAdmin ereditati da MyInertia/MyConfig; non replicarli qui. */
+export default {
+    "layout": {
+        "homeRoute": "myvue.host.home",
+        "profileRoute": "myvue.host.home",
+        "loginRoute": "login",
+        "logoutRoute": "logout",
+        "sessionRoute": "api.user-activity.show",
+        "manageSession": true
+    },
+    "menu": [
+        { "id": "home", "type": "ROUTE", "title": "Home", "route": "myvue.host.home", "active": { "components": ["MyVue/Home"] }, "visibility": { "mode": "AUTH" } },
+        { "id": "wiki", "type": "ROUTE", "title": "Biblioteca", "route": "myvue.wiki.page", "optional": true, "active": { "components": ["MyVue/Wiki"] }, "visibility": { "mode": "AUTH" } }
+    ],
+    "sidebarMenu": null,
+    "userMenu": null
+}

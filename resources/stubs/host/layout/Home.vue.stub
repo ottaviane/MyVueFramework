@@ -1,0 +1,21 @@
+<!-- MyVueFramework HOST — 0.5.0 — 2026-12-12. Wrapper dell’area iniziale; componenti originali Package. -->
+<script setup>
+import { computed } from 'vue'
+import { Head, usePage } from '@inertiajs/vue3'
+import MyCard from '@MyVueFramework/UI/MyCard.vue'
+import AppLayout from '../../Layout/AppLayout.vue'
+defineOptions({ layout: AppLayout })
+const page = usePage()
+const host = computed(() => page.props.myvueHost ?? {})
+</script>
+<template>
+    <Head title="MyVueFramework" />
+    <section class="mx-auto max-w-4xl p-6">
+        <MyCard>
+            <h1 class="text-2xl font-semibold">MyVueFramework è pronto</h1>
+            <p class="mt-3">Questa è un’area HOST dedicata. Personalizza questa pagina utilizzando i componenti originali del pacchetto.</p>
+            <p v-if="host.wikiUrl" class="mt-3"><a :href="host.wikiUrl" class="text-my-link underline">Apri la biblioteca MyWiki</a></p>
+            <p class="mt-3 text-my-muted">Gli utenti, le autorizzazioni e le policy rimangono responsabilità dell’applicazione.</p>
+        </MyCard>
+    </section>
+</template>

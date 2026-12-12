@@ -1,8 +1,8 @@
 <?php
 /**
  * File: src/Console/Commands/ModeCommand.php
- * Versione componente: 1.0.0
- * Aggiornamento: 2026-12-08
+ * Versione componente: 1.0.2
+ * Aggiornamento: 2026-12-11
  * Scopo: UX comune del protocollo in due passi; piano, consenso e ripresa.
  * Nessun cambio vendor nel processo Artisan. API CLI in DEVELOPMENT_MODE.md.
  * Target 1.2.0; Da collaudare.
@@ -15,6 +15,8 @@ use Throwable;
 
 abstract class ModeCommand extends Command
 {
+    use \MyVueFramework\Console\Concerns\ConfirmsInItalian;
+
     protected string $mode;
     protected const OPTIONS = ' {--path= : Checkout Git esterno esistente o nuova destinazione} {--repository= : Remoto Git HTTPS/SSH autorizzato} {--branch=main : Ramo per una nuova copia, mai cambia checkout esistenti} {--release-version= : Tag RELEASE esatto} {--commit= : Commit SNAPSHOT completo} {--composer= : Eseguibile Composer 2.9.x} {--ttl=3600 : Validità consenso in secondi, massimo 86400} {--status : Sola lettura della modalità effettiva} {--dry-run : Mostra piano senza scrivere} {--yes : Approva il piano senza domanda interattiva} {--resume= : Mostra runner di una transizione, ID oppure latest}';
 
@@ -54,7 +56,7 @@ abstract class ModeCommand extends Command
             if ($this->option('dry-run')) { $this->info('Piano in sola lettura. Nessun artefatto creato.'); return self::SUCCESS; }
             if (!$this->option('yes') && (!$this->input->isInteractive() || !$this->confirm('Preparare e autorizzare questo cambio modalità?', false))) { $this->warn('Nessuna transizione preparata.'); return self::FAILURE; }
             $this->runner($manager->prepare($p)); return self::SUCCESS;
-        } catch (Throwable $e) { $this->error($e->getMessage()); return self::FAILURE; }
+        } catch (Throwable $e) { if ($this->isWizardCancellation($e)) throw $e; $this->error($e->getMessage()); return self::FAILURE; }
     }
 
     private function runner(string $path, string $arg = ''): void

@@ -1,4 +1,4 @@
-/* File: resources/js/Navigation/useNavigation.js — 0.1.1 — 2026-12-07.
+/* File: resources/js/Navigation/useNavigation.js — 0.2.0 — 2026-12-12.
  * Proiezioni computed dei cataloghi HOST e contesto Inertia/MyGroups/MyConfig esistenti. */
 import { computed, toValue } from 'vue'
 import { useMyInertia } from '../Inertia/useMyInertia.js'
@@ -12,8 +12,8 @@ export function useMyPages() {
   const currentId = computed(() => inertia.page.value.id ?? null)
   return { context, currentId, current: computed(() => navigation.pages[currentId.value] ?? null), pages: computed(() => Object.fromEntries(Object.entries(navigation.pages).filter(([, p]) => visible(p.visibility, context.value)))), defaultLayout: config.value('pages.default_layout') }
 }
-export function useMyMenu(menu) {
+export function useMyMenu(menu, routeResolver = null) {
   const pages = useMyPages()
-  const items = computed(() => resolveMenu(toValue(menu), pages.context.value))
+  const items = computed(() => resolveMenu(toValue(menu), pages.context.value, navigation.pages, toValue(routeResolver) ?? navigation.routeResolver))
   return { ...pages, items, breadcrumbs: (preferred = []) => breadcrumbs(items.value, pages.currentId.value, preferred, pages.context.value.parameters) }
 }

@@ -1,0 +1,8 @@
+<!-- MyVueFramework HOST — 0.2.0 — 2026-12-12. Wrapper condiviso MyAdmin/MyDeveloper; autorizzazioni e catalogo backend. -->
+<script setup>
+import AppLayout from '../../Layout/AppLayout.vue'
+defineOptions({ layout: AppLayout })
+import MyAdministration from '@MyVueFramework/Administration/MyAdministration.vue'
+defineProps({ myvueAdministration: { type: Object, required: true } })
+</script>
+<template><MyAdministration :context="myvueAdministration" :with-layout="false" /></template>

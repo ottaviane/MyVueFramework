@@ -1,6 +1,6 @@
 <?php
 
-/** File: src/Administration/AccountLifecycle.php — Versione componente: 0.3.3 — 2026-12-07.
+/** File: src/Administration/AccountLifecycle.php — Versione componente: 0.4.1 — 2026-12-11.
  * Infrastruttura amministrativa opt-in; contratti, sicurezza e limiti in ADMINISTRATION_API.md.
  */
 
@@ -146,10 +146,10 @@ return $this->metadataCache[$id];
             return;
         }
         $mode ??= $this->mode();
-        if ($mode === 'LDAP' && config('myvue-framework.auth.enabled')) {
-            abort_unless(config('myvue-framework.auth.managed.enabled'), 422, 'La modalità LDAP richiede MyAuth gestito opt-in e il resolver HOST.');
+        if (in_array($mode, ['LDAP', 'hybrid'], true) && config('myvue-framework.auth.enabled')) {
+            abort_unless(config('myvue-framework.auth.managed.enabled'), 422, 'La modalità '.$mode.' richiede MyAuth gestito opt-in e il resolver HOST.');
         }$inherit = true;
-        abort_unless(in_array($mode, ['LOCAL', 'LDAP'], true), 503, 'Dichiarare la modalità di autenticazione HOST e il relativo adapter.');
+        abort_unless(in_array($mode, ['LOCAL', 'LDAP', 'hybrid'], true), 503, 'Dichiarare la modalità di autenticazione HOST e il relativo adapter.');
         $localAdmins??=config('myvue-framework.auth.enabled')?app(AuthPolicy::class)->localAdministratorsEnabled():true;
         $counts = ['admin' => 0, 'developer' => 0];
         $links = $this->groups->store->memberships()->join(config('myvue-framework.groups.tables.groups', 'myvue_groups').' as g', 'g.id', '=', 'group_id')->whereIn('g.uuid', [SystemGroups::ADMIN->value, SystemGroups::DEVELOPER->value])->get(['user_id', 'g.uuid']);
@@ -160,7 +160,7 @@ return $this->metadataCache[$id];
             }$user = $this->groups->users->find($id, $lockUsers);
             if(!$user)continue;
             $origin=config('myvue-framework.auth.enabled')?app(\MyVueFramework\Auth\Managed\IdentityOrigins::class)->origin($user,$mode==='LOCAL'):$this->users->mode($user);
-            $allowed=$origin===$mode||($mode==='LDAP'&&$origin==='LOCAL'&&$localAdmins);
+            $allowed=$mode==='hybrid' ? in_array($origin,['LOCAL','LDAP'],true) : ($origin===$mode||($mode==='LDAP'&&$origin==='LOCAL'&&$localAdmins));
             // Questa lista contiene solo appartenenze ADMIN/DEVELOPER: nessun ordinario LOCAL è ammesso.
             if(!$allowed||!$this->users->authenticatable($user,$origin)||!app(\MyVueFramework\Auth\LoginIdentifiers::class)->usable($user,$identifierMode))continue;
             $meta = $this->metadata($id);
@@ -257,8 +257,17 @@ return $this->metadataCache[$id];
             $state = $this->groups->store->state()->where('id', 1)->lockForUpdate()->first();
             abort_unless($state && $state->revision === $revision && ! $state->bootstrapped, 409, 'Prima assegnazione già eseguita o revisione cambiata: nessun account modificato.');
             abort_if($this->table()->where('is_bootstrap', true)->exists(), 409, 'Account iniziali già registrati.');
-            $a = $this->users->create($admin['fields'], $admin['password']);
-            $d = $this->users->create($developer['fields'], $developer['password']);
+            // La deroga è esplicita per ciascun account, solo console development, mai una policy globale.
+            foreach ([$admin,$developer] as $account) {
+                $temporary = ($account['temporary_password'] ?? false) === true;
+                if ($this->users instanceof \MyVueFramework\Users\EloquentUserAdministration) {
+                    \Illuminate\Support\Facades\Validator::make(['password'=>$account['password']], ['password'=>$this->users->bootstrapPasswordRules($temporary)])->validate();
+                } elseif ($temporary) throw new \LogicException('L’adapter HOST personalizzato non supporta la deroga bootstrap temporanea.');
+            }
+            $a = ($admin['temporary_password'] ?? false) === true
+                ? $this->users->create($admin['fields'], $admin['password'], true) : $this->users->create($admin['fields'], $admin['password']);
+            $d = ($developer['temporary_password'] ?? false) === true
+                ? $this->users->create($developer['fields'], $developer['password'], true) : $this->users->create($developer['fields'], $developer['password']);
             foreach ([[$a, 'admin'], [$d, 'developer']] as [$user,$kind]) {
                 $id = (string) $user->getAuthIdentifier();
                 app(\MyVueFramework\Auth\Managed\IdentityOrigins::class)->claim($user,'LOCAL');

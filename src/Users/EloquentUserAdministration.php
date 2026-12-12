@@ -1,6 +1,6 @@
 <?php
 
-/** File: src/Users/EloquentUserAdministration.php — Versione componente: 0.4.1 — 2026-12-07.
+/** File: src/Users/EloquentUserAdministration.php — Versione componente: 0.5.1 — 2026-12-11.
  * Infrastruttura amministrativa opt-in; contratti, sicurezza e limiti in ADMINISTRATION_API.md.
  */
 
@@ -121,7 +121,13 @@ final class EloquentUserAdministration implements UserAdministration, \MyVueFram
         return ['data' => $page->getCollection()->map(fn ($u) => $this->describe($u))->all(), 'page' => $page->currentPage(), 'hasMore' => $page->hasMorePages()];
     }
 
-    private function values(array $data, ?Authenticatable $user = null): array
+    /** Prevalidazione readonly per wizard; create() ripete tutti i controlli nella transazione. */
+    public function validateDraft(array $data): array
+    {
+        return $this->values($data, null, true);
+    }
+
+    private function values(array $data, ?Authenticatable $user = null, bool $partial = false): array
     {
         $fields = $this->fields();
         $username=app(\MyVueFramework\Auth\LoginIdentifiers::class)->column('username');
@@ -131,6 +137,7 @@ final class EloquentUserAdministration implements UserAdministration, \MyVueFram
         abort_if(array_intersect(array_keys($data), $forbidden), 422, 'Campo di sicurezza non modificabile nel modulo dati utente.');
         $rules = [];
         foreach ($fields as $field => $definition) {
+            if ($partial && !array_key_exists($field, $data)) continue;
             $rules[$field] = array_merge([$user ? 'sometimes' : 'required'], $definition['rules'] ?? ['string', 'max:255']);
             if ($definition['unique'] ?? false) {
                 $rule = Rule::unique($this->query()->getModel()->getConnection()->getName().'.'.$this->query()->getModel()->getTable(), $field);
@@ -142,20 +149,35 @@ final class EloquentUserAdministration implements UserAdministration, \MyVueFram
 
         $values=Validator::make($data, $rules)->validate();
         $identifiers=app(\MyVueFramework\Auth\LoginIdentifiers::class);$columns=$identifiers->columns();
-        if(!$user && $identifiers->mode()!=='email' && isset($columns['username']) && empty($values[$columns['username']])) throw \Illuminate\Validation\ValidationException::withMessages([$columns['username']=>'Lo username è obbligatorio per i nuovi account.']);
-        if(isset($columns['username'],$columns['email'])) {
+        if(!$user && (!$partial || array_key_exists($columns['username'] ?? '', $data)) && $identifiers->mode()!=='email' && isset($columns['username']) && empty($values[$columns['username']])) throw \Illuminate\Validation\ValidationException::withMessages([$columns['username']=>'Lo username è obbligatorio per i nuovi account.']);
+        if(isset($columns['username'],$columns['email']) && (!$partial || isset($values[$columns['username']]) || isset($values[$columns['email']]))) {
             $q=$this->query();if($user)$q->whereKeyNot($user->getAuthIdentifier());
             $username=$values[$columns['username']]??$user?->{$columns['username']};$email=$values[$columns['email']]??$user?->{$columns['email']};
-            $q->where(function($q)use($columns,$username,$email){$q->where($columns['username'],$email)->orWhere($columns['email'],$username);});
+            $q->where(function($q)use($columns,$username,$email,$partial){if(!$partial || $email!==null)$q->where($columns['username'],$email);if(!$partial || $username!==null)$q->orWhere($columns['email'],$username);});
             if($q->exists())throw \Illuminate\Validation\ValidationException::withMessages([$columns['username']=>'Identificativi non disponibili: verificare la corrispondenza tra username ed email.']);
         }
         return $values;
     }
 
-    public function create(array $data, #[\SensitiveParameter] string $password): Authenticatable
+    /** Regole bootstrap soltanto; nessuna modifica alle regole globali Laravel o ai normali utenti. */
+    public function bootstrapPasswordRules(bool $temporary = false): array
+    {
+        if ($temporary && (!app()->runningInConsole() || !app()->environment(['local','development'])
+            || config('myvue-framework.administration.bootstrap_new_allowed') !== true)) {
+            throw new \LogicException('Password temporanea consentita soltanto per il bootstrap console autorizzato in local/development.');
+        }
+        $minimum = config('myvue-framework.administration.bootstrap_passwords.'.($temporary ? 'development_min_length' : 'min_length'), $temporary ? 4 : null);
+        if ($minimum !== null && (!is_int($minimum) || $minimum < 1)) throw new \LogicException('La lunghezza minima bootstrap deve essere un intero positivo oppure null per la policy Laravel.');
+        $rules = ['required','string'];
+        if (!$temporary) $rules[] = Password::defaults();
+        if ($minimum !== null) $rules[] = 'min:'.$minimum;
+        return $rules;
+    }
+
+    public function create(array $data, #[\SensitiveParameter] string $password, bool $temporaryBootstrap = false): Authenticatable
     {
         abort_unless($this->capabilities()['create'], 403, 'Creazione utenti non autorizzata dall’HOST.');
-        Validator::make(['password' => $password], ['password' => ['required', 'string', Password::defaults()]])->validate();
+        Validator::make(['password' => $password], ['password' => $temporaryBootstrap ? $this->bootstrapPasswordRules(true) : ['required', 'string', Password::defaults()]])->validate();
         $class = EloquentGroupUsers::modelClass();
         $values = $this->values($data);
         $user = new $class;

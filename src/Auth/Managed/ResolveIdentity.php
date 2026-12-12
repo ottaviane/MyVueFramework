@@ -1,5 +1,5 @@
 <?php
-/** File: src/Auth/Managed/ResolveIdentity.php — 0.3.0 — 2026-12-07.
+/** File: src/Auth/Managed/ResolveIdentity.php — 0.3.1 — 2026-12-11.
  * Callback Fortify: restituisce solo identità verificate; il login/sessione resta nativo.
  * Provisioning soltanto adapter HOST opt-in, nessuna creazione/modifica User nel pacchetto.
  */
@@ -25,7 +25,7 @@ final class ResolveIdentity
                 $provider = $guard->getProvider();
                 $id=$request->attributes->get('myvue.login.local_id');
                 $user = $id!==null ? $provider->retrieveById($id) : null;
-                if($policy->mode()==='LDAP'&&(!$user||(string)$user->getAuthIdentifier()!==$request->attributes->get('myvue.login.local_id')))return null;
+                if(in_array($policy->mode(),['LDAP','hybrid'],true)&&(!$user||(string)$user->getAuthIdentifier()!==$request->attributes->get('myvue.login.local_id')))return null;
                 if (!$user || !$policy->isLocal($user) || !$policy->canAuthenticate($user) || !$provider->validateCredentials($user, ['password' => $request->input('password')])) return null;
                 if(($user->two_factor_secret??null)&&!in_array(\Laravel\Fortify\TwoFactorAuthenticatable::class,class_uses_recursive($user),true))abort(503,'Fattore LOCAL configurato senza il supporto nativo HOST; accesso sospeso.');
                 if (config('hashing.rehash_on_login', true) && method_exists($provider, 'rehashPasswordIfRequired')) $provider->rehashPasswordIfRequired($user, ['password' => $request->input('password')]);

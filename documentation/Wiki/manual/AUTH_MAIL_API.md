@@ -318,6 +318,14 @@ read -r -p 'Destinatario prova: ' MYVUE_MAIL_RECIPIENT
 php artisan myvue:mail --send-test --to="$MYVUE_MAIL_RECIPIENT"
 ```
 
+Doctor ordinario considera incompleta la disponibilità LDAP in LDAP/HYBRID
+quando mancano directory, mapping o configurazione protetta. AuthReadiness
+0.4.0 distingue l'assenza di configurazione da errori bloccanti: nella sola
+verifica di installazione HYBRID (`myvue:doctor --installation-check`) l'assenza
+può essere PENDING (exit 3 in assenza di altri ERROR). Non cambia la policy
+runtime, l'esito rigoroso di Doctor ordinario o il requisito di TLS verificabile.
+La disponibilità LOCAL deve comunque essere verificata nel browser.
+
 7. LOCAL: login/logout, sessione condivisa, remember negato/consentito; registrazione
    off/on senza privilegi, verifica email/link firmato, reset token monouso/scaduto,
    cambio password con verifica attuale, QR+conferma TOTP/recovery code monouso,
@@ -632,8 +640,11 @@ php artisan vendor:publish --tag=myvue-users-username-migration
 php artisan migrate --path=database/migrations/2026_12_07_000005_add_myvue_username_to_users.php
 ```
 
-Eseguire soltanto dopo autorizzazione e backup. Non è nell’elenco automatico di
-migration users dell’installer NEW/EXISTING/LEGACY. Aggiunge string nullable univoca,
+Eseguire soltanto dopo autorizzazione e backup. Nel NEW nativo con MyUsers e
+configurazione iniziale ancora da pubblicare, l'installer riusa questa migration e
+predispone il consenso nella configurazione generata. Pubblicazione ed esecuzione
+rimangono distinte. Per EXISTING/LEGACY e HOST già configurati senza opt-in, resta
+la procedura manuale appena descritta. Aggiunge string nullable univoca,
 nessun account/username assegnato automaticamente. Se la colonna esiste già interrompe
 senza trasformarla. Down richiede piano manuale: non cancella identificativi HOST.
 

@@ -1,5 +1,5 @@
 <?php
-/** File: src/Auth/Managed/AuthPolicy.php — 0.3.0 — 2026-12-07.
+/** File: src/Auth/Managed/AuthPolicy.php — 0.4.0 — 2026-12-11.
  * Policy MyConfig scoped: modalità/features backend, capacità pubbliche e isolamento account LDAP.
  * Nessuna query/provider nel bootstrap; mai fallback LOCAL se LDAP fallisce.
  */
@@ -21,9 +21,9 @@ final class AuthPolicy
     {
         $mode??=$this->mode();$origin=app(IdentityOrigins::class)->origin($user,$mode==='LOCAL');
         if(config('myvue-framework.groups.enabled')&&!app(\MyVueFramework\Groups\GroupsService::class)->users->enabled($user))return false;
-        if($origin==='LDAP')return $mode==='LDAP';
+        if($origin==='LDAP')return in_array($mode,['LDAP','hybrid'],true);
         if($origin!=='LOCAL')return false;
-        if($mode==='LOCAL')return true;
+        if(in_array($mode,['LOCAL','hybrid'],true))return true;
         if($mode!=='LDAP'||!($localAdmins??$this->localAdministratorsEnabled())||!config('myvue-framework.groups.enabled'))return false;
         $groups=app(\MyVueFramework\Groups\GroupsService::class);
         return $groups->isAdmin($user)||$groups->isDeveloper($user);
@@ -51,8 +51,9 @@ final class AuthPolicy
         $request->merge([$field=>$login]);
         $origin='LOCAL';$local=null;
         try {
-            $local=app(\MyVueFramework\Auth\LoginIdentifiers::class)->resolve($login,$this->mode()==='LDAP');
-            if($this->mode()==='LDAP')$origin=$local?'LOCAL':'LDAP';
+            $mode=$this->mode();$mixed=in_array($mode,['LDAP','hybrid'],true);
+            $local=app(\MyVueFramework\Auth\LoginIdentifiers::class)->resolve($login,$mixed);
+            if($mixed)$origin=$local?'LOCAL':'LDAP';
         } catch(\MyVueFramework\Auth\AmbiguousLogin) {
             // Fallimento nativo senza interrogare LDAP, senza rivelare la collisione.
             $origin='LOCAL';$local=null;

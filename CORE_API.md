@@ -349,23 +349,48 @@ storage critico non disponibile 503. Nessun replay automatico dei batch.
 Un set uguale al baseline normalizza l'override in reset. Batch vuoto/no-op non
 avanza revisione o audit. Le obsolete sono conservate senza applicazione implicita.
 
-Configuratore Artisan interattivo (`ConfigCommand` 0.2.0): `myvue:config --customize`
-mostra categorie in italiano, descrizione, valore salvato all’apertura, predefinito
-HOST/Package, provenienza e regole del catalogo. Operazioni esplicite: Modifica
-valore, Ripristina valore predefinito, Annulla; per una scelta pendente si può
-rimuovere solo quella modifica. Booleani ed enumerazioni hanno selezioni guidate;
-testi e misure si inseriscono senza virgolette JSON, numeri con punto decimale.
-`/annulla` interrompe l’inserimento testuale senza sostituire la scelta precedente.
+Configuratore Artisan interattivo (`ConfigCommand` 0.4.0): `myvue:config --customize`
+mostra menu numerati con titoli, valori allineati e unità di misura. I timeout
+in millisecondi sono visualizzati anche in secondi, l’input conserva l’unità
+del catalogo. Il valore in attesa è distinto con `[in attesa]`; nelle
+alternative sono separati `[SALVATO]` e `[IN ATTESA]`. La scheda mostra il valore salvato, il default
+HOST/Package, la provenienza e la descrizione. `0` torna indietro o esce; `A`
+mostra anche le categorie associate esclusivamente a moduli non attivi secondo
+il catalogo. Nessun parametro è eliminato o reso non modificabile da questo filtro.
+`S` apre riepilogo e salvataggio, `R` ripristina il default e `D` rimuove soltanto
+la modifica in attesa del parametro corrente. Booleani ed enumerazioni si scelgono
+direttamente; testi e misure si inseriscono senza virgolette JSON, numeri con punto
+decimale. `/annulla` interrompe il solo inserimento testuale; `:annulla` annulla
+la procedura. Le descrizioni e i titoli provengono dal catalogo unico; eventuali
+`option_labels` e `option_descriptions` sono metadati di presentazione e non
+modificano valori, regole o fingerprint. La chiave tecnica è visibile con `-v`,
+tooltip con `-vv`, esempi con `-vvv` quando presenti.
 
 Indietro alle categorie e rifiuto della conferma mantengono le scelte in RAM.
-Riepilogo e salvataggio valida l’intero insieme col servizio e mostra precedente/nuovo;
-non si applicano validazioni parziali che impediscano modifiche correlate nello
-stesso insieme. La conferma finale è richiesta anche con `--yes`; `--dry-run`
-mostra l’anteprima validata e termina senza scrivere. Le altre opzioni CLI mantengono
-il comportamento esistente. Salvataggio riuscito esplicito, errori comprensibili e
-nessuna causa SQL o eccezione grezza. Un conflitto richiede uscita e riapertura,
-nessun aggiornamento automatico della revisione o replay. Uscire scartando, Ctrl-C
-o chiudere il processo perde le scelte non salvate; nessuna persistenza del draft.
+Il servizio valida le modifiche, anche nella preview finale; il riepilogo mostra
+precedente/nuovo. La conferma finale `[s/N]` è richiesta anche con `--yes`;
+`--dry-run` mostra l'anteprima validata e termina senza scrivere. Le altre opzioni
+CLI mantengono il comportamento esistente. Salvataggio riuscito esplicito, errori
+comprensibili e nessuna causa SQL o eccezione grezza. Un conflitto richiede uscita
+e riapertura, nessun aggiornamento automatico della revisione o replay. Uscire
+scartando, Ctrl+C o chiudere il processo perde le scelte non salvate; nessuna
+persistenza del draft. Il percorso strutturale continua a richiedere un attore
+DEVELOPER effettivo tramite `groups.console_actor` quando MyGroups è attivo.
+
+Operatore console: `O` nelle categorie mostra lo stato dell'identità e, solo
+in CLI interattiva local/development, se `groups.console_actor` non è impostato,
+permette di scegliere e confermare un DEVELOPER abilitato dall'elenco MyGroups.
+Entrambi i consensi HOST `config.console_writes` e `groups.console_writes`
+sono obbligatori. È lo stesso modello di identità dichiarata da operatore OS
+fidato dei comandi MyGroups: non è un'autenticazione utente, non verifica una
+password e non assegna privilegi. La scelta vale soltanto per la chiamata a
+`--customize`, viene ripristinata all'uscita e non modifica file o database.
+Nessuna sostituzione di un attore già configurato; nessuna selezione di sessione
+nell'installer o in produzione. L'audit MyConfig mantiene `system:cli`.
+La scheda strutturale verifica preliminarmente la disponibilità e le prerogative
+ed offre `O` se pertinente; in mancanza di autorizzazione resta consultabile.
+Preview, transazione, autorizzazione a scrittura e revisione CAS restano
+obbligatorie; la prevalidazione non autorizza il salvataggio.
 
 Frontend:
 

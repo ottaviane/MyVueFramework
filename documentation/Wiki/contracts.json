@@ -1408,7 +1408,7 @@
     "resources/js/Layout/MyLayout.vue": {
       "path": "resources/js/Layout/MyLayout.vue",
       "name": "MyLayout",
-      "version": "1.10.1",
+      "version": "1.11.0",
       "props": [
         {
           "name": "appName",
@@ -1468,6 +1468,18 @@
           "name": "fixedLayout",
           "type": "Boolean",
           "default": "true",
+          "required": false
+        },
+        {
+          "name": "publicMode",
+          "type": "Boolean",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "publicAction",
+          "type": "Object",
+          "default": "null",
           "required": false
         },
         {
