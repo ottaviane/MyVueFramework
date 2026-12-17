@@ -1,0 +1,51 @@
+{
+  "description": "Contratto HTTP osservato sulla baseline 0.1.0, middleware assente, nessun dispositivo o credenziale reale. Cattura Fase 4C del 2026-12-17.",
+  "cases": [
+    {
+      "path": "/api/status",
+      "headers": {},
+      "data": null,
+      "status": 200,
+      "body": {
+        "installed": true,
+        "version": "0.1.0",
+        "token": {
+          "present": false,
+          "tokens": [],
+          "error": "Configura FIRMAAGENT_PKCS11 con il percorso della DLL/SO PKCS#11."
+        }
+      }
+    },
+    {
+      "path": "/api/token",
+      "headers": {},
+      "data": null,
+      "status": 401,
+      "body": {
+        "detail": "Chiave di sessione non valida"
+      }
+    },
+    {
+      "path": "/api/session-key",
+      "headers": {
+        "Origin": "https://example.invalid"
+      },
+      "data": null,
+      "status": 403,
+      "body": {
+        "detail": "Forbidden"
+      }
+    },
+    {
+      "path": "/api/certificates",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "data": "{\"pin\":\"test-only\"}",
+      "status": 401,
+      "body": {
+        "detail": "Chiave di sessione non valida"
+      }
+    }
+  ]
+}

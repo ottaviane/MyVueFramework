@@ -1,0 +1,2 @@
+# Installazione runtime bloccata; dipendenze dirette in requirements.in.
+-r requirements.lock

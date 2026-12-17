@@ -1,0 +1,15 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><title>FirmaAgent 0.2 — sviluppo</title>
+<style>body{font:16px system-ui;max-width:800px;margin:3rem auto;padding:0 1rem}fieldset{margin:1rem 0}label{display:block;margin:.7rem 0}input{padding:.4rem}button{padding:.7rem 1rem}pre{white-space:pre-wrap;background:#eee;padding:1rem}</style>
+<h1>FirmaAgent — prova locale</h1><p>Interfaccia diagnostica e firma PAdES con token PKCS#11.</p>
+<fieldset><legend>Token</legend><button onclick="refresh()">Aggiorna stato</button><pre id="status"></pre></fieldset>
+<fieldset><legend>Certificati</legend><label>PIN <input id="pin" type="password" autocomplete="off"></label><button onclick="certs()">Leggi certificati</button><pre id="certs"></pre></fieldset>
+<fieldset><legend>Firma PDF</legend><label>PDF <input id="pdf" type="file" accept="application/pdf"></label><label>Pagina <input id="page" type="number" value="1" min="1"></label><p>Coordinate in punti PDF, origine in basso a sinistra. Lascia vuoto per firma invisibile.</p>
+<label>X <input id="x" type="number"></label><label>Y <input id="y" type="number"></label><label>Larghezza <input id="width" type="number"></label><label>Altezza <input id="height" type="number"></label><button onclick="sign()">Firma</button></fieldset><pre id="output"></pre>
+<script>
+let key='';
+async function init(){try{let r=await fetch('/api/session-key');key=(await r.json()).key;await refresh()}catch(e){output.textContent=e}}
+async function refresh(){status.textContent=JSON.stringify(await (await fetch('/api/status')).json(),null,2)}
+async function certs(){try{let r=await fetch('/api/certificates',{method:'POST',headers:{'Content-Type':'application/json','X-FirmaAgent-Key':key},body:JSON.stringify({pin:pin.value})});document.getElementById('certs').textContent=JSON.stringify(await r.json(),null,2)}catch(e){output.textContent=e}}
+async function sign(){try{let f=document.getElementById('pdf').files[0];if(!f)throw Error('Seleziona un PDF');let d=new FormData();d.append('pdf',f);d.append('pin',pin.value);d.append('page',page.value);for(let k of ['x','y','width','height']){let v=document.getElementById(k).value;if(v!=='')d.append(k,v)}let r=await fetch('/api/sign',{method:'POST',headers:{'X-FirmaAgent-Key':key},body:d});if(!r.ok)throw Error(await r.text());let url=URL.createObjectURL(await r.blob());let a=document.createElement('a');a.href=url;a.download='firmato.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);output.textContent='PDF ricevuto'}catch(e){output.textContent=e.message}}
+init();
+</script></html>

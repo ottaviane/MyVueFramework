@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "linux_roots": [
+    "/usr/lib/{multiarch}",
+    "/usr/lib/{multiarch}/pkcs11",
+    "/usr/lib64",
+    "/usr/lib64/pkcs11",
+    "/usr/lib",
+    "/usr/lib/pkcs11",
+    "/usr/local/lib",
+    "/usr/local/lib/pkcs11",
+    "/usr/lib/bit4id",
+    "/usr/local/lib/bit4id"
+  ],
+  "windows_locations": [
+    [
+      "program_files",
+      "OpenSC Project/OpenSC/pkcs11"
+    ],
+    [
+      "program_files_x86",
+      "OpenSC Project/OpenSC/pkcs11"
+    ],
+    [
+      "system",
+      ""
+    ],
+    [
+      "program_files",
+      "Bit4Id/Universal MW/etc"
+    ],
+    [
+      "program_files_x86",
+      "Bit4Id/Universal MW/etc"
+    ]
+  ],
+  "families": [
+    {
+      "id": "opensc",
+      "name": "OpenSC",
+      "vendor": "OpenSC Project",
+      "providers": [
+        "OpenSC"
+      ],
+      "linux": [
+        "opensc-pkcs11.so",
+        "onepin-opensc-pkcs11.so"
+      ],
+      "windows": [
+        "opensc-pkcs11.dll",
+        "onepin-opensc-pkcs11.dll"
+      ]
+    },
+    {
+      "id": "bit4id",
+      "name": "Bit4id PKCS#11",
+      "vendor": "Bit4id",
+      "providers": [
+        "Bit4id",
+        "Aruba",
+        "InfoCert"
+      ],
+      "linux": [
+        "libbit4xpki.so",
+        "libbit4ipki.so",
+        "libbit4opki.so"
+      ],
+      "windows": [
+        "bit4xpki.dll",
+        "bit4ipki.dll",
+        "bit4opki.dll"
+      ]
+    },
+    {
+      "id": "infocert-st",
+      "name": "Middleware ST / SafeDive",
+      "vendor": null,
+      "providers": [
+        "InfoCert"
+      ],
+      "linux": [],
+      "windows": [
+        "stPKCS11.dll"
+      ]
+    },
+    {
+      "id": "infocert-touch",
+      "name": "Middleware Touch&Sign",
+      "vendor": null,
+      "providers": [
+        "InfoCert"
+      ],
+      "linux": [],
+      "windows": [
+        "inp11lib.dll"
+      ]
+    },
+    {
+      "id": "system-pkcs11",
+      "name": "Modulo PKCS#11 registrato nel sistema",
+      "vendor": null,
+      "providers": [
+        "PKCS#11"
+      ],
+      "linux": [],
+      "windows": []
+    }
+  ],
+  "linux_manifests": [
+    "/usr/share/p11-kit/modules",
+    "/etc/pkcs11/modules"
+  ],
+  "pcsc_linux": [
+    "/usr/lib/{multiarch}/libpcsclite.so.1",
+    "/lib/{multiarch}/libpcsclite.so.1",
+    "/usr/lib64/libpcsclite.so.1",
+    "/lib64/libpcsclite.so.1",
+    "/usr/lib/libpcsclite.so.1",
+    "/lib/libpcsclite.so.1"
+  ]
+}

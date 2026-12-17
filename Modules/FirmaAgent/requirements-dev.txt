@@ -1,0 +1,3 @@
+# Ambiente sviluppo: runtime bloccato + strumenti di test/packaging.
+-r requirements.txt
+-r requirements-dev.lock
